@@ -352,8 +352,9 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
 <script src="/js/main.js"></script>
 <script>
 (function () {
-  // Paste the Apps Script Web app URL (ends in /exec) here to send leads to the Google Sheet.
-  var SHEET_ENDPOINT = '';
+  // Apps Script Web app URL (ends in /exec). When set, leads go to the Google Sheet and
+  // are emailed to leo@leofalkovsky.com by the script; Formspree is used only when empty.
+  var SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfvNcJt9ynDbmjwgrM5NP1YfUzMQj-mN7yTpmcdrR42GVkSqnjy4i8HN_AlH9z13U9/exec';
   var FORMSPREE = 'https://formspree.io/f/xwlegopv';
 
   var form = document.getElementById('lpForm');
@@ -439,20 +440,22 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
       utm_campaign: utm.campaign || ''
     };
 
-    // 1) Google Sheet (doesn't block the visitor if it fails)
+    var send;
     if (SHEET_ENDPOINT) {
-      try {
-        fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
-      } catch (e) {}
+      // Google Apps Script: adds the lead to the sheet and emails Leo.
+      // A no-cors reply can't be read, so a completed request counts as sent.
+      send = fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) })
+        .then(function () { return { ok: true }; });
+    } else {
+      // Fallback until the sheet is connected: email via Formspree.
+      var fd = new FormData();
+      Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
+      fd.append('_subject', 'New refinance lead: ' + name);
+      fd.append('_replyto', email);
+      send = fetch(FORMSPREE, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
     }
 
-    // 2) Email to Leo via Formspree
-    var fd = new FormData();
-    Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
-    fd.append('_subject', 'New refinance lead: ' + name);
-    fd.append('_replyto', email);
-
-    fetch(FORMSPREE, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+    send
       .then(function (res) {
         if (!res.ok) throw new Error('send failed');
         if (window.fbq) fbq('track', 'Lead', { content_name: 'Refinance Analysis' });
