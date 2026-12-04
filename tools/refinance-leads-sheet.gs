@@ -1,26 +1,19 @@
 /**
- * Refinance Leads → Google Sheet
+ * Refinance Leads → Google Sheet (debt consolidation, 75% LTV check)
  *
- * Receives refinance funnel form submissions from leofalkovsky.ca, adds each
- * one as a new row on the "Leads" tab of the Refinance Leads sheet, and emails
- * an alert to leo@leofalkovsky.com.
+ * Receives refinance funnel submissions from leofalkovsky.ca, works out whether
+ * the new mortgage (current mortgage + HELOC + debt payoff) fits within 75% of
+ * the home's value, adds a row to the "Leads" tab, and emails an alert to
+ * leo@leofalkovsky.com for Qualified and Partial leads.
  *
- * Setup (one time):
- *   1. Open the Refinance Leads sheet → Extensions → Apps Script.
- *   2. Delete any code there, paste this whole file, click Save.
- *   3. Deploy → New deployment → type "Web app".
- *        Execute as: Me    Who has access: Anyone
- *   4. Click Deploy, approve access, and copy the Web app URL (ends in /exec).
- *   5. Put that URL in SHEET_ENDPOINT in refinance-analysis.html.
+ * Deploy: Deploy → Manage deployments → Edit → Version: New version → Deploy.
  */
 
 var SHEET_ID = '1H2zxJX2n9cspcY17ycPjxA5xppTfkiP1bQYcdb0VtUc';
 var SHEET_NAME = 'Leads';
-
-var COLUMNS = [
-  'submitted', 'name', 'phone', 'email', 'goal', 'balance', 'home_value',
-  'renewal', 'debt', 'call_time', 'notes', 'page', 'utm_source', 'utm_campaign'
-];
+var NOTIFY_EMAIL = 'leo@leofalkovsky.com';
+var MAX_LTV = 0.75;
+var MIN_ROOM = 5000;
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
@@ -29,38 +22,57 @@ function doPost(e) {
   if (p.website) return ok_();
   if (!p.name || (!p.email && !p.phone)) return ok_();
 
+  var c = assess_(p);
+  var row = [
+    Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd HH:mm'),
+    clean_(p.name), clean_(p.phone), clean_(p.email),
+    c.status,
+    c.value, c.balance, c.heloc, c.debt, c.room, c.ltv,
+    clean_(p.owns_home), clean_(p.renewal), clean_(p.call_time), clean_(p.notes),
+    clean_(p.page), clean_(p.utm_source), clean_(p.utm_campaign),
+    c.status === 'Not qualified' ? 'Not a fit' : 'New'
+  ];
+
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
-    var row = COLUMNS.map(function (key) {
-      if (key === 'submitted') {
-        return Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd HH:mm');
-      }
-      return clean_(p[key]);
-    });
-    row.push('New'); // Status
-    sheet.appendRow(row);
+    SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME).appendRow(row);
   } finally {
     lock.releaseLock();
   }
-  notify_(p);
+  if (c.status !== 'Not qualified') notify_(p, c);
   return ok_();
 }
 
-// Email alert for every new lead.
-var NOTIFY_EMAIL = 'leo@leofalkovsky.com';
+function assess_(p) {
+  var value = toNum_(p.home_value), balance = toNum_(p.balance);
+  var heloc = toNum_(p.heloc), debt = toNum_(p.debt);
+  var existing = balance + heloc;
+  var room = Math.round(value * MAX_LTV - existing);
+  var ltv = value > 0 ? (existing + debt) / value : 0;
+  var status = 'Not qualified';
+  if (value > 0 && room >= debt && debt > 0) status = 'Qualified';
+  else if (value > 0 && room >= MIN_ROOM) status = 'Partial';
+  return { value: value, balance: balance, heloc: heloc, debt: debt,
+           room: Math.max(room, 0), ltv: Math.round(ltv * 1000) / 1000, status: status };
+}
 
-function notify_(p) {
+function notify_(p, c) {
+  var fmt = function (n) { return '$' + Math.round(n).toLocaleString(); };
   var lines = [
+    'Result: ' + c.status + (c.status === 'Partial' ? ' (room for ' + fmt(c.room) + ' of ' + fmt(c.debt) + ')' : ''),
+    '',
     'Name: ' + clean_(p.name),
     'Phone: ' + clean_(p.phone),
     'Email: ' + clean_(p.email),
-    'Goal: ' + clean_(p.goal),
-    'Mortgage balance: ' + clean_(p.balance),
-    'Home value: ' + clean_(p.home_value),
+    '',
+    'Home value: ' + fmt(c.value),
+    'Mortgage balance: ' + fmt(c.balance),
+    'HELOC balance: ' + fmt(c.heloc),
+    'Debt to pay off: ' + fmt(c.debt),
+    'Room under 75%: ' + fmt(c.room),
+    'New LTV with debt: ' + Math.round(c.ltv * 100) + '%',
     'Term ends: ' + clean_(p.renewal),
-    'Other debt: ' + clean_(p.debt),
     'Best time to call: ' + clean_(p.call_time),
     'Notes: ' + clean_(p.notes),
     'Ad: ' + clean_(p.utm_source) + ' / ' + clean_(p.utm_campaign),
@@ -69,12 +81,18 @@ function notify_(p) {
   ];
   var opts = {};
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email || '')) opts.replyTo = p.email;
-  MailApp.sendEmail(NOTIFY_EMAIL, 'New refinance lead: ' + clean_(p.name), lines.join('\n'), opts);
+  var tag = c.status === 'Qualified' ? 'QUALIFIED' : 'PARTIAL';
+  MailApp.sendEmail(NOTIFY_EMAIL, tag + ': New refinance lead: ' + clean_(p.name), lines.join('\n'), opts);
 }
 
 // Opening the Web app URL in a browser just confirms it is running.
 function doGet() {
   return ContentService.createTextOutput('Refinance lead endpoint is running.');
+}
+
+function toNum_(v) {
+  var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, ''));
+  return isNaN(n) ? 0 : n;
 }
 
 function clean_(value) {

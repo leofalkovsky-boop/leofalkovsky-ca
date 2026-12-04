@@ -174,16 +174,16 @@ fbq('track','PageView');
   <div class="ty-card">
     <div class="ty-check">✓</div>
     <h1 id="tyTitle">Thanks, your request is in!</h1>
-    <p>I've received your details and I'll start on your refinance analysis.</p>
-    <div class="ty-steps">
+    <p id="tySub">I've received your details and I'll start on your debt payoff analysis.</p>
+    <div class="ty-steps" id="tySteps">
       <div><b>1</b><span><strong>I'll contact you, usually within one business day,</strong> to confirm a few details about your current mortgage.</span></div>
-      <div><b>2</b><span><strong>I work out your numbers:</strong> your penalty, break-even point and net savings compared with renewing as is.</span></div>
+      <div><b>2</b><span><strong>I work out your numbers:</strong> how much debt you can pay off, your new monthly payment, and any penalty for breaking your current mortgage.</span></div>
       <div><b>3</b><span><strong>We go over it together</strong> by phone or video call, and you decide. No pressure and no obligation.</span></div>
     </div>
     <a class="ty-call" href="tel:+14163566968">Prefer to talk now? Call 416-356-6968</a>
   </div>
 
-  <div class="ty-prep">
+  <div class="ty-prep" id="tyPrep">
     <h2>To speed things up, have these handy</h2>
     <ul>
       <li>Your latest mortgage statement or renewal letter (shows your rate, balance and term end date)</li>
@@ -207,6 +207,11 @@ try {
   var n = sessionStorage.getItem('lf_refi_name');
   if (n) document.getElementById('tyTitle').textContent = 'Thanks, ' + n + ', your request is in!';
 } catch (e) {}
+if (/[?&]r=nq/.test(location.search)) {
+  document.getElementById('tySub').textContent = 'Thanks for checking. Based on the numbers you entered, a refinance to pay off your debt may not fit within the 75% limit right now.';
+  document.getElementById('tySteps').innerHTML = '<div><b>1</b><span><strong>I&#8217;ve saved your details.</strong> Home values and balances change, and so do lender options.</span></div><div><b>2</b><span><strong>If something could work for you,</strong> such as a different product or timing, I&#8217;ll reach out.</span></div><div><b>3</b><span><strong>Want to talk it through now?</strong> Call me any time. No pressure and no obligation.</span></div>';
+  document.getElementById('tyPrep').style.display = 'none';
+}
 </script>
 </body>
 </html>

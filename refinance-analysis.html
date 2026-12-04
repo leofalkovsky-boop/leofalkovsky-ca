@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Refinance Analysis | Leo Falkovsky, Mortgage Broker</title>
+  <title>Pay Off High-Interest Debt With Your Home Equity | Leo Falkovsky</title>
   <meta name="description" content="Find out if refinancing your mortgage actually saves you money. Free, no-obligation analysis of your penalty, break-even point and net savings from Leo Falkovsky, Mortgage Broker, 8Twelve Mortgage." />
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://leofalkovsky.ca/refinance-analysis.html" />
@@ -70,6 +70,11 @@
     .lp-err { color: #b42318; font-size: .85rem; margin-top: 10px; display: none; }
     .lp-fine { font-size: .75rem; color: var(--text-light); line-height: 1.5; margin-top: 12px; }
     .lp-fine a { color: var(--navy); text-decoration: underline; }
+    .lp-result { border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; font-size: .95rem; line-height: 1.6; }
+    .lp-result.ok { background: #e9f7ef; color: #135c35; border: 1px solid #b7e2c8; }
+    .lp-result.part { background: #fff6e5; color: #7a4b00; border: 1px solid #f2d59a; }
+    .lp-result.no { background: #f3f5f8; color: #3a4556; border: 1px solid #dde3ea; }
+    .lp-result strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
     .lp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
     /* Sections */
@@ -163,14 +168,14 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
 <section class="lp-hero">
   <div class="in">
     <div>
-      <div class="lp-kicker">Free · No obligation · Barrie &amp; GTA</div>
-      <h1>Should you refinance? <em>Find out what it really saves you.</em></h1>
-      <p class="sub">Before you renew or refinance, I'll work out the real numbers for your mortgage. Sometimes the honest answer is "don't refinance," and I'll tell you that too.</p>
+      <div class="lp-kicker">For homeowners with 25%+ equity · Barrie &amp; GTA</div>
+      <h1>Pay off high-interest debt <em>with your home equity.</em></h1>
+      <p class="sub">Credit cards at 20% interest and a mortgage around 5%? If you have at least 25% equity in your home, rolling that debt into your mortgage could cut what you pay each month. Get a free, honest analysis first.</p>
       <ul class="lp-checks">
-        <li><span><strong>Your exact penalty</strong> for breaking your current mortgage</span></li>
-        <li><span><strong>Your break-even point:</strong> how many months until the savings cover the costs</span></li>
-        <li><span><strong>Your net savings</strong> after every fee, compared with simply renewing</span></li>
-        <li><span><strong>Options for high-interest debt</strong> and home equity, if they apply to you</span></li>
+        <li><span><strong>See if you qualify in 60 seconds:</strong> how much debt fits within 75% of your home&#8217;s value</span></li>
+        <li><span><strong>Your new monthly payment</strong> compared with what you pay on your cards now</span></li>
+        <li><span><strong>Your penalty and break-even point</strong> for breaking your current mortgage</span></li>
+        <li><span><strong>No credit check</strong> to get your numbers</span></li>
       </ul>
       <div class="lp-trust">
         <img src="/images/leo-desk-640.jpg" alt="Leo Falkovsky, Mortgage Broker" />
@@ -179,82 +184,57 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
     </div>
 
     <div class="lp-card" id="analysis">
-      <h2>Get my free refinance analysis</h2>
-      <div class="meta">Takes about 60 seconds. No credit check.</div>
+      <h2>Check if you qualify</h2>
+      <div class="meta">Takes about 60 seconds. No credit check, no obligation.</div>
       <div class="lp-progress"><div id="lpBar"></div></div>
       <div class="lp-steplabel" id="lpStepLabel">STEP 1 OF 4</div>
 
       <form id="lpForm" novalidate>
         <div class="lp-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-        <input type="hidden" name="goal" />
-        <input type="hidden" name="balance" />
-        <input type="hidden" name="home_value" />
-        <input type="hidden" name="renewal" />
-        <input type="hidden" name="debt" />
+        <input type="hidden" name="owns_home" />
 
         <!-- Step 1 -->
         <div class="lp-step active" data-step="1">
-          <div class="lp-q">What would you like refinancing to do for you?</div>
-          <div class="lp-opts" data-field="goal">
-            <button type="button" class="lp-opt">Lower my monthly payment</button>
-            <button type="button" class="lp-opt">Pay off credit cards or other debt</button>
-            <button type="button" class="lp-opt">Take out equity (renovation, investment, other)</button>
-            <button type="button" class="lp-opt">My mortgage is renewing soon</button>
-            <button type="button" class="lp-opt">Pay my mortgage off faster (e.g. Manulife One)</button>
-            <button type="button" class="lp-opt">Not sure yet, just want the numbers</button>
+          <div class="lp-q">Do you own your home?</div>
+          <div class="lp-opts" data-field="owns_home">
+            <button type="button" class="lp-opt">Yes, I own my home</button>
+            <button type="button" class="lp-opt">No, I rent or live with family</button>
           </div>
         </div>
 
         <!-- Step 2 -->
         <div class="lp-step" data-step="2">
-          <div class="lp-q">Roughly how much do you owe on your mortgage?</div>
-          <div class="lp-opts" data-field="balance">
-            <button type="button" class="lp-opt">Under $250,000</button>
-            <button type="button" class="lp-opt">$250,000 – $500,000</button>
-            <button type="button" class="lp-opt">$500,000 – $750,000</button>
-            <button type="button" class="lp-opt">Over $750,000</button>
-          </div>
-          <div class="lp-field" style="margin-top:18px;">
-            <label for="lpHome">Approximate home value</label>
-            <select id="lpHome" data-hidden="home_value">
-              <option value="">Choose a range</option>
-              <option>Under $500,000</option>
-              <option>$500,000 – $750,000</option>
-              <option>$750,000 – $1,000,000</option>
-              <option>$1,000,000 – $1,500,000</option>
-              <option>Over $1,500,000</option>
-            </select>
-          </div>
-          <div class="lp-nav"><button type="button" class="lp-back">←</button><button type="button" class="lp-next" data-next>Continue</button></div>
+          <div class="lp-q">About your home</div>
+          <div class="lp-field"><label for="lpValue">What is your home worth today? (your best guess)</label><input id="lpValue" class="lp-money" type="text" inputmode="numeric" placeholder="$800,000" autocomplete="off" /></div>
+          <div class="lp-field"><label for="lpBalance">How much is left on your mortgage? (enter 0 if none)</label><input id="lpBalance" class="lp-money" type="text" inputmode="numeric" placeholder="$450,000" autocomplete="off" /></div>
+          <div class="lp-field"><label for="lpHeloc">Any home equity line of credit (HELOC) balance? (enter 0 if none)</label><input id="lpHeloc" class="lp-money" type="text" inputmode="numeric" placeholder="$0" autocomplete="off" /></div>
+          <div class="lp-err" id="lpErr2"></div>
+          <div class="lp-nav"><button type="button" class="lp-back" aria-label="Back">&#8592;</button><button type="button" class="lp-next" data-next>Continue</button></div>
         </div>
 
         <!-- Step 3 -->
         <div class="lp-step" data-step="3">
-          <div class="lp-q">When does your current mortgage term end?</div>
-          <div class="lp-opts" data-field="renewal">
-            <button type="button" class="lp-opt">Within 6 months</button>
-            <button type="button" class="lp-opt">6 – 12 months</button>
-            <button type="button" class="lp-opt">1 – 2 years</button>
-            <button type="button" class="lp-opt">More than 2 years</button>
-            <button type="button" class="lp-opt">Not sure</button>
-          </div>
-          <div class="lp-field" style="margin-top:18px;">
-            <label for="lpDebt">Other debt (credit cards, car or personal loans)</label>
-            <select id="lpDebt" data-hidden="debt">
+          <div class="lp-q">Your high-interest debt</div>
+          <div class="lp-field"><label for="lpDebt">Total credit card and other high-interest debt you&#8217;d like to pay off</label><input id="lpDebt" class="lp-money" type="text" inputmode="numeric" placeholder="$40,000" autocomplete="off" /></div>
+          <div class="lp-field">
+            <label for="lpRenewal">When does your current mortgage term end?</label>
+            <select id="lpRenewal" name="renewal">
               <option value="">Choose one</option>
-              <option>None</option>
-              <option>Under $25,000</option>
-              <option>$25,000 – $50,000</option>
-              <option>$50,000 – $100,000</option>
-              <option>Over $100,000</option>
+              <option>Within 6 months</option>
+              <option>6 – 12 months</option>
+              <option>1 – 2 years</option>
+              <option>More than 2 years</option>
+              <option>Not sure</option>
             </select>
           </div>
-          <div class="lp-nav"><button type="button" class="lp-back">←</button><button type="button" class="lp-next" data-next>Continue</button></div>
+          <div class="lp-err" id="lpErr3"></div>
+          <div class="lp-nav"><button type="button" class="lp-back" aria-label="Back">&#8592;</button><button type="button" class="lp-next" data-next>See my result</button></div>
         </div>
 
         <!-- Step 4 -->
         <div class="lp-step" data-step="4">
-          <div class="lp-q">Where should I send your analysis?</div>
+          <div class="lp-result" id="lpResult"></div>
+          <div class="lp-q">Where should I send your full analysis?</div>
           <div class="lp-field"><label for="lpName">Full name</label><input id="lpName" name="name" type="text" autocomplete="name" required /></div>
           <div class="lp-row2">
             <div class="lp-field"><label for="lpPhone">Phone</label><input id="lpPhone" name="phone" type="tel" autocomplete="tel" required /></div>
@@ -270,9 +250,17 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
             </select>
           </div>
           <div class="lp-field"><label for="lpNotes">Anything I should know? (optional)</label><textarea id="lpNotes" name="notes"></textarea></div>
-          <div class="lp-nav"><button type="button" class="lp-back">←</button><button type="submit" class="lp-next" id="lpSubmit">Get My Free Analysis</button></div>
+          <div class="lp-nav"><button type="button" class="lp-back" aria-label="Back">&#8592;</button><button type="submit" class="lp-next" id="lpSubmit">Get My Free Analysis</button></div>
           <div class="lp-err" id="lpErr"></div>
-          <p class="lp-fine">By submitting, you agree that Leo Falkovsky may contact you by phone, text or email about your request. No obligation, and your information is never sold. See our <a href="/privacy.html" target="_blank">Privacy Policy</a>.</p>
+          <p class="lp-fine">Your result is an estimate based on the numbers you entered. Final approval depends on an appraisal, your credit and income, and lender requirements. By submitting, you agree that Leo Falkovsky may contact you by phone, text or email about your request. Your information is never sold. See our <a href="/privacy.html" target="_blank">Privacy Policy</a>.</p>
+        </div>
+
+        <!-- Renters -->
+        <div class="lp-step" data-step="renter">
+          <div class="lp-q">This program is for homeowners</div>
+          <p style="color:var(--text-mid);line-height:1.65;margin-bottom:16px;">Rolling debt into a mortgage only works when you own a home with equity in it. If you&#8217;re planning to buy, I&#8217;d be glad to help you get there.</p>
+          <a href="/contact.html" class="lp-next" style="display:block;text-align:center;">Talk to me about buying</a>
+          <div class="lp-nav"><button type="button" class="lp-back" data-to="1">&#8592; Back</button></div>
         </div>
       </form>
     </div>
@@ -280,8 +268,8 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
 </section>
 
 <section class="lp-sec">
-  <h2 class="t">What your analysis covers</h2>
-  <p class="lead">Most people only compare interest rates. The rate matters, but the penalty and fees decide whether refinancing actually saves you money.</p>
+  <h2 class="t">Who this is for</h2>
+  <p class="lead">Homeowners carrying credit card or other high-interest debt who have at least 25% equity in their home. Your new mortgage, including the debt you pay off, needs to stay within 75% of your home&#8217;s value.</p>
   <div class="lp-grid3">
     <div class="lp-box"><div class="n">01</div><h3>The cost to switch</h3><p>Your prepayment penalty (three months' interest or the interest rate differential), plus legal, appraisal and discharge fees.</p></div>
     <div class="lp-box"><div class="n">02</div><h3>When you break even</h3><p>The number of months before your savings cover those costs. If you'd sell or move before then, refinancing may not be worth it.</p></div>
@@ -293,13 +281,15 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
   <div class="lp-example">
     <div class="hd">Sample analysis (illustrative only)</div>
     <table>
-      <tr><td>Mortgage balance</td><td>$420,000</td></tr>
-      <tr><td>Current rate → new rate (fixed)</td><td>6.49% → 5.49%</td></tr>
-      <tr><td>Monthly payment saving</td><td>$282</td></tr>
-      <tr><td>Break-even point</td><td>29 months</td></tr>
-      <tr class="hl"><td>Net 5-year savings after penalty</td><td>$8,720</td></tr>
+      <tr><td>Home value</td><td>$800,000</td></tr>
+      <tr><td>Maximum new mortgage (75%)</td><td>$600,000</td></tr>
+      <tr><td>Current mortgage</td><td>$450,000</td></tr>
+      <tr><td>Credit card debt paid off</td><td>$40,000</td></tr>
+      <tr><td>Minimum card payments now (3% of balance)</td><td>$1,200/month</td></tr>
+      <tr><td>Same $40,000 in the mortgage (5.00%, 25 years)</td><td>about $233/month</td></tr>
+      <tr class="hl"><td>Lower monthly payments</td><td>about $967/month</td></tr>
     </table>
-    <div class="ft">This example is for illustration only and isn't a quote or a promise of savings. Your results depend on your lender, your penalty, current rates and your approval. Rates and terms are subject to change and to lender qualification.</div>
+    <div class="ft">This example is for illustration only and isn&#8217;t a quote, a rate offer or a promise of savings. It doesn&#8217;t include a prepayment penalty or legal and appraisal costs, and spreading debt over a 25-year mortgage can mean paying more interest in total, which your analysis will show. Your results depend on your lender, your penalty, current rates and your approval.</div>
   </div>
 </section>
 
@@ -328,6 +318,7 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
 <section class="lp-sec" style="padding-top:8px;">
   <h2 class="t" style="margin-bottom:28px;">Common questions</h2>
   <div class="lp-faq">
+    <details><summary>How do I know if I qualify?</summary><p>Your mortgage plus the debt you want to pay off needs to fit within 75% of your home&#8217;s value. For example, on an $800,000 home that&#8217;s $600,000 in total. The form above checks this for you in a minute. Final approval also depends on an appraisal, your credit and income.</p></details>
     <details><summary>Does this cost anything?</summary><p>No. The analysis is free and there's no obligation. Brokers are usually paid by the lender when a mortgage funds, so you don't pay me a fee for a standard refinance. If a fee ever applied in your situation, for example with some private mortgages, I'd tell you in writing before you agreed to anything.</p></details>
     <details><summary>Will this affect my credit score?</summary><p>No. The analysis is based on the information you share with me. A credit check only happens later if you decide to apply, and only with your permission.</p></details>
     <details><summary>My mortgage isn't up for renewal yet. Is it too early?</summary><p>Not at all. Breaking a mortgage early can still make sense, especially to clear high-interest debt. Your penalty is the key number, and I'll work it out for you. If waiting until renewal is better, I'll say so.</p></details>
@@ -336,9 +327,9 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
 </section>
 
 <section class="lp-cta">
-  <h2>Find out if refinancing makes sense for you</h2>
+  <h2>See how much of your debt you could pay off</h2>
   <p>Free, honest and no obligation.</p>
-  <a href="#analysis">Get My Free Analysis</a>
+  <a href="#analysis">Check If I Qualify</a>
 </section>
 
 <footer class="lp-foot">
@@ -352,18 +343,17 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
 <script src="/js/main.js"></script>
 <script>
 (function () {
-  // Apps Script Web app URL (ends in /exec). When set, leads go to the Google Sheet and
-  // are emailed to leo@leofalkovsky.com by the script; Formspree is used only when empty.
+  // Apps Script Web app URL: adds each lead to the Google Sheet and emails qualified ones.
   var SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfvNcJt9ynDbmjwgrM5NP1YfUzMQj-mN7yTpmcdrR42GVkSqnjy4i8HN_AlH9z13U9/exec';
-  var FORMSPREE = 'https://formspree.io/f/xwlegopv';
+  var MAX_LTV = 0.75;      // new mortgage (incl. debt payoff) must stay within 75% of value
+  var MIN_ROOM = 5000;     // less room than this counts as not qualified
 
   var form = document.getElementById('lpForm');
   var steps = form.querySelectorAll('.lp-step');
   var bar = document.getElementById('lpBar');
   var label = document.getElementById('lpStepLabel');
-  var current = 1, total = steps.length;
+  var current = '1', TOTAL = 4, calc = null;
 
-  // Keep ad tracking details so we know which ad sent each lead.
   var qs = new URLSearchParams(location.search);
   var utm = { source: qs.get('utm_source') || '', campaign: qs.get('utm_campaign') || '' };
   try {
@@ -371,17 +361,28 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
     else utm = JSON.parse(sessionStorage.getItem('lf_utm') || '{}');
   } catch (e) {}
 
-  function show(n) {
-    current = n;
-    steps.forEach(function (s) { s.classList.toggle('active', +s.dataset.step === n); });
-    bar.style.width = (n / total * 100) + '%';
-    label.textContent = 'STEP ' + n + ' OF ' + total;
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
+  function num(id) { var v = document.getElementById(id).value.replace(/[^0-9.]/g, ''); return v === '' ? NaN : parseFloat(v); }
+
+  // Format money inputs as the visitor types
+  form.querySelectorAll('.lp-money').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      var d = inp.value.replace(/[^0-9]/g, '');
+      inp.value = d ? '$' + parseInt(d, 10).toLocaleString('en-CA') : '';
+    });
+  });
+
+  function show(id) {
+    current = String(id);
+    steps.forEach(function (s) { s.classList.toggle('active', s.dataset.step === current); });
+    var n = current === 'renter' ? 1 : +current;
+    bar.style.width = (n / TOTAL * 100) + '%';
+    label.textContent = current === 'renter' ? '' : 'STEP ' + n + ' OF ' + TOTAL;
     if (window.fbq && n > 1) fbq('trackCustom', 'RefiFormStep', { step: n });
     var card = document.getElementById('analysis');
     if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: 'smooth' });
   }
 
-  // Option buttons
   form.querySelectorAll('.lp-opts').forEach(function (group) {
     var field = group.dataset.field;
     group.querySelectorAll('.lp-opt').forEach(function (btn) {
@@ -389,82 +390,100 @@ fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
         group.querySelectorAll('.lp-opt').forEach(function (b) { b.classList.remove('sel'); });
         btn.classList.add('sel');
         form.elements[field].value = btn.textContent.trim();
-        // Step 1 has only buttons, so move on straight away.
-        if (current === 1) setTimeout(function () { show(2); }, 180);
+        if (current === '1') {
+          var owns = /^Yes/.test(btn.textContent);
+          if (!owns && window.fbq) fbq('trackCustom', 'RefiNotHomeowner');
+          setTimeout(function () { show(owns ? 2 : 'renter'); }, 180);
+        }
       });
     });
   });
 
-  // Selects that fill hidden fields
-  form.querySelectorAll('select[data-hidden]').forEach(function (sel) {
-    sel.addEventListener('change', function () { form.elements[sel.dataset.hidden].value = sel.value; });
-  });
+  function setErr(id, msg) { var e = document.getElementById(id); e.textContent = msg; e.style.display = msg ? 'block' : 'none'; }
+
+  function evaluate() {
+    var V = num('lpValue'), B = num('lpBalance'), H = num('lpHeloc') || 0, D = num('lpDebt');
+    var existing = B + H, maxM = V * MAX_LTV, room = maxM - existing;
+    var newTotal = existing + D, ltv = newTotal / V, curLtv = existing / V;
+    var status = room >= D ? 'Qualified' : (room >= MIN_ROOM ? 'Partial' : 'Not qualified');
+    return { V: V, B: B, H: H, D: D, maxM: maxM, room: room, ltv: ltv, curLtv: curLtv, status: status };
+  }
+
+  function renderResult(c) {
+    var el = document.getElementById('lpResult');
+    if (c.status === 'Qualified') {
+      el.className = 'lp-result ok';
+      el.innerHTML = '<strong>Good news: it looks like your debt fits.</strong>Based on your numbers, your mortgage plus ' + money(c.D) + ' of debt would be about ' + Math.round(c.ltv * 100) + '% of your home&#8217;s value, within the 75% limit. Enter your details and I&#8217;ll prepare your full analysis.';
+    } else if (c.status === 'Partial') {
+      el.className = 'lp-result part';
+      el.innerHTML = '<strong>You could pay off part of your debt.</strong>Within the 75% limit there&#8217;s room for about ' + money(c.room) + ' of your ' + money(c.D) + '. That can still make a real difference to your monthly payments. Enter your details and I&#8217;ll show you the options.';
+    } else {
+      el.className = 'lp-result no';
+      el.innerHTML = '<strong>A refinance may not fit right now.</strong>Your current mortgage is already about ' + Math.round(c.curLtv * 100) + '% of your home&#8217;s value, so there isn&#8217;t room within the 75% limit. If you&#8217;d like, leave your details and I&#8217;ll let you know if other options could help.';
+    }
+  }
 
   form.querySelectorAll('[data-next]').forEach(function (btn) {
-    btn.addEventListener('click', function () { show(current + 1); });
+    btn.addEventListener('click', function () {
+      if (current === '2') {
+        var V = num('lpValue'), B = num('lpBalance');
+        if (!(V >= 50000)) return setErr('lpErr2', 'Please enter your home&#8217;s approximate value.'.replace('&#8217;', '’'));
+        if (!(B >= 0)) return setErr('lpErr2', 'Please enter your mortgage balance (0 if none).');
+        if (B > V * 1.5) return setErr('lpErr2', 'Please double-check your home value and mortgage balance.');
+        setErr('lpErr2', ''); show(3);
+      } else if (current === '3') {
+        var D = num('lpDebt');
+        if (!(D > 0)) return setErr('lpErr3', 'Please enter the amount of debt you&#8217;d like to pay off.'.replace('&#8217;', '’'));
+        setErr('lpErr3', '');
+        calc = evaluate(); renderResult(calc);
+        if (window.fbq) fbq('trackCustom', 'RefiResult', { result: calc.status });
+        show(4);
+      }
+    });
   });
   form.querySelectorAll('.lp-back').forEach(function (btn) {
-    btn.addEventListener('click', function () { show(current - 1); });
+    btn.addEventListener('click', function () { show(btn.dataset.to || (current === 'renter' ? 1 : +current - 1)); });
   });
-
-  function err(msg) {
-    var e = document.getElementById('lpErr');
-    e.textContent = msg; e.style.display = msg ? 'block' : 'none';
-  }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var name = form.elements.name.value.trim();
     var phone = form.elements.phone.value.trim();
     var email = form.elements.email.value.trim();
-    if (!name) return err('Please enter your name.');
-    if (phone.replace(/\D/g, '').length < 10) return err('Please enter a phone number with area code.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Please enter a valid email address.');
-    if (form.elements.website.value) return; // spam trap
-    err('');
+    if (!name) return setErr('lpErr', 'Please enter your name.');
+    if (phone.replace(/\D/g, '').length < 10) return setErr('lpErr', 'Please enter a phone number with area code.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setErr('lpErr', 'Please enter a valid email address.');
+    if (form.elements.website.value) return;
+    setErr('lpErr', '');
+    var c = calc || evaluate();
 
     var btn = document.getElementById('lpSubmit');
     btn.disabled = true; btn.textContent = 'Sending…';
 
     var data = {
       name: name, phone: phone, email: email,
-      goal: form.elements.goal.value,
-      balance: form.elements.balance.value,
-      home_value: form.elements.home_value.value,
+      owns_home: form.elements.owns_home.value,
+      home_value: Math.round(c.V), balance: Math.round(c.B), heloc: Math.round(c.H), debt: Math.round(c.D),
       renewal: form.elements.renewal.value,
-      debt: form.elements.debt.value,
       call_time: form.elements.call_time.value,
       notes: form.elements.notes.value.trim(),
       page: location.pathname,
-      utm_source: utm.source || '',
-      utm_campaign: utm.campaign || ''
+      utm_source: utm.source || '', utm_campaign: utm.campaign || ''
     };
 
-    var send;
-    if (SHEET_ENDPOINT) {
-      // Google Apps Script: adds the lead to the sheet and emails Leo.
-      // A no-cors reply can't be read, so a completed request counts as sent.
-      send = fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) })
-        .then(function () { return { ok: true }; });
-    } else {
-      // Fallback until the sheet is connected: email via Formspree.
-      var fd = new FormData();
-      Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
-      fd.append('_subject', 'New refinance lead: ' + name);
-      fd.append('_replyto', email);
-      send = fetch(FORMSPREE, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
-    }
-
-    send
-      .then(function (res) {
-        if (!res.ok) throw new Error('send failed');
-        if (window.fbq) fbq('track', 'Lead', { content_name: 'Refinance Analysis' });
+    fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) })
+      .then(function () {
+        // Facebook only counts qualified homeowners as leads, so it learns to find more of them.
+        if (window.fbq) {
+          if (c.status !== 'Not qualified') fbq('track', 'Lead', { content_name: 'Debt Consolidation Refinance', status: c.status });
+          else fbq('trackCustom', 'RefiNotQualified');
+        }
         try { sessionStorage.setItem('lf_refi_name', name.split(' ')[0]); } catch (e) {}
-        setTimeout(function () { location.href = '/refinance-thank-you.html'; }, 400);
+        setTimeout(function () { location.href = '/refinance-thank-you.html' + (c.status === 'Not qualified' ? '?r=nq' : ''); }, 400);
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Get My Free Analysis';
-        err('Something went wrong sending your request. Please try again, or call 416-356-6968.');
+        setErr('lpErr', 'Something went wrong sending your request. Please try again, or call 416-356-6968.');
       });
   });
 })();
