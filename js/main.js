@@ -51,14 +51,15 @@
     var banner = document.createElement('div');
     banner.id = 'lf-cookie';
     banner.innerHTML =
-      '<p>We use cookies to analyse site traffic via Google Analytics, helping us improve your' +
-      ' experience. By clicking <strong>Accept</strong> you consent to analytics cookies in' +
+      '<p>We use cookies to analyse site traffic (Google Analytics) and measure our Facebook and' +
+      ' Instagram ads (Meta Pixel), helping us improve your experience. By clicking <strong>Accept</strong>' +
+      ' you consent to these cookies in' +
       ' accordance with <a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/' +
       'the-personal-information-protection-and-electronic-documents-act-pipeda/" target="_blank"' +
       ' rel="noopener">PIPEDA</a>.</p>' +
       '<div class="lf-ck-btns">' +
       '<button id="lf-ck-decline">Decline</button>' +
-      '<button id="lf-ck-accept">Accept Analytics</button>' +
+      '<button id="lf-ck-accept">Accept</button>' +
       '</div>';
     document.body.appendChild(banner);
 
@@ -70,6 +71,7 @@
     document.getElementById('lf-ck-accept').addEventListener('click', function () {
       localStorage.setItem(KEY, 'accepted');
       loadGA();
+      if (window.fbq) fbq('consent', 'grant');
       dismiss();
     });
     document.getElementById('lf-ck-decline').addEventListener('click', function () {
@@ -210,6 +212,7 @@ document.querySelectorAll('form[data-ajax]').forEach(form => {
         headers: { 'Accept': 'application/json' }
       });
       if (res.ok) {
+        if (window.fbq) fbq('track','Lead',{content_name: document.title});
         form.style.display = 'none';
         const success = form.closest('.form-container, .form-wrap')?.querySelector('.form-success');
         if (success) success.style.display = 'block';
@@ -990,7 +993,8 @@ function calcPayment() {
 // ── COOKIE CONSENT BANNER ────────────────────────────────────────
 (function () {
   const KEY = 'lf_cookie_consent';
-  if (localStorage.getItem(KEY)) return;
+  // Duplicate banner: the PIPEDA banner at the top of this file handles consent.
+  if (true || localStorage.getItem(KEY)) return;
 
   const banner = document.createElement('div');
   banner.id = 'cookie-banner';
@@ -998,7 +1002,7 @@ function calcPayment() {
   banner.setAttribute('aria-label', 'Cookie consent');
   banner.innerHTML =
     '<div id="cookie-banner-inner">' +
-      '<p id="cookie-banner-text">We use Google Analytics to understand how visitors use this site. No personal information is collected. ' +
+      '<p id="cookie-banner-text">We use Google Analytics and the Meta Pixel to understand how visitors use this site and to measure our Facebook and Instagram ads. ' +
         '<a href="/contact.html" style="color:var(--gold);font-weight:600;">Learn more</a>.</p>' +
       '<div id="cookie-banner-btns">' +
         '<button id="cookie-decline">Decline</button>' +
@@ -1009,6 +1013,7 @@ function calcPayment() {
 
   function dismiss(choice) {
     localStorage.setItem(KEY, choice);
+    if (choice === 'accepted' && window.fbq) fbq('consent', 'grant');
     banner.classList.add('cookie-banner-hide');
     setTimeout(() => banner.remove(), 400);
   }

@@ -64,6 +64,19 @@
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://leofalkovsky.ca/"},{"@type":"ListItem","position":2,"name":"Webinars","item":"https://leofalkovsky.ca/webinars/"},{"@type":"ListItem","position":3,"name":"Rental Cash Damming Webinar","item":"https://leofalkovsky.ca/webinars/rental-cash-damming-webinar.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Rental Cash Damming: Turn Your Rental Property Into a Tax-Deduction Machine","description":"Free live webinar: Leo Falkovsky explains how Rental Cash Damming converts non-deductible personal mortgage interest into a growing tax refund — legally, without paying more each month.","startDate":"2026-06-05T19:00:00-04:00","endDate":"2026-06-05T20:00:00-04:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","location":{"@type":"VirtualLocation","url":"https://leofalkovsky.ca/webinars/rental-cash-damming-webinar.html"},"image":"https://leofalkovsky.ca/images/41-redmond.jpg","organizer":{"@type":"Person","name":"Leo Falkovsky","url":"https://leofalkovsky.ca/about.html"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","availability":"https://schema.org/InStock","url":"https://leofalkovsky.ca/webinars/rental-cash-damming-webinar.html"},"url":"https://leofalkovsky.ca/webinars/rental-cash-damming-webinar.html"}</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+try{if(localStorage.getItem('lf_cookie_consent')!=='accepted')fbq('consent','revoke');}catch(e){fbq('consent','revoke');}
+fbq('init','868954859565593');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Webinar: rental-cash-damming-webinar'});
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <nav id="nav">
@@ -362,6 +375,7 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
       headers: { 'Accept': 'application/json' }
     });
     if (res.ok) {
+      if (window.fbq) fbq('track','CompleteRegistration',{content_name:'rental-cash-damming-webinar'});
       this.style.display = 'none';
       document.getElementById('regSuccess').style.display = 'block';
     } else {
