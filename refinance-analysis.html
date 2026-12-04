@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Refinance Analysis | Leo Falkovsky, Mortgage Broker</title>
+  <meta name="description" content="Find out if refinancing your mortgage actually saves you money. Free, no-obligation analysis of your penalty, break-even point and net savings from Leo Falkovsky, Mortgage Broker, 8Twelve Mortgage." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://leofalkovsky.ca/refinance-analysis.html" />
+  <meta property="og:title" content="Should You Refinance? Get a Free, Honest Analysis" />
+  <meta property="og:description" content="Your penalty, break-even point and real savings, worked out for your mortgage. Sometimes the answer is don't refinance, and I'll tell you that too." />
+  <meta property="og:url" content="https://leofalkovsky.ca/refinance-analysis.html" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=20" />
+  <style>
+    body { background: #f4f6f9; padding-bottom: 0 !important; }
+    #bottom-nav, #scrollTop { display: none !important; }
+    section.lp-hero { padding: 0; }
+    .lp-top { background: #fff; border-bottom: 1px solid #e5e9f0; }
+    .lp-top .in { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .lp-brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--navy-dark); line-height: 1.15; }
+    .lp-brand small { display: block; font-family: 'Inter', sans-serif; font-size: .72rem; color: var(--text-light); letter-spacing: .04em; }
+    .lp-phone { font-weight: 600; color: var(--navy); font-size: .92rem; white-space: nowrap; }
+    .lp-phone span { color: var(--text-light); font-weight: 500; margin-right: 6px; }
+
+    .lp-hero { background: linear-gradient(160deg, #1e3f6f 0%, #2a528d 60%, #3a68a8 100%); color: #fff; }
+    .lp-hero .in { max-width: 1120px; margin: 0 auto; padding: 48px 20px 56px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: start; }
+    .lp-kicker { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: rgba(255,255,255,.14); padding: 6px 12px; border-radius: 30px; margin-bottom: 18px; }
+    .lp-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; margin-bottom: 18px; }
+    .lp-hero h1 em { font-style: normal; color: #9cc3ff; }
+    .lp-hero p.sub { font-size: 1.08rem; line-height: 1.7; color: rgba(255,255,255,.9); margin-bottom: 26px; max-width: 540px; }
+    .lp-checks { list-style: none; display: grid; gap: 12px; margin-bottom: 28px; }
+    .lp-checks li { display: flex; gap: 12px; align-items: flex-start; font-size: .98rem; line-height: 1.5; }
+    .lp-checks li::before { content: '✓'; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #3b82f6; color: #fff; font-size: .8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .lp-trust { display: flex; align-items: center; gap: 14px; font-size: .85rem; color: rgba(255,255,255,.8); }
+    .lp-trust img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 2px solid rgba(255,255,255,.4); }
+
+    /* Form card */
+    .lp-card { background: #fff; color: var(--text-dark); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.28); padding: 28px 26px 24px; }
+    .lp-card h2 { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--navy-dark); margin-bottom: 4px; }
+    .lp-card .meta { font-size: .85rem; color: var(--text-light); margin-bottom: 18px; }
+    .lp-progress { height: 6px; background: #e8edf4; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+    .lp-progress div { height: 100%; width: 25%; background: #3b82f6; transition: width .35s ease; }
+    .lp-steplabel { font-size: .75rem; color: var(--text-light); font-weight: 600; letter-spacing: .04em; margin-bottom: 18px; }
+    .lp-step { display: none; }
+    .lp-step.active { display: block; animation: lpIn .3s ease; }
+    @keyframes lpIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+    .lp-q { font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; color: var(--navy-dark); }
+    .lp-opts { display: grid; gap: 10px; }
+    .lp-opt { display: block; width: 100%; text-align: left; padding: 14px 16px; border: 1.5px solid #d6dde8; border-radius: 10px; background: #fff; font: inherit; font-size: .97rem; color: var(--text-dark); cursor: pointer; transition: border-color .15s, background .15s; }
+    .lp-opt:hover { border-color: #3b82f6; background: #f3f8ff; }
+    .lp-opt.sel { border-color: #2563eb; background: #eaf2ff; font-weight: 600; }
+    .lp-field { margin-bottom: 14px; }
+    .lp-field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; color: var(--text-mid); }
+    .lp-field input, .lp-field select, .lp-field textarea { width: 100%; padding: 13px 14px; border: 1.5px solid #d6dde8; border-radius: 10px; font: inherit; font-size: 1rem; background: #fff; color: var(--text-dark); }
+    .lp-field input:focus, .lp-field select:focus, .lp-field textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+    .lp-field textarea { min-height: 70px; resize: vertical; }
+    .lp-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .lp-nav { display: flex; gap: 10px; margin-top: 18px; }
+    .lp-back { flex: none; padding: 14px 16px; border-radius: 10px; border: 1.5px solid #d6dde8; background: #fff; font: inherit; font-weight: 600; color: var(--text-mid); cursor: pointer; }
+    .lp-next { flex: 1; padding: 15px 18px; border-radius: 10px; border: none; background: #2563eb; color: #fff; font: inherit; font-size: 1.02rem; font-weight: 700; cursor: pointer; transition: background .15s; }
+    .lp-next:hover { background: #1d4fd8; }
+    .lp-next:disabled { opacity: .6; cursor: default; }
+    .lp-err { color: #b42318; font-size: .85rem; margin-top: 10px; display: none; }
+    .lp-fine { font-size: .75rem; color: var(--text-light); line-height: 1.5; margin-top: 12px; }
+    .lp-fine a { color: var(--navy); text-decoration: underline; }
+    .lp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* Sections */
+    section.lp-sec { max-width: 1120px; margin: 0 auto; padding: 64px 20px; }
+    .lp-sec h2.t { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy-dark); text-align: center; margin-bottom: 10px; }
+    .lp-sec p.lead { text-align: center; color: var(--text-mid); max-width: 640px; margin: 0 auto 36px; line-height: 1.7; }
+    .lp-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .lp-box { background: #fff; border-radius: 14px; padding: 26px 24px; box-shadow: var(--shadow-sm); }
+    .lp-box .n { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #3b82f6; margin-bottom: 6px; }
+    .lp-box h3 { font-size: 1.05rem; color: var(--navy-dark); margin-bottom: 8px; }
+    .lp-box p { font-size: .93rem; color: var(--text-mid); line-height: 1.65; }
+
+    .lp-example { background: #fff; border-radius: 16px; box-shadow: var(--shadow-md); max-width: 720px; margin: 0 auto; overflow: hidden; }
+    .lp-example .hd { background: var(--navy-dark); color: #fff; padding: 16px 24px; font-weight: 600; }
+    .lp-example table { width: 100%; border-collapse: collapse; }
+    .lp-example td { padding: 13px 24px; border-bottom: 1px solid #eef1f5; font-size: .96rem; }
+    .lp-example td:last-child { text-align: right; font-weight: 600; color: var(--navy-dark); }
+    .lp-example tr.hl td { background: #eef5ff; font-weight: 700; }
+    .lp-example .ft { padding: 14px 24px; font-size: .78rem; color: var(--text-light); line-height: 1.55; }
+
+    .lp-about { display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: center; }
+    .lp-about img { width: 100%; border-radius: 16px; box-shadow: var(--shadow-md); }
+    .lp-about h2 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--navy-dark); margin-bottom: 12px; }
+    .lp-about p { color: var(--text-mid); line-height: 1.75; margin-bottom: 12px; }
+
+    .lp-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .lp-quote { background: #fff; border-radius: 14px; padding: 24px; box-shadow: var(--shadow-sm); }
+    .lp-quote .s { color: #f5a623; letter-spacing: 2px; margin-bottom: 10px; }
+    .lp-quote p { font-size: .95rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 14px; font-style: italic; }
+    .lp-quote .who { font-weight: 700; font-size: .88rem; color: var(--navy-dark); }
+
+    .lp-faq { max-width: 760px; margin: 0 auto; }
+    .lp-faq details { background: #fff; border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
+    .lp-faq summary { font-weight: 600; color: var(--navy-dark); cursor: pointer; list-style: none; position: relative; padding-right: 28px; }
+    .lp-faq summary::after { content: '+'; position: absolute; right: 0; top: -2px; font-size: 1.3rem; color: #3b82f6; }
+    .lp-faq details[open] summary::after { content: '–'; }
+    .lp-faq details p { margin-top: 12px; color: var(--text-mid); line-height: 1.7; font-size: .95rem; }
+
+    section.lp-cta { padding: 56px 20px; }
+    .lp-cta { background: var(--navy-dark); color: #fff; text-align: center; padding: 56px 20px; }
+    .lp-cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 12px; }
+    .lp-cta p { color: rgba(255,255,255,.85); margin-bottom: 24px; }
+    .lp-cta a { display: inline-block; background: #3b82f6; color: #fff; font-weight: 700; padding: 16px 30px; border-radius: 10px; }
+
+    .lp-foot { background: #0f2240; color: rgba(255,255,255,.7); font-size: .8rem; line-height: 1.7; padding: 28px 20px; text-align: center; }
+    .lp-foot img { height: 34px; border-radius: 6px; margin: 0 auto 12px; }
+    .lp-foot a { color: rgba(255,255,255,.85); text-decoration: underline; margin: 0 6px; }
+
+    @media (max-width: 900px) {
+      .lp-hero .in { grid-template-columns: 1fr; gap: 28px; padding: 32px 18px 40px; }
+      .lp-grid3, .lp-quotes { grid-template-columns: 1fr; }
+      .lp-about { grid-template-columns: 1fr; }
+      .lp-about img { max-width: 360px; margin: 0 auto; }
+      .lp-phone span { display: none; }
+      .lp-checks { display: none; }
+      .lp-brand small { font-size: .6rem; }
+      section.lp-sec { padding: 44px 18px; }
+      .lp-hero p.sub { margin-bottom: 0; font-size: 1rem; }
+      .lp-hero h1 { margin-bottom: 12px; }
+      .lp-kicker { margin-bottom: 12px; }
+      .lp-trust { display: none; }
+    }
+    @media (max-width: 420px) {
+      .lp-row2 { grid-template-columns: 1fr; gap: 0; }
+      .lp-card { padding: 22px 18px 20px; }
+    }
+  </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+try{if(localStorage.getItem('lf_cookie_consent')!=='accepted')fbq('consent','revoke');}catch(e){fbq('consent','revoke');}
+fbq('init','868954859565593');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Refinance Analysis Funnel'});
+</script>
+<!-- End Meta Pixel -->
+</head>
+<body>
+
+<header class="lp-top">
+  <div class="in">
+    <div class="lp-brand">Leo Falkovsky<small>MORTGAGE BROKER · 8TWELVE MORTGAGE</small></div>
+    <a class="lp-phone" href="tel:+14163566968"><span>Questions?</span>416-356-6968</a>
+  </div>
+</header>
+
+<section class="lp-hero">
+  <div class="in">
+    <div>
+      <div class="lp-kicker">Free · No obligation · Barrie &amp; GTA</div>
+      <h1>Should you refinance? <em>Find out what it really saves you.</em></h1>
+      <p class="sub">Before you renew or refinance, I'll work out the real numbers for your mortgage. Sometimes the honest answer is "don't refinance," and I'll tell you that too.</p>
+      <ul class="lp-checks">
+        <li><span><strong>Your exact penalty</strong> for breaking your current mortgage</span></li>
+        <li><span><strong>Your break-even point:</strong> how many months until the savings cover the costs</span></li>
+        <li><span><strong>Your net savings</strong> after every fee, compared with simply renewing</span></li>
+        <li><span><strong>Options for high-interest debt</strong> and home equity, if they apply to you</span></li>
+      </ul>
+      <div class="lp-trust">
+        <img src="/images/leo-desk-640.jpg" alt="Leo Falkovsky, Mortgage Broker" />
+        <div>Leo Falkovsky, Mortgage Broker<br />Rated 5★ on Google</div>
+      </div>
+    </div>
+
+    <div class="lp-card" id="analysis">
+      <h2>Get my free refinance analysis</h2>
+      <div class="meta">Takes about 60 seconds. No credit check.</div>
+      <div class="lp-progress"><div id="lpBar"></div></div>
+      <div class="lp-steplabel" id="lpStepLabel">STEP 1 OF 4</div>
+
+      <form id="lpForm" novalidate>
+        <div class="lp-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <input type="hidden" name="goal" />
+        <input type="hidden" name="balance" />
+        <input type="hidden" name="home_value" />
+        <input type="hidden" name="renewal" />
+        <input type="hidden" name="debt" />
+
+        <!-- Step 1 -->
+        <div class="lp-step active" data-step="1">
+          <div class="lp-q">What would you like refinancing to do for you?</div>
+          <div class="lp-opts" data-field="goal">
+            <button type="button" class="lp-opt">Lower my monthly payment</button>
+            <button type="button" class="lp-opt">Pay off credit cards or other debt</button>
+            <button type="button" class="lp-opt">Take out equity (renovation, investment, other)</button>
+            <button type="button" class="lp-opt">My mortgage is renewing soon</button>
+            <button type="button" class="lp-opt">Pay my mortgage off faster (e.g. Manulife One)</button>
+            <button type="button" class="lp-opt">Not sure yet, just want the numbers</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="lp-step" data-step="2">
+          <div class="lp-q">Roughly how much do you owe on your mortgage?</div>
+          <div class="lp-opts" data-field="balance">
+            <button type="button" class="lp-opt">Under $250,000</button>
+            <button type="button" class="lp-opt">$250,000 – $500,000</button>
+            <button type="button" class="lp-opt">$500,000 – $750,000</button>
+            <button type="button" class="lp-opt">Over $750,000</button>
+          </div>
+          <div class="lp-field" style="margin-top:18px;">
+            <label for="lpHome">Approximate home value</label>
+            <select id="lpHome" data-hidden="home_value">
+              <option value="">Choose a range</option>
+              <option>Under $500,000</option>
+              <option>$500,000 – $750,000</option>
+              <option>$750,000 – $1,000,000</option>
+              <option>$1,000,000 – $1,500,000</option>
+              <option>Over $1,500,000</option>
+            </select>
+          </div>
+          <div class="lp-nav"><button type="button" class="lp-back">←</button><button type="button" class="lp-next" data-next>Continue</button></div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="lp-step" data-step="3">
+          <div class="lp-q">When does your current mortgage term end?</div>
+          <div class="lp-opts" data-field="renewal">
+            <button type="button" class="lp-opt">Within 6 months</button>
+            <button type="button" class="lp-opt">6 – 12 months</button>
+            <button type="button" class="lp-opt">1 – 2 years</button>
+            <button type="button" class="lp-opt">More than 2 years</button>
+            <button type="button" class="lp-opt">Not sure</button>
+          </div>
+          <div class="lp-field" style="margin-top:18px;">
+            <label for="lpDebt">Other debt (credit cards, car or personal loans)</label>
+            <select id="lpDebt" data-hidden="debt">
+              <option value="">Choose one</option>
+              <option>None</option>
+              <option>Under $25,000</option>
+              <option>$25,000 – $50,000</option>
+              <option>$50,000 – $100,000</option>
+              <option>Over $100,000</option>
+            </select>
+          </div>
+          <div class="lp-nav"><button type="button" class="lp-back">←</button><button type="button" class="lp-next" data-next>Continue</button></div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="lp-step" data-step="4">
+          <div class="lp-q">Where should I send your analysis?</div>
+          <div class="lp-field"><label for="lpName">Full name</label><input id="lpName" name="name" type="text" autocomplete="name" required /></div>
+          <div class="lp-row2">
+            <div class="lp-field"><label for="lpPhone">Phone</label><input id="lpPhone" name="phone" type="tel" autocomplete="tel" required /></div>
+            <div class="lp-field"><label for="lpEmail">Email</label><input id="lpEmail" name="email" type="email" autocomplete="email" required /></div>
+          </div>
+          <div class="lp-field">
+            <label for="lpTime">Best time to reach you</label>
+            <select id="lpTime" name="call_time">
+              <option>Any time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+          <div class="lp-field"><label for="lpNotes">Anything I should know? (optional)</label><textarea id="lpNotes" name="notes"></textarea></div>
+          <div class="lp-nav"><button type="button" class="lp-back">←</button><button type="submit" class="lp-next" id="lpSubmit">Get My Free Analysis</button></div>
+          <div class="lp-err" id="lpErr"></div>
+          <p class="lp-fine">By submitting, you agree that Leo Falkovsky may contact you by phone, text or email about your request. No obligation, and your information is never sold. See our <a href="/privacy.html" target="_blank">Privacy Policy</a>.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <h2 class="t">What your analysis covers</h2>
+  <p class="lead">Most people only compare interest rates. The rate matters, but the penalty and fees decide whether refinancing actually saves you money.</p>
+  <div class="lp-grid3">
+    <div class="lp-box"><div class="n">01</div><h3>The cost to switch</h3><p>Your prepayment penalty (three months' interest or the interest rate differential), plus legal, appraisal and discharge fees.</p></div>
+    <div class="lp-box"><div class="n">02</div><h3>When you break even</h3><p>The number of months before your savings cover those costs. If you'd sell or move before then, refinancing may not be worth it.</p></div>
+    <div class="lp-box"><div class="n">03</div><h3>What you keep</h3><p>Your net savings over the term compared with renewing as is, plus options for consolidating debt or using your equity.</p></div>
+  </div>
+</section>
+
+<section class="lp-sec" style="padding-top:0;">
+  <div class="lp-example">
+    <div class="hd">Sample analysis (illustrative only)</div>
+    <table>
+      <tr><td>Mortgage balance</td><td>$420,000</td></tr>
+      <tr><td>Current rate → new rate (fixed)</td><td>6.49% → 5.49%</td></tr>
+      <tr><td>Monthly payment saving</td><td>$282</td></tr>
+      <tr><td>Break-even point</td><td>29 months</td></tr>
+      <tr class="hl"><td>Net 5-year savings after penalty</td><td>$8,720</td></tr>
+    </table>
+    <div class="ft">This example is for illustration only and isn't a quote or a promise of savings. Your results depend on your lender, your penalty, current rates and your approval. Rates and terms are subject to change and to lender qualification.</div>
+  </div>
+</section>
+
+<section class="lp-sec" style="padding-top:8px;">
+  <div class="lp-about">
+    <img src="/images/leo-desk-640.jpg" alt="Leo Falkovsky at his desk" loading="lazy" />
+    <div>
+      <h2>Straight answers, not a sales pitch</h2>
+      <p>I'm Leo Falkovsky, a licensed mortgage broker with 8Twelve Mortgage, serving Barrie, Simcoe County and the GTA. As a broker I compare options across many lenders, not just one bank.</p>
+      <p>Many of my clients have been with me for over a decade. That only happens when you tell people the truth about their numbers, including when the right move is to stay put.</p>
+      <p style="font-size:.85rem;color:var(--text-light);">Leo Falkovsky, Mortgage Broker, FSRA licence #M09000003 · 8Twelve Mortgage, FSRA licence #13230</p>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec" style="padding-top:8px;">
+  <h2 class="t">What clients say</h2>
+  <p class="lead">A few words from long-time clients.</p>
+  <div class="lp-quotes">
+    <div class="lp-quote"><div class="s">★★★★★</div><p>"My husband and I have been clients of Leo for over six years, and we are very happy with his services. Leo consistently provides top-notch service and advice."</p><div class="who">Laura &amp; Jeff Merlin</div></div>
+    <div class="lp-quote"><div class="s">★★★★★</div><p>"Our experience was awesome, very happy with his services. He's very knowledgeable and great at negotiating everything from our mortgage rate to our house purchase!"</p><div class="who">Irene &amp; Sam</div></div>
+    <div class="lp-quote"><div class="s">★★★★★</div><p>"I have been dealing with Leo for the last 12 years and can definitely vouch for his highly effective manner in both real-estate and the mortgage field."</p><div class="who">Dave Schultz</div></div>
+  </div>
+</section>
+
+<section class="lp-sec" style="padding-top:8px;">
+  <h2 class="t" style="margin-bottom:28px;">Common questions</h2>
+  <div class="lp-faq">
+    <details><summary>Does this cost anything?</summary><p>No. The analysis is free and there's no obligation. Brokers are usually paid by the lender when a mortgage funds, so you don't pay me a fee for a standard refinance. If a fee ever applied in your situation, for example with some private mortgages, I'd tell you in writing before you agreed to anything.</p></details>
+    <details><summary>Will this affect my credit score?</summary><p>No. The analysis is based on the information you share with me. A credit check only happens later if you decide to apply, and only with your permission.</p></details>
+    <details><summary>My mortgage isn't up for renewal yet. Is it too early?</summary><p>Not at all. Breaking a mortgage early can still make sense, especially to clear high-interest debt. Your penalty is the key number, and I'll work it out for you. If waiting until renewal is better, I'll say so.</p></details>
+    <details><summary>What happens after I submit the form?</summary><p>I'll contact you, usually within one business day, to confirm a few details. Then I'll go through your analysis with you by phone or video call.</p></details>
+  </div>
+</section>
+
+<section class="lp-cta">
+  <h2>Find out if refinancing makes sense for you</h2>
+  <p>Free, honest and no obligation.</p>
+  <a href="#analysis">Get My Free Analysis</a>
+</section>
+
+<footer class="lp-foot">
+  <img src="/images/8Twelve_Mortgage_Logo_Reverse.jpg" alt="8Twelve Mortgage" />
+  <div>Leo Falkovsky, Mortgage Broker, FSRA licence #M09000003 · 8Twelve Mortgage, FSRA licence #13230</div>
+  <div>All mortgages are subject to lender approval. Rates and terms are subject to change.</div>
+  <div style="margin-top:8px;"><a href="/privacy.html">Privacy Policy</a><a href="/refinance.html">Learn about refinancing</a><a href="tel:+14163566968">416-356-6968</a></div>
+  <div style="margin-top:8px;">© 2026 Leo Falkovsky · leofalkovsky.ca</div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script>
+(function () {
+  // Paste the Apps Script Web app URL (ends in /exec) here to send leads to the Google Sheet.
+  var SHEET_ENDPOINT = '';
+  var FORMSPREE = 'https://formspree.io/f/xwlegopv';
+
+  var form = document.getElementById('lpForm');
+  var steps = form.querySelectorAll('.lp-step');
+  var bar = document.getElementById('lpBar');
+  var label = document.getElementById('lpStepLabel');
+  var current = 1, total = steps.length;
+
+  // Keep ad tracking details so we know which ad sent each lead.
+  var qs = new URLSearchParams(location.search);
+  var utm = { source: qs.get('utm_source') || '', campaign: qs.get('utm_campaign') || '' };
+  try {
+    if (utm.source || utm.campaign) sessionStorage.setItem('lf_utm', JSON.stringify(utm));
+    else utm = JSON.parse(sessionStorage.getItem('lf_utm') || '{}');
+  } catch (e) {}
+
+  function show(n) {
+    current = n;
+    steps.forEach(function (s) { s.classList.toggle('active', +s.dataset.step === n); });
+    bar.style.width = (n / total * 100) + '%';
+    label.textContent = 'STEP ' + n + ' OF ' + total;
+    if (window.fbq && n > 1) fbq('trackCustom', 'RefiFormStep', { step: n });
+    var card = document.getElementById('analysis');
+    if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Option buttons
+  form.querySelectorAll('.lp-opts').forEach(function (group) {
+    var field = group.dataset.field;
+    group.querySelectorAll('.lp-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        group.querySelectorAll('.lp-opt').forEach(function (b) { b.classList.remove('sel'); });
+        btn.classList.add('sel');
+        form.elements[field].value = btn.textContent.trim();
+        // Step 1 has only buttons, so move on straight away.
+        if (current === 1) setTimeout(function () { show(2); }, 180);
+      });
+    });
+  });
+
+  // Selects that fill hidden fields
+  form.querySelectorAll('select[data-hidden]').forEach(function (sel) {
+    sel.addEventListener('change', function () { form.elements[sel.dataset.hidden].value = sel.value; });
+  });
+
+  form.querySelectorAll('[data-next]').forEach(function (btn) {
+    btn.addEventListener('click', function () { show(current + 1); });
+  });
+  form.querySelectorAll('.lp-back').forEach(function (btn) {
+    btn.addEventListener('click', function () { show(current - 1); });
+  });
+
+  function err(msg) {
+    var e = document.getElementById('lpErr');
+    e.textContent = msg; e.style.display = msg ? 'block' : 'none';
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = form.elements.name.value.trim();
+    var phone = form.elements.phone.value.trim();
+    var email = form.elements.email.value.trim();
+    if (!name) return err('Please enter your name.');
+    if (phone.replace(/\D/g, '').length < 10) return err('Please enter a phone number with area code.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Please enter a valid email address.');
+    if (form.elements.website.value) return; // spam trap
+    err('');
+
+    var btn = document.getElementById('lpSubmit');
+    btn.disabled = true; btn.textContent = 'Sending…';
+
+    var data = {
+      name: name, phone: phone, email: email,
+      goal: form.elements.goal.value,
+      balance: form.elements.balance.value,
+      home_value: form.elements.home_value.value,
+      renewal: form.elements.renewal.value,
+      debt: form.elements.debt.value,
+      call_time: form.elements.call_time.value,
+      notes: form.elements.notes.value.trim(),
+      page: location.pathname,
+      utm_source: utm.source || '',
+      utm_campaign: utm.campaign || ''
+    };
+
+    // 1) Google Sheet (doesn't block the visitor if it fails)
+    if (SHEET_ENDPOINT) {
+      try {
+        fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+      } catch (e) {}
+    }
+
+    // 2) Email to Leo via Formspree
+    var fd = new FormData();
+    Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
+    fd.append('_subject', 'New refinance lead: ' + name);
+    fd.append('_replyto', email);
+
+    fetch(FORMSPREE, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) throw new Error('send failed');
+        if (window.fbq) fbq('track', 'Lead', { content_name: 'Refinance Analysis' });
+        try { sessionStorage.setItem('lf_refi_name', name.split(' ')[0]); } catch (e) {}
+        setTimeout(function () { location.href = '/refinance-thank-you.html'; }, 400);
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Get My Free Analysis';
+        err('Something went wrong sending your request. Please try again, or call 416-356-6968.');
+      });
+  });
+})();
+</script>
+</body>
+</html>
