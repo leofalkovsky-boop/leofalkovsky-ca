@@ -525,8 +525,8 @@ fbq('track','PageView');
       <h2 class="gate-title">The Smart Buy Playbook<br /><span style="color:var(--gold-dark);">2026 Edition</span></h2>
       <p class="gate-sub">Enter your name and email below. You'll get instant access — plus Leo will send you weekly mortgage insights from Barrie.</p>
       <form class="gate-form" onsubmit="submitGate(event)">
-        <input type="text" id="gateName" placeholder="Your first name" required />
-        <input type="email" id="gateEmail" placeholder="Your email address" required />
+        <input type="text" id="gateName" name="name" placeholder="Your first name" required />
+        <input type="email" id="gateEmail" name="email" placeholder="Your email address" required />
         <button type="submit" class="btn btn-primary gate-submit">Send Me the Playbook →</button>
       </form>
       <p class="gate-fine">No spam. Unsubscribe any time. Your info stays with Leo — never sold.</p>
@@ -554,6 +554,7 @@ function closeGate() {
 }
 function submitGate(e) {
   e.preventDefault();
+  if (window.lfSubmit) lfSubmit({ body: new FormData(e.target) });
   document.getElementById('gateForm').style.display = 'none';
   document.getElementById('gateSuccess').style.display = 'block';
   // Auto-open the playbook after 2s
