@@ -294,8 +294,8 @@ fbq('track','PageView');
       <h2 class="gate-title">The Smart Buy Playbook<br /><span style="color:var(--gold-dark);">2026 Edition</span></h2>
       <p class="gate-sub">Enter your name and email. You'll get instant access — plus Leo will send you weekly mortgage insights from Barrie.</p>
       <form class="gate-form" onsubmit="submitGate(event)">
-        <input type="text" id="gateName" placeholder="Your first name" required />
-        <input type="email" id="gateEmail" placeholder="Your email address" required />
+        <input type="text" id="gateName" name="name" placeholder="Your first name" required />
+        <input type="email" id="gateEmail" name="email" placeholder="Your email address" required />
         <button type="submit" class="btn btn-primary gate-submit">Send Me the Playbook →</button>
       </form>
       <p class="gate-fine">No spam. Unsubscribe any time.</p>
@@ -328,7 +328,7 @@ async function submitOptin(e) {
   fd.append('email', emailEl.value);
   fd.append('_type', 'optin');
   try {
-    await fetch('https://formspree.io/f/xwlegopv', {
+    await lfSubmit({
       method: 'POST', body: fd, headers: { 'Accept': 'application/json' }
     });
   } catch(err) {}
@@ -339,7 +339,7 @@ async function submitGate(e) {
   const btn = form.querySelector('button[type=submit]');
   if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
   try {
-    await fetch('https://formspree.io/f/xwlegopv', {
+    await lfSubmit({
       method: 'POST',
       body: new FormData(form),
       headers: { 'Accept': 'application/json' }

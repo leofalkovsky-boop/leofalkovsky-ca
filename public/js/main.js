@@ -1,3 +1,28 @@
+// ── LEAD SENDER (Google Sheet + email alert, replaces Formspree) ─────
+window.LF_LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfvNcJt9ynDbmjwgrM5NP1YfUzMQj-mN7yTpmcdrR42GVkSqnjy4i8HN_AlH9z13U9/exec';
+window.lfSubmit = async function (opts) {
+  const params = new URLSearchParams();
+  const body = opts && opts.body;
+  try {
+    if (body instanceof FormData) {
+      body.forEach((v, k) => { if (typeof v === 'string') params.append(k, v); });
+    } else if (typeof body === 'string') {
+      const obj = JSON.parse(body);
+      Object.keys(obj).forEach(k => params.append(k, obj[k]));
+    }
+  } catch (err) {}
+  params.set('page', location.pathname);
+  params.set('title', document.title);
+  const q = new URLSearchParams(location.search);
+  ['utm_source', 'utm_campaign'].forEach(k => { if (q.get(k)) params.set(k, q.get(k)); });
+  try {
+    await fetch(window.LF_LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: params, keepalive: true });
+    return { ok: true, json: async () => ({ ok: true }) };
+  } catch (err) {
+    return { ok: false, json: async () => ({ ok: false }) };
+  }
+};
+
 /* main.js — leofalkovsky.ca */
 'use strict';
 
@@ -100,7 +125,7 @@ document.querySelectorAll('form[data-ajax]').forEach(form => {
     const btn = form.querySelector('[type=submit]');
     if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
     try {
-      const res = await fetch('https://formspree.io/f/xwlegopv', {
+      const res = await lfSubmit({
         method: 'POST',
         body: new FormData(form),
         headers: { 'Accept': 'application/json' }
@@ -828,7 +853,7 @@ document.querySelectorAll('[data-share]').forEach(btn => {
       const btn = finalForm.querySelector('[type=submit]');
       if (btn) { btn.disabled = true; btn.textContent = 'Submitting…'; }
       try {
-        const res = await fetch('https://formspree.io/f/xwlegopv', {
+        const res = await lfSubmit({
           method: 'POST',
           body: new FormData(finalForm),
           headers: { 'Accept': 'application/json' }

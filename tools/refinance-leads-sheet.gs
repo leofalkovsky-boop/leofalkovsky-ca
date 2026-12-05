@@ -1,5 +1,12 @@
 /**
- * Refinance Leads → Google Sheet (debt consolidation, 75% LTV check)
+ * Website Leads → Google Sheet + email (replaces Formspree)
+ *
+ * Every form on leofalkovsky.ca posts here. Refinance funnel submissions go to
+ * the "Leads" tab with the 75% LTV check below. All other forms (contact,
+ * webinars, Playbook downloads, podcast, etc.) go to the "Website Leads" tab and
+ * every one emails leo@leofalkovsky.com.
+ *
+ * Refinance Leads (debt consolidation, 75% LTV check)
  *
  * Receives refinance funnel submissions from leofalkovsky.ca, works out whether
  * the new mortgage (current mortgage + HELOC + debt payoff) fits within 75% of
@@ -14,12 +21,16 @@ var SHEET_NAME = 'Leads';
 var NOTIFY_EMAIL = 'leo@leofalkovsky.com';
 var MAX_LTV = 0.75;
 var MIN_ROOM = 5000;
+var GENERAL_SHEET = 'Website Leads';
+var GENERAL_HEADERS = ['Submitted', 'Form', 'Name', 'Email', 'Phone', 'Details', 'Page', 'Ad Source', 'Ad Campaign', 'Status'];
+var SKIP_KEYS = ['website', 'page', 'title', 'name', 'first', 'last', 'email', 'phone', 'utm_source', 'utm_campaign', '_type', '_subject', '_gotcha'];
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
 
   // Spam trap: real visitors never fill the hidden "website" field.
   if (p.website) return ok_();
+  if (p.home_value === undefined && p.owns_home === undefined) return general_(e);
   if (!p.name || (!p.email && !p.phone)) return ok_();
 
   var c = assess_(p);
@@ -85,9 +96,72 @@ function notify_(p, c) {
   MailApp.sendEmail(NOTIFY_EMAIL, tag + ': New refinance lead: ' + clean_(p.name), lines.join('\n'), opts);
 }
 
+// ── All other website forms ─────────────────────────────────────────
+function general_(e) {
+  var p = e.parameter || {};
+  if (!p.email && !p.phone) return ok_();
+  var name = p.name || [p.first, p.last].filter(String).join(' ');
+  var form = formLabel_(p);
+  var details = [];
+  Object.keys(e.parameters || {}).forEach(function (k) {
+    if (SKIP_KEYS.indexOf(k) !== -1) return;
+    var v = e.parameters[k].join(', ');
+    if (v) details.push(k + ': ' + v);
+  });
+  var when = Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd HH:mm');
+  var row = [when, form, clean_(name), clean_(p.email), clean_(p.phone), clean_(details.join('\n')),
+             clean_(p.page), clean_(p.utm_source), clean_(p.utm_campaign), 'New'];
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.openById(SHEET_ID);
+    var sh = ss.getSheetByName(GENERAL_SHEET);
+    if (!sh) {
+      sh = ss.insertSheet(GENERAL_SHEET, 0);
+      sh.appendRow(GENERAL_HEADERS);
+      sh.getRange(1, 1, 1, GENERAL_HEADERS.length).setFontWeight('bold').setBackground('#0a1f44').setFontColor('#ffffff');
+      sh.setFrozenRows(1);
+    }
+    sh.appendRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+
+  var lines = [
+    'Form: ' + form,
+    '',
+    'Name: ' + clean_(name),
+    'Email: ' + clean_(p.email),
+    'Phone: ' + clean_(p.phone)
+  ];
+  if (details.length) lines.push('', details.join('\n'));
+  lines.push('', 'Page: https://leofalkovsky.ca' + clean_(p.page));
+  if (p.utm_source) lines.push('Ad: ' + clean_(p.utm_source) + ' / ' + clean_(p.utm_campaign));
+  lines.push('', 'Lead sheet: ' + SpreadsheetApp.openById(SHEET_ID).getUrl());
+  var opts = {};
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email || '')) opts.replyTo = p.email;
+  MailApp.sendEmail(NOTIFY_EMAIL, 'New website lead (' + form + '): ' + (clean_(name) || clean_(p.email)), lines.join('\n'), opts);
+  return ok_();
+}
+
+function formLabel_(p) {
+  var page = String(p.page || '');
+  if (p.webinar) return 'Webinar registration: ' + p.webinar;
+  if (/mortgage-secrets/.test(page)) return 'Webinar registration: mortgage-secrets';
+  if (/webinars\/(index(\.html)?)?$/.test(page)) return 'Webinar replay request';
+  if (/contact/.test(page)) return 'Contact form';
+  if (/save-on-your-mortgage/.test(page)) return 'Save on your mortgage';
+  if (/apply/.test(page)) return 'Mortgage application';
+  if (/podcast/.test(page)) return 'Podcast sign-up';
+  if (p._type === 'optin') return 'Newsletter opt-in';
+  if (/blog\//.test(page)) return 'Smart Buy Playbook download';
+  return String(p.title || page || 'Website form').slice(0, 80);
+}
+
 // Opening the Web app URL in a browser just confirms it is running.
 function doGet() {
-  return ContentService.createTextOutput('Refinance lead endpoint is running.');
+  return ContentService.createTextOutput('Website lead endpoint is running.');
 }
 
 function toNum_(v) {

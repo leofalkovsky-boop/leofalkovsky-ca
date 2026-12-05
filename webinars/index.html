@@ -347,7 +347,7 @@ fbq('track','PageView');
       <h3>Free Replay Access</h3>
       <p>Get instant access to all past webinar recordings — no credit card, no sales calls. Just your email.</p>
       <form class="replay-form" id="replayForm">
-        <input type="email" placeholder="your@email.com" required />
+        <input type="email" name="email" placeholder="your@email.com" required />
         <button type="submit" class="btn btn-primary">Watch Replays →</button>
       </form>
     </div>
@@ -443,7 +443,7 @@ document.getElementById('replayForm').addEventListener('submit', async function(
   const btn = this.querySelector('button[type=submit]');
   if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
   try {
-    await fetch('https://formspree.io/f/xwlegopv', {
+    await lfSubmit({
       method: 'POST',
       body: new FormData(this),
       headers: { 'Accept': 'application/json' }
