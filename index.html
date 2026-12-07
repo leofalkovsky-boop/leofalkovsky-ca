@@ -366,7 +366,7 @@ fbq('track','PageView');
 </div>
 
 <!-- ── HERO ─────────────────────────────────────────────────────── -->
-<section class="hero" id="hero">
+<section class="hero hero-email" id="hero">
   <!-- Background photo -->
   <div class="hero-slide hero-slide-1"></div>
   <!-- Text -->
@@ -388,8 +388,42 @@ fbq('track','PageView');
     </div>
   </div>
   <!-- Leo's portrait floats over the office background -->
-  <img class="hero-leo" src="/images/Main.jpg" alt="Leo Falkovsky, Mortgage Broker" />
+  <div class="he-portrait" aria-hidden="false">
+    <div class="he-ring"></div>
+    <img class="he-leo" src="/images/leo-cutout-hero.png" alt="Leo Falkovsky, Mortgage Broker" />
+    <div class="he-name"><strong>Leo Falkovsky</strong><span>Mortgage Broker &amp; Real Estate Agent</span></div>
+  </div>
+  <div class="he-bar"></div>
 </section>
+<style>
+/* ── Hero: email-campaign style (cream · navy · gold) ── */
+#hero.hero-email { background:#F4F1EB; }
+#hero.hero-email .hero-slide, #hero.hero-email::before { display:none !important; }
+#hero.hero-email .hero-text-col { max-width:660px; padding-bottom:120px; }
+#hero.hero-email .hero-badge { background:transparent; border:0; padding:0; color:#A8873A; font-weight:700; letter-spacing:.16em; backdrop-filter:none; box-shadow:none; }
+#hero.hero-email .hero-badge::before { background:#C8A84B; }
+#hero.hero-email .hero-title { font-size:clamp(2.2rem,4.2vw,3.4rem); font-family:Georgia,'Times New Roman',serif; color:#0A1F44; text-shadow:none; font-weight:700; }
+#hero.hero-email .hero-title em { color:#A8873A; font-weight:400; }
+#hero.hero-email .hero-sub { color:#333; text-shadow:none; border-left:4px solid #C8A84B; padding-left:18px; }
+#hero.hero-email .btn-primary { background:#0A1F44; border-color:#0A1F44; color:#fff; }
+#hero.hero-email .btn-primary:hover { background:#A8873A; border-color:#A8873A; }
+#hero.hero-email .hero-community-link a { color:#0A1F44; text-decoration-color:#C8A84B; }
+#hero.hero-email .stat-num { color:#0A1F44; font-family:Georgia,serif; }
+#hero.hero-email .stat-label { color:#555; }
+.he-portrait { position:absolute; right:max(40px,5vw); top:50%; transform:translateY(-46%); width:min(40vw,560px); aspect-ratio:1; z-index:2; }
+.he-ring { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 40%,#FFFFFF 0%,#EFE8D8 70%); border:8px solid #C8A84B; box-shadow:0 20px 50px rgba(10,31,68,.15); }
+.he-leo { position:absolute; left:50%; bottom:0; transform:translateX(-50%); height:118%; width:auto; border-radius:0 0 50% 50% / 0 0 46% 46%; -webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent 100%); mask-image:linear-gradient(to bottom,#000 88%,transparent 100%); }
+.he-name { position:absolute; left:50%; bottom:-28px; transform:translateX(-50%); background:#0A1F44; color:#fff; padding:10px 26px; border-radius:10px; text-align:center; white-space:nowrap; border-bottom:3px solid #C8A84B; z-index:3; }
+.he-name strong { display:block; font-family:Georgia,serif; font-size:1.2rem; }
+.he-name span { font-size:.8rem; color:#E9E4D8; }
+.he-bar { position:absolute; left:0; right:0; bottom:0; height:44px; background:#0A1F44; border-top:5px solid #C8A84B; z-index:1; }
+@media(max-width:900px){
+  #hero.hero-email .hero-text-col { max-width:100% !important; padding:96px 20px 150px !important; }
+  #hero.hero-email .hero-sub { display:block !important; }
+  .he-portrait { position:relative; right:auto; top:auto; transform:none; width:72vw; margin:0 auto 90px; }
+  #hero.hero-email { flex-direction:column; align-items:stretch !important; }
+}
+</style>
 <style>
 #heroHeadline { transition: opacity .5s ease, transform .5s ease; }
 #heroHeadline.fading { opacity: 0; transform: translateY(12px); }
