@@ -35,12 +35,12 @@
     #hero { background: #1a2a3a !important; }
     #hero::before { content:''; position:absolute; inset:-7%; z-index:0;
       background:
-        linear-gradient(rgba(5,12,26,.48), rgba(5,12,26,.48)),
-        linear-gradient(160deg, rgba(8,18,40,.62) 0%, rgba(8,18,40,.3) 45%, rgba(8,18,40,.68) 100%),
+        linear-gradient(rgba(5,12,26,.12), rgba(5,12,26,.12)),
+        linear-gradient(160deg, rgba(8,18,40,.38) 0%, rgba(8,18,40,.08) 45%, rgba(8,18,40,.42) 100%),
         linear-gradient(90deg, rgba(200,160,60,.14) 0%, rgba(255,255,255,0) 60%, rgba(30,60,110,.2) 100%),
         url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&auto=format&fit=crop&q=90') center 50%/cover no-repeat;
       animation: kenBurnsRef 28s ease-in-out infinite alternate;
-      filter: brightness(.88) contrast(1.05) saturate(1.0); }
+      filter: brightness(1.22) contrast(1.05) saturate(1.0); }
     @keyframes kenBurnsRef {
       0%   { transform: scale(1.07) translate(1%, 0%); }
       50%  { transform: scale(1.12) translate(-1%, -1%); }
@@ -77,7 +77,7 @@ fbq('track','ViewContent',{content_name:'Refinance'});
       <li><a href="/manulife-one.html">Smith Manoeuvre</a></li>
       <li><a href="/wealth-equity.html">Build Wealth</a></li>
       <li><a href="/calculators.html">Calculators</a></li>
-      <li class="has-dropdown"><a href="#" class="dropdown-toggle">Resources <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 7L1 3h8z"/></svg></a><ul class="dropdown-menu"><li><a href="/blog/index.html">Blog</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/podcast.html">Podcast</a></li></ul></li>
+      <li class="has-dropdown"><button type="button" class="dropdown-toggle" aria-expanded="false">Resources <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 7L1 3h8z"/></svg></button><ul class="dropdown-menu"><li><a href="/blog/index.html">Blog</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/podcast.html">Podcast</a></li></ul></li>
       <li><a href="/apply.html">Apply</a></li>
       <li><a href="/about.html">About</a></li>
       <li><a href="https://leofalkovsky.com" target="_blank" rel="noopener">Real Estate</a></li>
@@ -96,9 +96,14 @@ fbq('track','ViewContent',{content_name:'Refinance'});
   <a href="/reverse-mortgage/">Reverse Mortgages</a>
   <a href="/wealth-equity.html">Build Wealth</a>
   <a href="/calculators.html">Calculators</a>
-  <a href="/blog/index.html">Blog</a>
-  <a href="/faq.html">FAQ</a>
-  <a href="/podcast.html">Podcast</a>
+  <div class="drawer-group">
+    <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-sub-resources">Resources <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 7L1 3h8z"/></svg></button>
+    <div class="drawer-submenu" id="drawer-sub-resources">
+      <a href="/blog/index.html">Blog</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/podcast.html">Podcast</a>
+    </div>
+  </div>
   <a href="/about.html">About</a>
   <a href="/apply.html">Apply</a>
   <a href="https://leofalkovsky.com" target="_blank" rel="noopener">Real Estate</a>
