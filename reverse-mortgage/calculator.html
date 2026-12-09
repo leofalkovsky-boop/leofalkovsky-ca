@@ -36,6 +36,18 @@ fbq('track','PageView');
 </script>
 <!-- End Meta Pixel -->
 
+<style>
+  .rm-photo{position:relative;overflow:hidden;background:#1a2a3a;color:#fff}
+  .rm-photo::before{content:'';position:absolute;inset:-7%;z-index:0;
+    background:linear-gradient(rgba(5,12,26,.50),rgba(5,12,26,.50)),
+      linear-gradient(160deg,rgba(8,18,40,.70) 0%,rgba(8,18,40,.35) 45%,rgba(8,18,40,.72) 100%),
+      linear-gradient(90deg,rgba(30,63,111,.35) 0%,rgba(255,255,255,0) 60%,rgba(30,60,110,.2) 100%),
+      url('https://images.unsplash.com/photo-1758691031402-5cfbeebc6162?w=1920&auto=format&fit=crop&q=85') center 35%/cover no-repeat;
+    animation:rmKenBurns 28s ease-in-out infinite alternate;filter:saturate(1.05)}
+  .rm-photo>.rm-wrap{position:relative;z-index:1}
+  @keyframes rmKenBurns{0%{transform:scale(1.07) translate(1%,0)}50%{transform:scale(1.12) translate(-1%,-1%)}100%{transform:scale(1.06) translate(0,1%)}}
+  @media (prefers-reduced-motion:reduce){.rm-photo::before{animation:none}}
+</style>
 
 </head>
 <body>
@@ -76,12 +88,17 @@ fbq('track','PageView');
 </div>
 
 <main id="main" class="rm-page">
+<section class="rm-photo rm-band">
 <div class="rm-wrap">
 <nav class="rm-crumbs" aria-label="Breadcrumb"><a href="https://leofalkovsky.ca/">Home</a> › <a href="index.html">Reverse Mortgages</a> › <span>Calculator</span></nav>
-<p class="rm-kicker" style="margin-top:18px">Reverse Mortgage Calculator</p>
-<h1 style="font-size:clamp(30px,4.2vw,42px);line-height:1.15;color:var(--rm-navy);margin:8px 0 10px">How much could you borrow, and what happens over time?</h1>
-<p style="color:var(--rm-muted);max-width:760px;margin:0 0 20px">Enter a few details for a rough estimate. It also shows how the loan balance and your remaining equity could change over 20 years. Each lender uses its own tables, so treat this as a starting point, not a quote.</p>
+<p class="rm-kicker">Reverse Mortgage Calculator</p>
+<h1>How much could you borrow, and what happens over time?</h1>
+<p class="rm-band-lead">Enter a few details for a rough estimate. It also shows how the loan balance and your remaining equity could change over 20 years. Each lender uses its own tables, so treat this as a starting point, not a quote.</p>
 
+
+</div>
+</section>
+<div class="rm-wrap" style="padding-top:28px">
 <div class="rm-calc">
   <form class="rm-calc-form" id="rm-calc" onsubmit="return false">
     <div class="rm-field"><label for="c-age">Age of youngest homeowner</label>
@@ -126,6 +143,7 @@ fbq('track','PageView');
 </div>
 <div class="rm-wrap rm-disclaimer"><p>The information in this guide is general education, not financial, legal or tax advice. Reverse mortgage products, rates, fees and lending areas change and vary by lender; all loans are subject to lender approval. Confirm current terms with the lender and get independent legal advice before signing. Last reviewed December 2026.</p></div>
 </main>
+<div id="vip-banner" style="width:100%;line-height:0;"><img src="../images/2160x720.png" alt="Leo Falkovsky — Mortgage Broker &amp; Real Estate Agent | 8Twelve Mortgage | RE/MAX Hallmark Chay Realty" style="width:100%;height:auto;display:block;" loading="lazy" /></div>
 <footer><div class="container"><div class="footer-grid"><div><div class="footer-brand-name">Leo Falkovsky</div><div class="footer-brand-tag">Mortgage Broker &amp; Real Estate Agent</div><p class="footer-brand-desc">Ontario's certified Manulife One specialist. Serving GTA and Simcoe County.</p></div><div class="footer-col"><h4>Services</h4><div class="footer-links"><a href="../manulife-one.html">Manulife One</a><a href="../refinance.html">Refinancing</a><a href="../contact.html">Home Purchase</a></div></div><div class="footer-col"><h4>Locations</h4><div class="footer-links"><a href="../barrie.html">Barrie</a><a href="../innisfil.html">Innisfil</a><a href="../springwater.html">Springwater</a><a href="../oro-medonte.html">Oro-Medonte</a></div></div><div class="footer-col"><h4>Resources</h4><div class="footer-links"><a href="../calculators.html">Calculators</a><a href="/blog/">Blog</a><a href="../apply.html">Apply</a></div></div></div><div style="display:flex;align-items:center;gap:16px;padding:20px 0 16px;border-top:1px solid rgba(255,255,255,.1);margin-top:8px;"><span style="font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);">Brokerage</span><img src="../images/8Twelve_Mortgage_Logo_Reverse.jpg" alt="8Twelve Mortgage" style="height:36px;border-radius:6px;opacity:.92;" /></div><div class="footer-fsra"><strong style="color:rgba(255,255,255,.8);">Licensing:</strong> Leo Falkovsky is a licensed Mortgage Broker in Ontario, regulated by FSRA. License #M09000003. Brokerage: 8Twelve Mortgage Corp. FSRA #13230 · 55 Renfrew Dr, Suite 201, Markham, ON L3R 8H3.</div><div class="footer-divider"></div><div class="footer-community"><a href="https://www.facebook.com/groups/1825770415347941" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg> Join Paycheque to Abundance, my free homeowner community &rarr;</a></div><div class="footer-bottom"><span>© 2026 Leo Falkovsky · leofalkovsky.ca</span><div class="footer-legal"><a href="/privacy.html">Privacy</a><a href="#">Terms</a></div></div></div></footer>
 <script src="../js/main.js?v=20261205"></script>
 

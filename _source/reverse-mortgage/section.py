@@ -1,4 +1,7 @@
 CONFIG = {
+    "hero_image": "https://images.unsplash.com/photo-1758691031402-5cfbeebc6162?w=1920&auto=format&fit=crop&q=85",
+    "hero_pos": "center 35%",
+    "icons": {'The Basics': 'home', 'Using Your Equity': 'trend', 'Costs and Money': 'money', 'Repayment and Estate': 'hourglass', 'Lenders and Products': 'bank', 'Compare Your Options': 'compare', 'Getting Started': 'doc'},
     "path": "reverse-mortgage",
     "nav_label": "Reverse Mortgages",
     "guide_name": "reverse mortgage guide",

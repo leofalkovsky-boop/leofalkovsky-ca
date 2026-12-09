@@ -163,3 +163,26 @@ mark{background:var(--rm-hl);color:inherit;padding:0 1px;border-radius:2px}
   .rm-cta{padding:22px}
   .rm-search .rm-btn{padding:12px 16px}
 }
+
+/* Photo bands (article, calculator) and icons */
+.rm-page .rm-band{padding:40px 0 36px}
+.rm-band h1{color:#fff;font-size:clamp(28px,4vw,42px);margin:8px 0 10px;max-width:860px}
+.rm-band .rm-kicker{color:#93c5fd;display:flex;align-items:center;gap:8px}
+.rm-band .rm-meta{color:#d6e2f0;border:0;margin:0;padding:0}
+.rm-band .rm-crumbs{padding-top:0;color:#c7d6e8}
+.rm-band .rm-crumbs a{color:#e5edf7}
+.rm-band-lead{color:#d6e2f0;max-width:760px;margin:0;font-size:18px}
+.rm-article{padding-top:6px}
+.rm-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#e8f0fe;flex:none}
+.rm-ico svg{width:24px;height:24px;fill:var(--rm-accent)}
+.rm-card .rm-ico{margin-bottom:12px}
+.rm-ico-h{width:38px;height:38px;border-radius:10px;margin-right:12px;vertical-align:-8px}
+.rm-ico-h svg{width:21px;height:21px}
+.rm-ico-sm{width:26px;height:26px;border-radius:7px;background:rgba(147,197,253,.18)}
+.rm-ico-sm svg{width:16px;height:16px;fill:#93c5fd}
+.rm-ico-xs{width:20px;height:20px;background:none;margin-right:6px;vertical-align:-4px}
+.rm-ico-xs svg{width:16px;height:16px}
+.rm-chips a{display:inline-flex;align-items:center}
+.rm-cat>h2{display:flex;align-items:center}
+.rm-side-calc .rm-ico{margin-bottom:10px}
+.rm-band .rm-crumbs{margin:0 0 14px}

@@ -36,6 +36,18 @@ fbq('track','PageView');
 </script>
 <!-- End Meta Pixel -->
 
+<style>
+  .rm-photo{position:relative;overflow:hidden;background:#1a2a3a;color:#fff}
+  .rm-photo::before{content:'';position:absolute;inset:-7%;z-index:0;
+    background:linear-gradient(rgba(5,12,26,.50),rgba(5,12,26,.50)),
+      linear-gradient(160deg,rgba(8,18,40,.70) 0%,rgba(8,18,40,.35) 45%,rgba(8,18,40,.72) 100%),
+      linear-gradient(90deg,rgba(30,63,111,.35) 0%,rgba(255,255,255,0) 60%,rgba(30,60,110,.2) 100%),
+      url('https://images.unsplash.com/photo-1772442198624-4fc4d7281e89?w=1920&auto=format&fit=crop&q=85') center 30%/cover no-repeat;
+    animation:rmKenBurns 28s ease-in-out infinite alternate;filter:saturate(1.05)}
+  .rm-photo>.rm-wrap{position:relative;z-index:1}
+  @keyframes rmKenBurns{0%{transform:scale(1.07) translate(1%,0)}50%{transform:scale(1.12) translate(-1%,-1%)}100%{transform:scale(1.06) translate(0,1%)}}
+  @media (prefers-reduced-motion:reduce){.rm-photo::before{animation:none}}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bruised Credit and Self-Employed: Your Mortgage Options", "description": "A rough year in business can leave marks on your credit. Here's how self-employed Canadians with bruised credit, collections or a past proposal can still buy or refinance, and get back to bank rates.", "dateModified": "2026-12-08", "mainEntityOfPage": "https://leofalkovsky.ca/self-employed/bruised-credit.html", "author": {"@type": "Person", "name": "Leo Falkovsky", "url": "https://leofalkovsky.ca/"}, "publisher": {"@type": "Organization", "name": "Leo Falkovsky, Mortgage Broker", "url": "https://leofalkovsky.ca/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leofalkovsky.ca/"}, {"@type": "ListItem", "position": 2, "name": "Self-Employed", "item": "https://leofalkovsky.ca/self-employed/"}, {"@type": "ListItem", "position": 3, "name": "Bruised Credit and Self-Employed: Your Mortgage Options", "item": "https://leofalkovsky.ca/self-employed/bruised-credit.html"}]}</script>
 </head>
@@ -77,8 +89,15 @@ fbq('track','PageView');
 </div>
 
 <main id="main" class="rm-page">
+<section class="rm-photo rm-band">
 <div class="rm-wrap">
 <nav class="rm-crumbs" aria-label="Breadcrumb"><a href="https://leofalkovsky.ca/">Home</a> › <a href="index.html">Self-Employed</a> › <span>Purchase and Refinance</span></nav>
+  <p class="rm-kicker"><span class="rm-ico rm-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>Purchase and Refinance</p>
+  <h1>Bruised Credit and Self-Employed: Your Mortgage Options</h1>
+  <p class="rm-meta">By Leo Falkovsky, Mortgage Broker · 2 min read · Reviewed December 2026</p>
+</div>
+</section>
+<div class="rm-wrap">
 <form class="rm-search" action="index.html" method="get" role="search">
   <label class="rm-sr" for="q">Search the self-employed mortgage guide</label>
   <input id="q" name="q" type="search" placeholder="Search the self-employed mortgage guide" autocomplete="off">
@@ -86,9 +105,6 @@ fbq('track','PageView');
 </form>
 <div class="rm-article-grid">
 <article class="rm-article">
-  <p class="rm-kicker">Purchase and Refinance</p>
-  <h1>Bruised Credit and Self-Employed: Your Mortgage Options</h1>
-  <p class="rm-meta">By Leo Falkovsky, Mortgage Broker · 2 min read · Reviewed December 2026</p>
   <div class="rm-body"><p>Running a business is hard, and sometimes credit takes a hit: a slow season, a client who didn't pay, a personal guarantee that came due. Bruised credit doesn't mean you can't get a mortgage. It changes <strong>which lender</strong> is right for now, and gives us a plan for later.</p>
 <h2 id="what-lenders-look-at">What lenders look at</h2>
 <ul>
@@ -126,12 +142,13 @@ fbq('track','PageView');
 <aside class="rm-side">
   <div class="rm-side-box"><h2>On this page</h2><ol><li><a href="#what-lenders-look-at">What lenders look at</a></li><li><a href="#your-options">Your options</a></li><li><a href="#refinancing-to-reset-your-credit">Refinancing to reset your credit</a></li><li><a href="#how-to-rebuild-step-by-step">How to rebuild, step by step</a></li><li><a href="#don-t-let-embarrassment-cost-you-options">Don&#x27;t let embarrassment cost you options</a></li></ol></div>
   <div class="rm-side-box"><h2>Related</h2><ul><li><a href="buying-a-home.html">Buying a Home When You&#x27;re Self-Employed</a></li><li><a href="refinancing.html">Refinancing When You&#x27;re Self-Employed</a></li><li><a href="cra-tax-debt.html">Refinancing to Pay Off CRA Tax Debt or HST Arrears</a></li></ul></div>
-  <div class="rm-side-box"><h2>Calculator</h2><p>See how lenders may calculate your income and what that could mean for your mortgage.</p><a class="rm-btn rm-btn-sm" href="calculator.html">Open calculator</a></div>
+  <div class="rm-side-box rm-side-calc"><span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zM6.25 7.72h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z"/></svg></span><h2>Calculator</h2><p>See how lenders may calculate your income and what that could mean for your mortgage.</p><a class="rm-btn rm-btn-sm" href="calculator.html">Open calculator</a></div>
 </aside>
 </div>
 </div>
 <div class="rm-wrap rm-disclaimer"><p>The information in this guide is general education, not financial, legal or tax advice. Lender and mortgage insurer policies, rates and programs change and vary; all mortgages are subject to lender approval. Confirm tax questions with your accountant. Last reviewed December 2026.</p></div>
 </main>
+<div id="vip-banner" style="width:100%;line-height:0;"><img src="../images/2160x720.png" alt="Leo Falkovsky — Mortgage Broker &amp; Real Estate Agent | 8Twelve Mortgage | RE/MAX Hallmark Chay Realty" style="width:100%;height:auto;display:block;" loading="lazy" /></div>
 <footer><div class="container"><div class="footer-grid"><div><div class="footer-brand-name">Leo Falkovsky</div><div class="footer-brand-tag">Mortgage Broker &amp; Real Estate Agent</div><p class="footer-brand-desc">Ontario's certified Manulife One specialist. Serving GTA and Simcoe County.</p></div><div class="footer-col"><h4>Services</h4><div class="footer-links"><a href="../manulife-one.html">Manulife One</a><a href="../refinance.html">Refinancing</a><a href="../contact.html">Home Purchase</a></div></div><div class="footer-col"><h4>Locations</h4><div class="footer-links"><a href="../barrie.html">Barrie</a><a href="../innisfil.html">Innisfil</a><a href="../springwater.html">Springwater</a><a href="../oro-medonte.html">Oro-Medonte</a></div></div><div class="footer-col"><h4>Resources</h4><div class="footer-links"><a href="../calculators.html">Calculators</a><a href="/blog/">Blog</a><a href="../apply.html">Apply</a></div></div></div><div style="display:flex;align-items:center;gap:16px;padding:20px 0 16px;border-top:1px solid rgba(255,255,255,.1);margin-top:8px;"><span style="font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);">Brokerage</span><img src="../images/8Twelve_Mortgage_Logo_Reverse.jpg" alt="8Twelve Mortgage" style="height:36px;border-radius:6px;opacity:.92;" /></div><div class="footer-fsra"><strong style="color:rgba(255,255,255,.8);">Licensing:</strong> Leo Falkovsky is a licensed Mortgage Broker in Ontario, regulated by FSRA. License #M09000003. Brokerage: 8Twelve Mortgage Corp. FSRA #13230 · 55 Renfrew Dr, Suite 201, Markham, ON L3R 8H3.</div><div class="footer-divider"></div><div class="footer-community"><a href="https://www.facebook.com/groups/1825770415347941" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg> Join Paycheque to Abundance, my free homeowner community &rarr;</a></div><div class="footer-bottom"><span>© 2026 Leo Falkovsky · leofalkovsky.ca</span><div class="footer-legal"><a href="/privacy.html">Privacy</a><a href="#">Terms</a></div></div></div></footer>
 <script src="../js/main.js?v=20261205"></script>
 

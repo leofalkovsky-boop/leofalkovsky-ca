@@ -1,4 +1,7 @@
 CONFIG = {
+    "hero_image": "https://images.unsplash.com/photo-1772442198624-4fc4d7281e89?w=1920&auto=format&fit=crop&q=85",
+    "hero_pos": "center 30%",
+    "icons": {'The Basics': 'work', 'Purchase and Refinance': 'home', 'Who I Help': 'people', 'Getting Started': 'doc'},
     "path": "self-employed",
     "nav_label": "Self-Employed",
     "guide_name": "self-employed mortgage guide",
