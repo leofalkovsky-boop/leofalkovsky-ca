@@ -80,11 +80,11 @@ def build(src, out):
     hero_css = f"""<style>
   .rm-photo{{position:relative;overflow:hidden;background:#1a2a3a;color:#fff}}
   .rm-photo::before{{content:'';position:absolute;inset:-7%;z-index:0;
-    background:linear-gradient(rgba(5,12,26,.50),rgba(5,12,26,.50)),
-      linear-gradient(160deg,rgba(8,18,40,.70) 0%,rgba(8,18,40,.35) 45%,rgba(8,18,40,.72) 100%),
-      linear-gradient(90deg,rgba(30,63,111,.35) 0%,rgba(255,255,255,0) 60%,rgba(30,60,110,.2) 100%),
+    background:linear-gradient(rgba(5,12,26,.20),rgba(5,12,26,.20)),
+      linear-gradient(160deg,rgba(8,18,40,.38) 0%,rgba(8,18,40,.14) 45%,rgba(8,18,40,.42) 100%),
+      linear-gradient(90deg,rgba(30,63,111,.25) 0%,rgba(255,255,255,0) 60%,rgba(30,60,110,.14) 100%),
       url('{C["hero_image"]}') {C["hero_pos"]}/cover no-repeat;
-    animation:rmKenBurns 28s ease-in-out infinite alternate;filter:saturate(1.05)}}
+    animation:rmKenBurns 28s ease-in-out infinite alternate;filter:saturate(1.05) brightness(1.2)}}
   .rm-photo>.rm-wrap{{position:relative;z-index:1}}
   @keyframes rmKenBurns{{0%{{transform:scale(1.07) translate(1%,0)}}50%{{transform:scale(1.12) translate(-1%,-1%)}}100%{{transform:scale(1.06) translate(0,1%)}}}}
   @media (prefers-reduced-motion:reduce){{.rm-photo::before{{animation:none}}}}
@@ -260,7 +260,7 @@ def build(src, out):
     sm = "".join(f"  <url><loc>{u}</loc><lastmod>{reviewed_iso}</lastmod></url>\n" for u in urls)
     (ROOT / f"sitemap-{C['path']}.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm + "</urlset>\n")
-    print(f"{C["path"]}: built {len(arts)} articles + hub + calculator into {out}")
+    print(f"{C['path']}: built {len(arts)} articles + hub + calculator into {out}")
 
 
 if __name__ == "__main__":
