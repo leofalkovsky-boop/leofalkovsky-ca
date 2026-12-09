@@ -186,3 +186,24 @@ mark{background:var(--rm-hl);color:inherit;padding:0 1px;border-radius:2px}
 .rm-cat>h2{display:flex;align-items:center}
 .rm-side-calc .rm-ico{margin-bottom:10px}
 .rm-band .rm-crumbs{margin:0 0 14px}
+
+/* Photo heroes, bands and icons */
+.rm-page .rm-band{padding:44px 0 36px}
+.rm-band .rm-crumbs{padding-top:0;color:#c9d7e8}
+.rm-band .rm-crumbs a{color:#dbe6f3}
+.rm-band .rm-kicker{color:#93c5fd;display:flex;align-items:center;gap:8px;margin-top:14px}
+.rm-band h1{color:#fff;font-size:clamp(30px,4.2vw,44px);margin:8px 0 10px;max-width:880px}
+.rm-band .rm-meta{color:#d6e2f0;border:0;padding:0;margin:0}
+.rm-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#eaf1fb;color:var(--rm-navy-2);flex:none;margin-bottom:12px}
+.rm-ico svg{width:24px;height:24px;fill:currentColor}
+.rm-ico-sm{width:26px;height:26px;border-radius:8px;background:rgba(147,197,253,.18);color:#93c5fd;margin:0}
+.rm-ico-sm svg{width:16px;height:16px}
+.rm-ico-xs{width:20px;height:20px;background:none;margin:0 6px 0 0;vertical-align:-4px}
+.rm-ico-xs svg{width:16px;height:16px}
+.rm-ico-h{width:38px;height:38px;margin:0 12px 0 0;vertical-align:-8px}
+.rm-ico-h svg{width:22px;height:22px}
+.rm-chips a{display:inline-flex;align-items:center}
+.rm-card:hover .rm-ico{background:var(--rm-navy-2);color:#fff}
+.rm-side-calc .rm-ico{width:36px;height:36px;margin-bottom:8px}
+.rm-hero .rm-lead{color:#e3ecf6}
+.rm-hero h1{color:#fff}

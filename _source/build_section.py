@@ -239,15 +239,18 @@ def build(src, out):
 
     # Calculator page
     calc_body = (src / "assets" / C["calc"]["body"]).read_text()
-    intro, tool = calc_body.split('<div class="rm-calc">', 1)
+    m = re.match(r'\s*<p class="rm-kicker"[^>]*>(.*?)</p>\s*<h1[^>]*>(.*?)</h1>\s*<p[^>]*>(.*?)</p>(.*)$', calc_body, re.S)
+    kick, h1, intro, rest = m.groups()
     calc = f"""<section class="rm-photo rm-band">
 <div class="rm-wrap">
 <nav class="rm-crumbs" aria-label="Breadcrumb"><a href="{SITE}/">Home</a> › <a href="index.html">{esc(C['nav_label'])}</a> › <span>Calculator</span></nav>
-{intro}
+  <p class="rm-kicker">{icon('calc', 'rm-ico rm-ico-sm')}{kick}</p>
+  <h1>{h1}</h1>
+  <p class="rm-meta" style="max-width:760px">{intro}</p>
 </div>
 </section>
 <div class="rm-wrap" style="padding-top:28px">
-<div class="rm-calc">{tool}
+{rest}
 {cta("index.html", "Read the guide")}
 </div>"""
     (out / "calculator.html").write_text(page(C["calc"]["page_title"], C["calc"]["description"], base_url + "calculator.html",
