@@ -8,6 +8,10 @@ This is the `leofalkovsky-ca` repository, which appears to be a personal website
 
 **Update this file** once the project stack is chosen and initial code is committed, covering: build/dev/test commands, project architecture, and any conventions to follow.
 
-## Reverse mortgage section
+## Content sections (reverse mortgage, self-employed)
 
-`reverse-mortgage/` is a self-contained static section (hub with client-side search, 22 articles, calculator) meant to live at leofalkovsky.ca/reverse-mortgage/. It is generated from `_source/reverse-mortgage/`: edit the markdown in `articles/` or the files in `assets/`, then run `python3 _source/reverse-mortgage/build.py reverse-mortgage` (needs the `markdown` package). Merge `reverse-mortgage/sitemap-reverse-mortgage.xml` into the main sitemap.
+`reverse-mortgage/` and `self-employed/` are self-contained static sections (hub page with client-side search, articles, a calculator) meant to live at leofalkovsky.ca/reverse-mortgage/ and leofalkovsky.ca/self-employed/. They are generated, so don't hand-edit the HTML:
+
+- Source: `_source/<section>/articles/*.md` (front matter: slug, title, description, category, order), `_source/<section>/section.py` (hub copy, FAQs, categories), `_source/<section>/assets/` (calculator), and `_source/shared/` (CSS and search script used by both).
+- Build: `python3 _source/build_section.py _source/<section> <section>` (needs the `markdown` package).
+- Each build writes `sitemap-<section>.xml`; merge it into the main sitemap.
