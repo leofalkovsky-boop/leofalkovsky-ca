@@ -187,29 +187,62 @@ if (scrollTopBtn) {
 const hamburger = document.getElementById('hamburgerBtn');
 const drawer = document.getElementById('navDrawer');
 const drawerClose = document.getElementById('drawerClose');
+function closeDrawerSubmenus() {
+  if (!drawer) return;
+  drawer.querySelectorAll('.drawer-group.open').forEach(function(group) {
+    group.classList.remove('open');
+    const btn = group.querySelector('.drawer-toggle');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  });
+}
 if (hamburger && drawer) {
   hamburger.addEventListener('click', () => drawer.classList.add('open'));
-  if (drawerClose) drawerClose.addEventListener('click', () => drawer.classList.remove('open'));
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+  if (drawerClose) drawerClose.addEventListener('click', () => { drawer.classList.remove('open'); closeDrawerSubmenus(); });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { drawer.classList.remove('open'); closeDrawerSubmenus(); }));
 }
 
-// ── RESOURCES DROPDOWN (click toggle) ────────────────────────────
+// ── DESKTOP NAV DROPDOWNS (Mortgages / Resources — click toggle) ───
 document.addEventListener('click', function(e) {
-  const toggle = e.target.closest('.dropdown-toggle');
+  const toggle = e.target.closest('.nav-links .dropdown-toggle');
   if (toggle) {
     e.preventDefault();
     const li = toggle.closest('.has-dropdown');
     const isOpen = li.classList.contains('open');
     document.querySelectorAll('.nav-links li.has-dropdown').forEach(function(el) {
       el.classList.remove('open');
+      const btn = el.querySelector('.dropdown-toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     });
-    if (!isOpen) li.classList.add('open');
+    if (!isOpen) {
+      li.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
     return;
   }
-  if (!e.target.closest('.has-dropdown')) {
+  if (!e.target.closest('.nav-links .has-dropdown')) {
     document.querySelectorAll('.nav-links li.has-dropdown.open').forEach(function(el) {
       el.classList.remove('open');
+      const btn = el.querySelector('.dropdown-toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     });
+  }
+});
+
+// ── MOBILE DRAWER SUBMENUS (Mortgages / Resources — tap to expand) ─
+document.addEventListener('click', function(e) {
+  const toggle = e.target.closest('.drawer-toggle');
+  if (!toggle) return;
+  e.preventDefault();
+  const group = toggle.closest('.drawer-group');
+  const isOpen = group.classList.contains('open');
+  document.querySelectorAll('#navDrawer .drawer-group').forEach(function(g) {
+    g.classList.remove('open');
+    const btn = g.querySelector('.drawer-toggle');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    group.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
   }
 });
 

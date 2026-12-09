@@ -27,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=3" />
+  <link rel="stylesheet" href="../css/style.css?v=22" />
   <style>
     #hero { background: linear-gradient(135deg,rgba(20,81,126,.82) 0%,rgba(34,120,176,.72) 100%); }
     .webinar-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:28px; }
@@ -83,11 +83,11 @@ fbq('track','PageView');
   <div class="container nav-inner">
         <ul class="nav-links">
       <li><a href="/">Home</a></li>
-      <li class="has-dropdown"><a href="#" class="dropdown-toggle">Mortgages <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 7L1 3h8z"/></svg></a><ul class="dropdown-menu"><li><a href="/refinance.html">Refinance</a></li><li><a href="/private-mortgage.html">Private Mortgage</a></li><li><a href="/self-employed/">Self-Employed</a></li><li><a href="/reverse-mortgage/">Reverse Mortgages</a></li></ul></li>
+      <li class="has-dropdown"><button type="button" class="dropdown-toggle" aria-expanded="false">Mortgages <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 7L1 3h8z"/></svg></button><ul class="dropdown-menu"><li><a href="/refinance.html">Refinance</a></li><li><a href="/private-mortgage.html">Private Mortgage</a></li><li><a href="/self-employed/">Self-Employed</a></li><li><a href="/reverse-mortgage/">Reverse Mortgages</a></li></ul></li>
       <li><a href="/manulife-one.html">Smith Manoeuvre</a></li>
       <li><a href="/wealth-equity.html">Build Wealth</a></li>
       <li><a href="/calculators.html">Calculators</a></li>
-      <li class="has-dropdown"><a href="#" class="dropdown-toggle">Resources <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 7L1 3h8z"/></svg></a><ul class="dropdown-menu"><li><a href="/blog/index.html">Blog</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/podcast.html">Podcast</a></li></ul></li>
+      <li class="has-dropdown"><button type="button" class="dropdown-toggle" aria-expanded="false">Resources <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 7L1 3h8z"/></svg></button><ul class="dropdown-menu"><li><a href="/blog/index.html">Blog</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/podcast.html">Podcast</a></li></ul></li>
       <li><a href="../apply.html">Apply</a></li>
       <li><a href="/about.html">About</a></li>
     </ul>
@@ -99,15 +99,25 @@ fbq('track','PageView');
   <button class="drawer-close" id="drawerClose">×</button>
   <a href="/">Home</a>
   <a href="/manulife-one.html">Smith Manoeuvre</a>
-  <a href="/refinance.html">Refinance</a>
-  <a href="/private-mortgage.html">Private Mortgage</a>
-  <a href="/self-employed/">Self-Employed Mortgages</a>
-  <a href="/reverse-mortgage/">Reverse Mortgages</a>
+  <div class="drawer-group">
+    <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-sub-main-mortgage">Mortgages <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 7L1 3h8z"/></svg></button>
+    <div class="drawer-submenu" id="drawer-sub-main-mortgage">
+    <a href="/refinance.html">Refinance</a>
+    <a href="/private-mortgage.html">Private Mortgage</a>
+    <a href="/self-employed/">Self-Employed Mortgages</a>
+    <a href="/reverse-mortgage/">Reverse Mortgages</a>
+    </div>
+  </div>
   <a href="/wealth-equity.html">Build Wealth</a>
   <a href="/calculators.html">Calculators</a>
-  <a href="/blog/index.html">Blog</a>
-  <a href="/faq.html">FAQ</a>
-  <a href="/podcast.html">Podcast</a>
+  <div class="drawer-group">
+    <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-sub-main-resources">Resources <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 7L1 3h8z"/></svg></button>
+    <div class="drawer-submenu" id="drawer-sub-main-resources">
+      <a href="/blog/index.html">Blog</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/podcast.html">Podcast</a>
+    </div>
+  </div>
   <a href="/about.html">About</a>
   <a href="/contact.html" class="btn btn-primary" style="margin-top:8px;">Free Mortgage Review</a>
 </div>
@@ -413,7 +423,7 @@ fbq('track','PageView');
   </div>
 </footer>
 <button id="scrollTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg></button>
-<script src="../js/main.js?v=20261205"></script>
+<script src="../js/main.js?v=20261209"></script>
 <script>
 // Countdown timers
 function updateCountdowns() {
