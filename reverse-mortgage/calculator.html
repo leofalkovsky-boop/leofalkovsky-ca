@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse Mortgage Calculator (Canada) | Leo Falkovsky</title>
+<meta name="description" content="Estimate how much you could borrow with a reverse mortgage in Canada, and see how the balance and your remaining home equity could change over 5 to 20 years.">
+<link rel="canonical" href="https://leofalkovsky.ca/reverse-mortgage/calculator.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reverse Mortgage Calculator (Canada) | Leo Falkovsky">
+<meta property="og:description" content="Estimate how much you could borrow with a reverse mortgage in Canada, and see how the balance and your remaining home equity could change over 5 to 20 years.">
+<meta property="og:url" content="https://leofalkovsky.ca/reverse-mortgage/calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="rm.css">
+
+</head>
+<body>
+<a class="rm-skip" href="#main">Skip to content</a>
+<header class="rm-top">
+  <div class="rm-wrap rm-top-in">
+    <a class="rm-brand" href="https://leofalkovsky.ca/">Leo Falkovsky<span>Mortgage Broker</span></a>
+    <nav class="rm-nav" aria-label="Main">
+      <a href="https://leofalkovsky.ca/">Home</a>
+      <a href="index.html">Reverse Mortgages</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="https://leofalkovsky.ca/faq.html">FAQ</a>
+      <a class="rm-btn rm-btn-sm" href="https://leofalkovsky.ca/contact.html">Free Mortgage Review</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="rm-wrap">
+<nav class="rm-crumbs" aria-label="Breadcrumb"><a href="https://leofalkovsky.ca/">Home</a> › <a href="index.html">Reverse Mortgages</a> › <span>Calculator</span></nav>
+<p class="rm-kicker" style="margin-top:18px">Reverse Mortgage Calculator</p>
+<h1 style="font-size:clamp(30px,4.2vw,42px);line-height:1.15;color:var(--rm-navy);margin:8px 0 10px">How much could you borrow, and what happens over time?</h1>
+<p style="color:var(--rm-muted);max-width:760px;margin:0 0 20px">Enter a few details for a rough estimate. It also shows how the loan balance and your remaining equity could change over 20 years. Each lender uses its own tables, so treat this as a starting point, not a quote.</p>
+
+<div class="rm-calc">
+  <form class="rm-calc-form" id="rm-calc" onsubmit="return false">
+    <div class="rm-field"><label for="c-age">Age of youngest homeowner</label>
+      <input id="c-age" type="number" min="55" max="100" value="70" inputmode="numeric">
+      <small>Everyone on title must be 55 or older.</small></div>
+    <div class="rm-field"><label for="c-value">Estimated home value ($)</label>
+      <input id="c-value" type="text" value="800,000" inputmode="numeric"></div>
+    <div class="rm-field"><label for="c-owing">Existing mortgage or HELOC balance ($)</label>
+      <input id="c-owing" type="text" value="100,000" inputmode="numeric">
+      <small>This is paid off first, out of the reverse mortgage.</small></div>
+    <div class="rm-field"><label for="c-take">Amount to take on day one ($)</label>
+      <input id="c-take" type="text" value="" inputmode="numeric" placeholder="Leave blank to take the estimated maximum">
+      <small>Includes paying off your existing balance. You only pay interest on what you take.</small></div>
+    <div class="rm-field"><label for="c-rate">Interest rate (%)</label>
+      <input id="c-rate" type="number" step="0.05" min="1" max="15" value="7">
+      <small>Illustrative only. Ask Leo for today's rates.</small></div>
+    <div class="rm-field"><label for="c-growth">Home value growth per year (%)</label>
+      <input id="c-growth" type="number" step="0.25" min="-5" max="10" value="3"></div>
+  </form>
+
+  <div>
+    <div class="rm-kpis">
+      <div class="rm-kpi is-main"><span>Estimated maximum</span><strong id="o-max">–</strong></div>
+      <div class="rm-kpi"><span>After paying off existing balance</span><strong id="o-avail">–</strong></div>
+      <div class="rm-kpi"><span>Equity left after 10 years</span><strong id="o-eq10">–</strong></div>
+    </div>
+    <div id="o-warn"></div>
+    <h2 style="font-size:20px;color:var(--rm-navy);margin:18px 0 4px">Projection with no payments</h2>
+    <div class="rm-legend"><span><i style="background:#c9d6e3"></i>Home value</span><span><i style="background:#d9534f"></i>Loan balance</span><span><i style="background:var(--rm-accent)"></i>Your equity</span></div>
+    <svg id="o-chart" class="rm-chart" viewBox="0 0 640 260" role="img" aria-label="Projection of home value, loan balance and equity over 20 years"></svg>
+    <table class="rm-proj"><thead><tr><th>Year</th><th>Home value</th><th>Loan balance</th><th>Your equity</th></tr></thead><tbody id="o-table"></tbody></table>
+    <p class="rm-note"><strong>How this estimate works:</strong> the maximum uses a simplified age-based range (roughly 20% of home value at 55, rising to about 55% in your late 80s). Real approvals depend on the lender, location, property type and appraisal. The projection compounds interest annually with no payments or extra advances. Actual compounding, rates at renewal, and fees vary.</p>
+  </div>
+</div>
+
+<aside class="rm-cta">
+  <h2>See your real numbers</h2>
+  <p>I'll compare every reverse mortgage lender that serves your address, side by side, plus alternatives like a HELOC or downsizing. No cost, no pressure.</p>
+  <div class="rm-cta-btns"><a class="rm-btn" href="https://leofalkovsky.ca/contact.html">Book a free mortgage review</a>
+  <a class="rm-btn rm-btn-ghost" href="index.html">Read the guide</a></div>
+</aside>
+</div>
+</main>
+<footer class="rm-foot">
+  <div class="rm-wrap">
+    <div class="rm-foot-grid">
+      <div>
+        <strong>Leo Falkovsky</strong><br>Mortgage Broker, Barrie and the GTA<br>
+        <a href="tel:+14163566968">(416) 356-6968</a> · <a href="mailto:leo@leofalkovsky.com">leo@leofalkovsky.com</a>
+      </div>
+      <div>
+        <a href="https://leofalkovsky.ca/">Home</a> · <a href="index.html">Reverse Mortgage Guide</a> · <a href="calculator.html">Calculator</a> ·
+        <a href="https://leofalkovsky.ca/apply.html">Apply</a> · <a href="https://leofalkovsky.ca/contact.html">Contact</a>
+      </div>
+    </div>
+    <p class="rm-legal">Leo Falkovsky is a licensed Mortgage Broker in Ontario, regulated by FSRA. License #M09000003.
+    Brokerage: 8Twelve Mortgage Corp. FSRA #13230 · 55 Renfrew Dr, Suite 201, Markham, ON L3R 8H3.</p>
+    <p class="rm-legal">The information in this guide is general education, not financial, legal or tax advice. Reverse mortgage products, rates, fees and lending areas change and vary by lender; all loans are subject to lender approval. Confirm current terms with the lender and get independent legal advice before signing. Last reviewed December 2026.</p>
+  </div>
+</footer>
+<script src="rm-calc.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<p class="rm-kicker" style="margin-top:18px">Reverse Mortgage Calculator</p>
+<h1 style="font-size:clamp(30px,4.2vw,42px);line-height:1.15;color:var(--rm-navy);margin:8px 0 10px">How much could you borrow, and what happens over time?</h1>
+<p style="color:var(--rm-muted);max-width:760px;margin:0 0 20px">Enter a few details for a rough estimate. It also shows how the loan balance and your remaining equity could change over 20 years. Each lender uses its own tables, so treat this as a starting point, not a quote.</p>
+
+<div class="rm-calc">
+  <form class="rm-calc-form" id="rm-calc" onsubmit="return false">
+    <div class="rm-field"><label for="c-age">Age of youngest homeowner</label>
+      <input id="c-age" type="number" min="55" max="100" value="70" inputmode="numeric">
+      <small>Everyone on title must be 55 or older.</small></div>
+    <div class="rm-field"><label for="c-value">Estimated home value ($)</label>
+      <input id="c-value" type="text" value="800,000" inputmode="numeric"></div>
+    <div class="rm-field"><label for="c-owing">Existing mortgage or HELOC balance ($)</label>
+      <input id="c-owing" type="text" value="100,000" inputmode="numeric">
+      <small>This is paid off first, out of the reverse mortgage.</small></div>
+    <div class="rm-field"><label for="c-take">Amount to take on day one ($)</label>
+      <input id="c-take" type="text" value="" inputmode="numeric" placeholder="Leave blank to take the estimated maximum">
+      <small>Includes paying off your existing balance. You only pay interest on what you take.</small></div>
+    <div class="rm-field"><label for="c-rate">Interest rate (%)</label>
+      <input id="c-rate" type="number" step="0.05" min="1" max="15" value="7">
+      <small>Illustrative only. Ask Leo for today's rates.</small></div>
+    <div class="rm-field"><label for="c-growth">Home value growth per year (%)</label>
+      <input id="c-growth" type="number" step="0.25" min="-5" max="10" value="3"></div>
+  </form>
+
+  <div>
+    <div class="rm-kpis">
+      <div class="rm-kpi is-main"><span>Estimated maximum</span><strong id="o-max">–</strong></div>
+      <div class="rm-kpi"><span>After paying off existing balance</span><strong id="o-avail">–</strong></div>
+      <div class="rm-kpi"><span>Equity left after 10 years</span><strong id="o-eq10">–</strong></div>
+    </div>
+    <div id="o-warn"></div>
+    <h2 style="font-size:20px;color:var(--rm-navy);margin:18px 0 4px">Projection with no payments</h2>
+    <div class="rm-legend"><span><i style="background:#c9d6e3"></i>Home value</span><span><i style="background:#d9534f"></i>Loan balance</span><span><i style="background:var(--rm-accent)"></i>Your equity</span></div>
+    <svg id="o-chart" class="rm-chart" viewBox="0 0 640 260" role="img" aria-label="Projection of home value, loan balance and equity over 20 years"></svg>
+    <table class="rm-proj"><thead><tr><th>Year</th><th>Home value</th><th>Loan balance</th><th>Your equity</th></tr></thead><tbody id="o-table"></tbody></table>
+    <p class="rm-note"><strong>How this estimate works:</strong> the maximum uses a simplified age-based range (roughly 20% of home value at 55, rising to about 55% in your late 80s). Real approvals depend on the lender, location, property type and appraisal. The projection compounds interest annually with no payments or extra advances. Actual compounding, rates at renewal, and fees vary.</p>
+  </div>
+</div>
