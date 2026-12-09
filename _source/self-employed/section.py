@@ -1,5 +1,5 @@
 CONFIG = {
-    "hero_image": "https://images.unsplash.com/photo-1758519290830-5462f4924bb5?w=1920&auto=format&fit=crop&q=85",
+    "hero_image": "https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=1920&auto=format&fit=crop&q=85",
     "hero_pos": "center 30%",
     "icons": {'The Basics': 'work', 'Purchase and Refinance': 'home', 'Who I Help': 'people', 'Getting Started': 'doc'},
     "path": "self-employed",
