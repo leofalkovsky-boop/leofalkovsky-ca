@@ -62,3 +62,11 @@ The site deploys to GitHub Pages at `leofalkovsky.ca` via:
 - HTTPS certificate from GitHub may take up to 24h after domain change; enable "Enforce HTTPS" at `github.com/leofalkovsky-boop/leofalkovsky-ca/settings/pages`
 
 To deploy changes: `git add <files> && git commit -m "..." && git push origin main`
+
+## Guide sections: `reverse-mortgage/` and `self-employed/`
+
+Two searchable guide sections (hub with client-side search, articles, a calculator), linked from the Resources menu. Their HTML is **generated**, so don't hand-edit it:
+
+- Source: `_source/<section>/articles/*.md` (front matter: slug, title, description, category, order), `_source/<section>/section.py` (hub copy, FAQs, categories), `_source/<section>/assets/` (calculator).
+- Shared: `_source/shared/rm.css` and `rm-search.js`, plus `_source/shared/site-chrome/` (head, nav and footer copied from the live site). If the site nav or footer changes, update `site-chrome/` and rebuild.
+- Build: `python3 _source/build_section.py _source/<section> <section>` (needs the `markdown` package). It also writes `_source/sitemap-<section>.xml`; add any new URLs to `sitemap.xml`.
