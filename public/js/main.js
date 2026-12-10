@@ -909,7 +909,7 @@ document.querySelectorAll('.optin-form').forEach(form => {
 
   const pages = [
     { href: '/',                  label: 'Home',       icon: ICON_HOME    },
-    { href: '/manulife-one.html', label: 'Manulife',   icon: ICON_DOLLAR  },
+    { href: '/blog/manulife-one-explained.html', label: 'Manulife',   icon: ICON_DOLLAR  },
     { href: '/refinance.html',    label: 'Refinance',  icon: ICON_REFRESH },
     { href: '/calculators.html',  label: 'Calculators',icon: ICON_CALC    },
     { href: '/contact.html',      label: 'Contact',    icon: ICON_PHONE   },
