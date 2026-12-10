@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manulife One Explained: How It Really Works | Leo Falkovsky</title>
-  <meta name="description" content="How Manulife One's all-in-one account reduces your mortgage balance daily — and why most people underestimate its compounding power. Explained clearly." />
+  <title>Manulife One Explained: Calculator, Pros &amp; Cons, How to Switch | Leo Falkovsky</title>
+  <meta name="description" content="How Manulife One works, a free savings calculator, honest pros and cons, and how to switch or renew. From a Barrie broker authorized with Manulife Bank since 2009." />
   <link rel="canonical" href="https://leofalkovsky.ca/blog/manulife-one-explained.html" />
   <!-- Open Graph -->
   <meta property="og:title" content="Manulife One Explained: How It Really Works | Leo Falkovsky" />
@@ -30,6 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css?v=22" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Manulife One Explained: How It Really Works (And Why Most Brokers Don't Offer It)","description":"Learn exactly how Manulife One's all-in-one banking account reduces your mortgage interest every day.","author":{"@type":"Person","name":"Leo Falkovsky","url":"https://leofalkovsky.ca/about.html"},"publisher":{"@type":"Organization","name":"Leo Falkovsky Mortgage & Real Estate"},"datePublished":"2026-05-02","dateModified":"2026-05-02","url":"https://leofalkovsky.ca/blog/manulife-one-explained.html","keywords":["Manulife One","Barrie mortgage","mortgage acceleration","all-in-one mortgage"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I switch to Manulife One?", "acceptedAnswer": {"@type": "Answer", "text": "You apply through an authorized broker or Manulife Bank. Qualification is similar to a mortgage: income, credit, the stress test and an appraisal. Your current mortgage is paid out on closing, so check your prepayment penalty first and, if you can, time the switch for your renewal date."}}, {"@type": "Question", "name": "Is there a Manulife One calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the estimate above, or book a free review and I'll model your exact income, spending and savings against your current mortgage."}}, {"@type": "Question", "name": "What is the Manulife One interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "The main account is priced at prime plus a spread that depends on your profile, so it moves when the Bank of Canada changes rates. You can also lock part of the balance into fixed-rate sub-accounts. Ask me for today's pricing."}}, {"@type": "Question", "name": "Does Manulife One have a renewal?", "acceptedAnswer": {"@type": "Answer", "text": "The main account is open-ended, so there's no renewal in the usual sense. Fixed-rate sub-accounts have terms and do mature, and at that point you choose a new term or move the balance back to the main account."}}, {"@type": "Question", "name": "What are the downsides of Manulife One?", "acceptedAnswer": {"@type": "Answer", "text": "The rate is often higher than the best fixed rates, there is a monthly account fee, and the open credit limit needs discipline. If you spend everything you earn, a regular mortgage can cost less."}}]}</script>
   <style>
     #hero{background:linear-gradient(135deg,rgba(20,81,126,.80) 0%,rgba(34,120,176,.70) 100%);}
     .post-layout{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:start;}
@@ -209,6 +210,73 @@ fbq('track','PageView');
           <h2>The Smith Manoeuvre Connection</h2>
           <p>Manulife One is the most common vehicle for implementing the Smith Manoeuvre — a Canadian strategy that converts non-deductible mortgage debt into tax-deductible investment debt over time. If you're interested in the Smith Manoeuvre, Manulife One or a similar readvanceable mortgage is essentially required.</p>
           <p>I run Smith Manoeuvre setups regularly for clients in Barrie and the GTA. If you want to understand whether you qualify and what the numbers would look like, book a free review and I'll model it for you.</p>
+
+
+          <h2>Manulife One Calculator: Estimate Your Savings</h2>
+          <p>Enter your numbers for a rough comparison between a regular 25-year mortgage and an all-in-one account where your income sits against the balance until you spend it. It's a simplified estimate, not a quote.</p>
+          <div id="m1calc" style="background:var(--cream-light);border:1px solid var(--cream-dark);border-radius:var(--radius-md);padding:24px;margin:20px 0 28px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;">
+              <label style="font-size:.82rem;font-weight:600;color:var(--navy-dark);">Mortgage balance ($)<input id="m1b" type="number" value="500000" style="width:100%;padding:10px;margin-top:6px;border:1px solid var(--cream-dark);border-radius:8px;" /></label>
+              <label style="font-size:.82rem;font-weight:600;color:var(--navy-dark);">Regular mortgage rate (%)<input id="m1r" type="number" step="0.01" value="4.45" style="width:100%;padding:10px;margin-top:6px;border:1px solid var(--cream-dark);border-radius:8px;" /></label>
+              <label style="font-size:.82rem;font-weight:600;color:var(--navy-dark);">Manulife One rate (%)<input id="m1r2" type="number" step="0.01" value="4.95" style="width:100%;padding:10px;margin-top:6px;border:1px solid var(--cream-dark);border-radius:8px;" /></label>
+              <label style="font-size:.82rem;font-weight:600;color:var(--navy-dark);">Monthly take-home pay ($)<input id="m1i" type="number" value="9000" style="width:100%;padding:10px;margin-top:6px;border:1px solid var(--cream-dark);border-radius:8px;" /></label>
+              <label style="font-size:.82rem;font-weight:600;color:var(--navy-dark);">Monthly spending, excluding mortgage ($)<input id="m1e" type="number" value="5000" style="width:100%;padding:10px;margin-top:6px;border:1px solid var(--cream-dark);border-radius:8px;" /></label>
+            </div>
+            <div id="m1out" style="margin-top:18px;font-size:.95rem;color:var(--navy-dark);line-height:1.7;"></div>
+            <p style="font-size:.74rem;color:var(--text-light);margin:10px 0 0;">Simplified illustration: monthly compounding, income assumed to sit in the account for about half of each month, and the regular mortgage's leftover cash not applied to the mortgage. Excludes fees, taxes and rate changes. Your results will differ.</p>
+          </div>
+          <script>
+          (function(){
+            function f(n){return '$'+Math.round(n).toLocaleString('en-CA');}
+            function run(){
+              var B=+document.getElementById('m1b').value, r=+document.getElementById('m1r').value/1200, r2=+document.getElementById('m1r2').value/1200,
+                  I=+document.getElementById('m1i').value, E=+document.getElementById('m1e').value, out=document.getElementById('m1out');
+              var n=300, pmt=B*r/(1-Math.pow(1+r,-n)), regInt=pmt*n-B;
+              if(I-E<=0){out.innerHTML='Your spending is at or above your income, so an all-in-one account would not pay down the balance. A regular mortgage is likely the better fit.';return;}
+              var b=B, m=0, tot=0;
+              while(b>0 && m<600){var it=Math.max(b-I*0.5,0)*r2; tot+=it; b=b+it-(I-E); m++;}
+              if(m>=600){out.innerHTML='At these numbers the balance would not be paid off. Try a higher income or lower spending.';return;}
+              var yrs=(m/12).toFixed(1), save=regInt-tot;
+              var rb=B, rm=0, rtot=0, cash=Math.max(I-E,pmt);
+              while(rb>0 && rm<600){var ri=rb*r; rtot+=ri; rb=rb+ri-cash; rm++;}
+              var ryrs=(rm/12).toFixed(1);
+              out.innerHTML='Regular 25-year mortgage: about <strong>'+f(pmt)+'/month</strong> and <strong>'+f(regInt)+'</strong> in total interest.<br>All-in-one estimate: paid off in about <strong>'+yrs+' years</strong> with <strong>'+f(tot)+'</strong> in total interest.<br>'+(save>0?'Estimated interest saved: <strong style="color:var(--gold-dark);">'+f(save)+'</strong>.':'At these numbers the regular mortgage costs less in interest.')+'<br>Regular mortgage with the same spare cash paid in as extra payments: about <strong>'+ryrs+' years</strong> and <strong>'+f(rtot)+'</strong> in interest. '+(tot<rtot?'The all-in-one account still comes out ahead by about <strong>'+f(rtot-tot)+'</strong>.':'At these rates the disciplined regular mortgage costs less, so the all-in-one advantage here comes from flexibility, not interest.')+'<br><span style="font-size:.85rem;">The fair comparison is the last one: same spare cash, two ways to use it.</span>';
+            }
+            ['m1b','m1r','m1r2','m1i','m1e'].forEach(function(id){document.getElementById(id).addEventListener('input',run);});
+            run();
+          })();
+          </script>
+
+          <h2>Manulife One Pros and Cons</h2>
+          <p><strong>Pros</strong></p>
+          <ul>
+            <li>Every dollar of income reduces the balance that interest is charged on, from the day it lands</li>
+            <li>One account for banking and borrowing, with access to your equity when you need it</li>
+            <li>Optional fixed-rate sub-accounts if you want part of the balance locked in</li>
+            <li>A natural fit for the Smith Manoeuvre and rental cash damming</li>
+          </ul>
+          <p><strong>Cons</strong></p>
+          <ul>
+            <li>The rate is usually higher than the best fixed or variable mortgage rates</li>
+            <li>There is a monthly account fee</li>
+            <li>The open credit limit needs discipline. Without it, the balance can stall or grow.</li>
+            <li>It suits steady, positive cash flow. It's a poor fit if you spend everything you earn.</li>
+          </ul>
+
+          <h2>How to Switch to Manulife One</h2>
+          <ol>
+            <li><strong>Check your current mortgage.</strong> Find your maturity date and prepayment penalty. Switching at renewal usually avoids a penalty.</li>
+            <li><strong>Run the numbers.</strong> Compare total interest over time, not just the rate. I'll model this for you for free.</li>
+            <li><strong>Apply through an authorized broker.</strong> Expect income and credit checks, the stress test and an appraisal.</li>
+            <li><strong>Close and move your banking.</strong> Your old mortgage is paid out, then you redirect your pay and bills to the new account.</li>
+            <li><strong>Set your plan.</strong> Decide on any fixed sub-accounts, and a monthly pay-down target to keep yourself on track.</li>
+          </ol>
+
+          <h2>Manulife One at Renewal</h2>
+          <p>The main account doesn't renew like a five-year term, because it's open-ended. Fixed-rate sub-accounts do mature, and then you choose a new term or move the balance back to the main account. If you hold a regular mortgage today, your renewal date is the cleanest time to switch.</p>
+
+          <h2>Manulife One FAQ</h2>
+          <details style="background:var(--cream-light);border-radius:var(--radius-sm);border:1px solid var(--cream-dark);padding:16px 20px;margin-bottom:10px;"><summary style="font-weight:600;color:var(--navy-dark);cursor:pointer;">How do I switch to Manulife One?</summary><p style="margin:10px 0 0;">You apply through an authorized broker or Manulife Bank. Qualification is similar to a mortgage: income, credit, the stress test and an appraisal. Your current mortgage is paid out on closing, so check your prepayment penalty first and, if you can, time the switch for your renewal date.</p></details><details style="background:var(--cream-light);border-radius:var(--radius-sm);border:1px solid var(--cream-dark);padding:16px 20px;margin-bottom:10px;"><summary style="font-weight:600;color:var(--navy-dark);cursor:pointer;">Is there a Manulife One calculator?</summary><p style="margin:10px 0 0;">Yes. Use the estimate above, or book a free review and I'll model your exact income, spending and savings against your current mortgage.</p></details><details style="background:var(--cream-light);border-radius:var(--radius-sm);border:1px solid var(--cream-dark);padding:16px 20px;margin-bottom:10px;"><summary style="font-weight:600;color:var(--navy-dark);cursor:pointer;">What is the Manulife One interest rate?</summary><p style="margin:10px 0 0;">The main account is priced at prime plus a spread that depends on your profile, so it moves when the Bank of Canada changes rates. You can also lock part of the balance into fixed-rate sub-accounts. Ask me for today's pricing.</p></details><details style="background:var(--cream-light);border-radius:var(--radius-sm);border:1px solid var(--cream-dark);padding:16px 20px;margin-bottom:10px;"><summary style="font-weight:600;color:var(--navy-dark);cursor:pointer;">Does Manulife One have a renewal?</summary><p style="margin:10px 0 0;">The main account is open-ended, so there's no renewal in the usual sense. Fixed-rate sub-accounts have terms and do mature, and at that point you choose a new term or move the balance back to the main account.</p></details><details style="background:var(--cream-light);border-radius:var(--radius-sm);border:1px solid var(--cream-dark);padding:16px 20px;margin-bottom:10px;"><summary style="font-weight:600;color:var(--navy-dark);cursor:pointer;">What are the downsides of Manulife One?</summary><p style="margin:10px 0 0;">The rate is often higher than the best fixed rates, there is a monthly account fee, and the open credit limit needs discipline. If you spend everything you earn, a regular mortgage can cost less.</p></details>
 
           <div class="guide-callout">
             <p>Want the complete breakdown — including how to implement the Smith Manoeuvre alongside Manulife One?</p>
