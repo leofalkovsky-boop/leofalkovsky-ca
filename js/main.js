@@ -1,5 +1,35 @@
 // ── LEAD SENDER (Google Sheet + email alert, replaces Formspree) ─────
 window.LF_LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfvNcJt9ynDbmjwgrM5NP1YfUzMQj-mN7yTpmcdrR42GVkSqnjy4i8HN_AlH9z13U9/exec';
+// Every form lead also goes to Street Match CRM (alert to Leo, contact record, follow-up).
+window.LF_CRM_ENDPOINT = 'https://street-match-crm.vercel.app/api/leads';
+window.lfToCrm = function (params) {
+  try {
+    const g = k => (params.get(k) || '').trim();
+    const email = g('email'), phone = g('phone');
+    if (!email && !phone) return;
+    const name = g('name') || [g('first'), g('last')].filter(Boolean).join(' ') || (email ? email.split('@')[0] : 'Website visitor');
+    const skip = ['name', 'first', 'last', 'email', 'phone', 'page', 'title', 'website', 'utm_source', 'utm_campaign'];
+    const details = [];
+    params.forEach((v, k) => { if (!skip.includes(k) && v) details.push(k.replace(/_/g, ' ') + ': ' + v); });
+    const utm = [g('utm_source'), g('utm_campaign')].filter(Boolean).join(' / ');
+    fetch(window.LF_CRM_ENDPOINT, {
+      method: 'POST',
+      mode: 'cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name.slice(0, 120),
+        email: email || undefined,
+        phone: phone || undefined,
+        message: (details.join('\n') + (g('title') ? '\nForm: ' + g('title') : '')).slice(0, 2000),
+        source: 'leofalkovsky.ca' + (utm ? ' (' + utm + ')' : ''),
+        leadType: 'Mortgage',
+        sourcePage: ('https://leofalkovsky.ca' + (g('page') || location.pathname)).slice(0, 300)
+      })
+    }).catch(() => {});
+  } catch (err) {}
+};
+
 window.lfSubmit = async function (opts) {
   const params = new URLSearchParams();
   const body = opts && opts.body;
@@ -15,6 +45,7 @@ window.lfSubmit = async function (opts) {
   params.set('title', document.title);
   const q = new URLSearchParams(location.search);
   ['utm_source', 'utm_campaign'].forEach(k => { if (q.get(k)) params.set(k, q.get(k)); });
+  lfToCrm(params);
   try {
     await fetch(window.LF_LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: params, keepalive: true });
     return { ok: true, json: async () => ({ ok: true }) };
