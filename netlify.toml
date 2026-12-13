@@ -3,5 +3,5 @@
 #   command = "npm run build"
 #   publish = "out")
 [build]
-  command = ""
+  command = "echo Serving the static HTML site, no build needed"
   publish = "."
