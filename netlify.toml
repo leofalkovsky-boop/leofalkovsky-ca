@@ -5,3 +5,7 @@
 [build]
   command = "echo Serving the static HTML site, no build needed"
   publish = "."
+
+[build.environment]
+  # Don't run Netlify's Next.js adapter: the live site is plain HTML, not the Next.js app.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
