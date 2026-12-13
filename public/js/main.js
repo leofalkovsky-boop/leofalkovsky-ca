@@ -1,7 +1,7 @@
 // ── LEAD SENDER (Google Sheet + email alert, replaces Formspree) ─────
 window.LF_LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfvNcJt9ynDbmjwgrM5NP1YfUzMQj-mN7yTpmcdrR42GVkSqnjy4i8HN_AlH9z13U9/exec';
 // Every form lead also goes to Street Match CRM (alert to Leo, contact record, follow-up).
-window.LF_CRM_ENDPOINT = 'https://crm.leofalkovsky.com/api/leads';
+window.LF_CRM_ENDPOINT = 'https://crm.leofalkovskyrealestate.ca/api/leads';
 window.lfToCrm = function (params) {
   try {
     const g = k => (params.get(k) || '').trim();
