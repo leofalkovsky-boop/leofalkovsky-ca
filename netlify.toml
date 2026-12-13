@@ -1,3 +1,7 @@
+# Netlify serves the live static HTML site from the repo root, exactly as GitHub Pages does.
+# (The Next.js rebuild in app/ is not deployed yet. When it is ready, switch back to:
+#   command = "npm run build"
+#   publish = "out")
 [build]
-  command = "npm run build"
-  publish = "out"
+  command = ""
+  publish = "."
