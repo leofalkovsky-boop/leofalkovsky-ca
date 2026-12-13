@@ -1,11 +1,11 @@
-# Netlify serves the live static HTML site from the repo root, exactly as GitHub Pages does.
-# (The Next.js rebuild in app/ is not deployed yet. When it is ready, switch back to:
-#   command = "npm run build"
-#   publish = "out")
+# Netlify serves the live static HTML site, exactly as GitHub Pages does.
+# The repo also contains a Next.js rebuild (app/) that is not deployed yet; because of it,
+# Netlify's Next.js adapter expects an "out" folder. So the build copies the static site
+# into out/ and publishes that, without building the Next.js app.
+# (When the rebuild is ready, switch to: command = "npm run build", publish = "out".)
 [build]
-  command = "echo Serving the static HTML site, no build needed"
-  publish = "."
+  command = "rm -rf /tmp/site out && cp -a . /tmp/site && rm -rf /tmp/site/.git /tmp/site/node_modules && mv /tmp/site out"
+  publish = "out"
 
 [build.environment]
-  # Don't run Netlify's Next.js adapter: the live site is plain HTML, not the Next.js app.
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
