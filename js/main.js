@@ -30,6 +30,66 @@ window.lfToCrm = function (params) {
   } catch (err) {}
 };
 
+// ── TRAFFIC SOURCE (how did this visitor find the site?) ────────────
+// Remembers, for this browser tab session, where the visitor came from on
+// the first page they landed on (Google search, Facebook, an ad, direct...),
+// so every form submission can say how the lead found the site.
+window.lfTraffic = (function () {
+  const KEY = 'lf_traffic';
+  const q = new URLSearchParams(location.search);
+  const ref = document.referrer || '';
+  let refHost = '';
+  try { refHost = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (err) {}
+  const internal = refHost && (refHost === location.hostname.replace(/^www\./, '') || /(^|\.)leofalkovsky\.(ca|com)$/.test(refHost));
+  const hit = {
+    referrer: internal ? '' : ref.slice(0, 300),
+    landing_page: location.pathname,
+    utm_source: q.get('utm_source') || '',
+    utm_medium: q.get('utm_medium') || '',
+    utm_campaign: q.get('utm_campaign') || '',
+    click_id: q.get('gclid') ? 'gclid' : q.get('fbclid') ? 'fbclid' : q.get('msclkid') ? 'msclkid' : ''
+  };
+  const tagged = hit.utm_source || hit.click_id;
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (err) {}
+  // Keep the first landing of the visit, unless a new ad/campaign link brought them back.
+  if (!saved || tagged || (!internal && refHost && !saved.referrer && !saved.utm_source)) {
+    saved = hit;
+    try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {}
+  }
+  return saved;
+})();
+
+window.lfTrafficLabel = function (t) {
+  t = t || {};
+  if (t.click_id === 'gclid') return 'Google Ads';
+  if (t.click_id === 'msclkid') return 'Microsoft (Bing) Ads';
+  const src = (t.utm_source || '').toLowerCase();
+  const med = (t.utm_medium || '').toLowerCase();
+  if (src) {
+    const paid = /cpc|ppc|paid|ad/.test(med) ? ' ad' : '';
+    if (/facebook|fb|meta|instagram|ig/.test(src)) return (/instagram|ig/.test(src) ? 'Instagram' : 'Facebook / Instagram') + (paid || (t.click_id === 'fbclid' ? ' ad' : '')) + ' (tagged link)';
+    if (/google/.test(src)) return 'Google' + paid + ' (tagged link)';
+    if (/mail|newsletter|brokermail/.test(src + med)) return 'Email campaign (' + t.utm_source + ')';
+    return 'Campaign link: ' + t.utm_source + (t.utm_medium ? ' / ' + t.utm_medium : '');
+  }
+  let host = '';
+  try { host = t.referrer ? new URL(t.referrer).hostname.replace(/^www\./, '') : ''; } catch (err) {}
+  if (t.click_id === 'fbclid') return /instagram/.test(host) ? 'Instagram (post, ad or bio link)' : 'Facebook / Instagram (post or ad)';
+  if (!host) return 'Direct (typed in, bookmark, QR code, or link in an app/email)';
+  if (/(^|\.)google\./.test(host)) return 'Google search (organic)';
+  if (/(^|\.)bing\.com$|duckduckgo|search\.yahoo|ecosia|search\.brave/.test(host)) return 'Search engine (' + host + ')';
+  if (/facebook\.com$|fb\.me$|fb\.com$/.test(host)) return 'Facebook';
+  if (/instagram\.com$/.test(host)) return 'Instagram';
+  if (/linkedin\.com$|lnkd\.in$/.test(host)) return 'LinkedIn';
+  if (/(^|\.)t\.co$|x\.com$|twitter\.com$/.test(host)) return 'X / Twitter';
+  if (/youtube\.com$|youtu\.be$/.test(host)) return 'YouTube';
+  if (/reddit\.com$/.test(host)) return 'Reddit';
+  if (/chatgpt\.com$|openai\.com$|perplexity\.ai$|claude\.ai$|gemini\.google|copilot\.microsoft/.test(host)) return 'AI assistant (' + host + ')';
+  if (/mail\.|outlook\.|gmail/.test(host)) return 'Email link (' + host + ')';
+  return 'Link from another website (' + host + ')';
+};
+
 window.lfSubmit = async function (opts) {
   const params = new URLSearchParams();
   const body = opts && opts.body;
@@ -44,7 +104,15 @@ window.lfSubmit = async function (opts) {
   params.set('page', location.pathname);
   params.set('title', document.title);
   const q = new URLSearchParams(location.search);
-  ['utm_source', 'utm_campaign'].forEach(k => { if (q.get(k)) params.set(k, q.get(k)); });
+  const t = window.lfTraffic || {};
+  // Ad tags from the current URL, or from the page the visitor first landed on.
+  ['utm_source', 'utm_campaign'].forEach(k => {
+    const v = q.get(k) || t[k];
+    if (v) params.set(k, v);
+  });
+  params.set('traffic_source', lfTrafficLabel(t));
+  if (t.referrer) params.set('came_from', t.referrer);
+  if (t.landing_page && t.landing_page !== location.pathname) params.set('landing_page', t.landing_page);
   lfToCrm(params);
   try {
     await fetch(window.LF_LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: params, keepalive: true });

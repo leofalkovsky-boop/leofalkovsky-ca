@@ -39,7 +39,8 @@ function doPost(e) {
     clean_(p.name), clean_(p.phone), clean_(p.email),
     c.status,
     c.value, c.balance, c.heloc, c.debt, c.room, c.ltv,
-    clean_(p.owns_home), clean_(p.renewal), clean_(p.call_time), clean_(p.notes),
+    clean_(p.owns_home), clean_(p.renewal), clean_(p.call_time),
+    clean_([p.notes, p.traffic_source ? 'Found us via: ' + p.traffic_source : ''].filter(String).join('\n')),
     clean_(p.page), clean_(p.utm_source), clean_(p.utm_campaign),
     c.status === 'Not qualified' ? 'Not a fit' : 'New'
   ];
@@ -87,6 +88,8 @@ function notify_(p, c) {
     'Best time to call: ' + clean_(p.call_time),
     'Notes: ' + clean_(p.notes),
     'Ad: ' + clean_(p.utm_source) + ' / ' + clean_(p.utm_campaign),
+    'Found us via: ' + clean_(p.traffic_source),
+    'Came from: ' + clean_(p.came_from),
     '',
     'Lead sheet: ' + SpreadsheetApp.openById(SHEET_ID).getUrl()
   ];
