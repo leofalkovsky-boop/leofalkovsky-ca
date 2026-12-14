@@ -2,13 +2,42 @@
 window.LF_LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfvNcJt9ynDbmjwgrM5NP1YfUzMQj-mN7yTpmcdrR42GVkSqnjy4i8HN_AlH9z13U9/exec';
 // Every form lead also goes to Street Match CRM (alert to Leo, contact record, follow-up).
 window.LF_CRM_ENDPOINT = 'https://street-match-crm.vercel.app/api/leads';
+// Cloudflare Turnstile (free bot check). Paste the public Site Key between the
+// quotes to switch it on; leave empty to keep it off.
+window.LF_TURNSTILE_SITE_KEY = '';
+window.lfTurnstileToken = function () {
+  const els = document.querySelectorAll('[name="cf-turnstile-response"]');
+  for (const el of els) if (el.value) return el.value;
+  return '';
+};
+(function () {
+  const key = window.LF_TURNSTILE_SITE_KEY;
+  if (!key) return;
+  window.lfTurnstileInit = function () {
+    document.querySelectorAll('form').forEach(function (form) {
+      if (form.dataset.lfTs || !form.querySelector('input[type="email"], input[name="email"], input[type="tel"], input[name="phone"]')) return;
+      form.dataset.lfTs = '1';
+      const box = document.createElement('div');
+      box.className = 'lf-turnstile';
+      const btn = form.querySelector('button[type="submit"], input[type="submit"], button:not([type])');
+      if (btn && btn.parentNode) btn.parentNode.insertBefore(box, btn); else form.appendChild(box);
+      try { window.turnstile.render(box, { sitekey: key, appearance: 'interaction-only', size: 'flexible' }); } catch (err) {}
+    });
+  };
+  const s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=lfTurnstileInit';
+  s.async = true; s.defer = true;
+  document.head.appendChild(s);
+})();
 window.lfToCrm = function (params) {
   try {
     const g = k => (params.get(k) || '').trim();
     const email = g('email'), phone = g('phone');
     if (!email && !phone) return;
     const name = g('name') || [g('first'), g('last')].filter(Boolean).join(' ') || (email ? email.split('@')[0] : 'Website visitor');
-    const skip = ['name', 'first', 'last', 'email', 'phone', 'page', 'title', 'website', 'utm_source', 'utm_campaign'];
+    const skip = ['name', 'first', 'last', 'email', 'phone', 'page', 'title', 'website', 'utm_source', 'utm_campaign', 'cf-turnstile-response'];
+    if (g('website')) return; // spam trap filled in
+    if (window.LF_TURNSTILE_SITE_KEY && !g('cf-turnstile-response')) return; // failed bot check
     const details = [];
     params.forEach((v, k) => { if (!skip.includes(k) && v) details.push(k.replace(/_/g, ' ') + ': ' + v); });
     const utm = [g('utm_source'), g('utm_campaign')].filter(Boolean).join(' / ');
@@ -113,9 +142,14 @@ window.lfSubmit = async function (opts) {
   params.set('traffic_source', lfTrafficLabel(t));
   if (t.referrer) params.set('came_from', t.referrer);
   if (t.landing_page && t.landing_page !== location.pathname) params.set('landing_page', t.landing_page);
+  if (window.LF_TURNSTILE_SITE_KEY && !params.get('cf-turnstile-response')) {
+    const tok = lfTurnstileToken();
+    if (tok) params.set('cf-turnstile-response', tok);
+  }
   lfToCrm(params);
   try {
     await fetch(window.LF_LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: params, keepalive: true });
+    try { if (window.turnstile) document.querySelectorAll('.lf-turnstile').forEach(b => window.turnstile.reset(b)); } catch (err) {}
     return { ok: true, json: async () => ({ ok: true }) };
   } catch (err) {
     return { ok: false, json: async () => ({ ok: false }) };

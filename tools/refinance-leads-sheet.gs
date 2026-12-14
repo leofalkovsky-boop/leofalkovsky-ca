@@ -23,13 +23,15 @@ var MAX_LTV = 0.75;
 var MIN_ROOM = 5000;
 var GENERAL_SHEET = 'Website Leads';
 var GENERAL_HEADERS = ['Submitted', 'Form', 'Name', 'Email', 'Phone', 'Details', 'Page', 'Ad Source', 'Ad Campaign', 'Status'];
-var SKIP_KEYS = ['website', 'page', 'title', 'name', 'first', 'last', 'email', 'phone', 'utm_source', 'utm_campaign', '_type', '_subject', '_gotcha'];
+var SKIP_KEYS = ['website', 'page', 'title', 'name', 'first', 'last', 'email', 'phone', 'utm_source', 'utm_campaign', '_type', '_subject', '_gotcha', 'cf-turnstile-response'];
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
 
   // Spam trap: real visitors never fill the hidden "website" field.
   if (p.website) return ok_();
+  // Cloudflare Turnstile bot check (on once TURNSTILE_SECRET is set in Script Properties).
+  if (!humanCheck_(p)) return ok_();
   if (p.home_value === undefined && p.owns_home === undefined) return general_(e);
   if (!p.name || (!p.email && !p.phone)) return ok_();
 
@@ -160,6 +162,23 @@ function formLabel_(p) {
   if (p._type === 'optin') return 'Newsletter opt-in';
   if (/blog\//.test(page)) return 'Smart Buy Playbook download';
   return String(p.title || page || 'Website form').slice(0, 80);
+}
+
+// Cloudflare Turnstile: Project Settings → Script Properties → add
+// TURNSTILE_SECRET = your Secret Key. Until then, every submission passes.
+function humanCheck_(p) {
+  var secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!secret) return true;
+  var token = p['cf-turnstile-response'];
+  if (!token) return false;
+  try {
+    var res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'post', payload: { secret: secret, response: token }, muteHttpExceptions: true
+    });
+    return JSON.parse(res.getContentText()).success === true;
+  } catch (err) {
+    return true; // Cloudflare unreachable: don't turn real people away.
+  }
 }
 
 // Opening the Web app URL in a browser just confirms it is running.
