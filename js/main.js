@@ -208,13 +208,22 @@ window.lfSubmit = async function (opts) {
 
     var banner = document.createElement('div');
     banner.id = 'lf-cookie';
-    banner.innerHTML =
+    var pipeda = '<a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/' +
+      'the-personal-information-protection-and-electronic-documents-act-pipeda/" target="_blank"' +
+      ' rel="noopener">PIPEDA</a>';
+    var ru = (document.documentElement.lang || '').toLowerCase().indexOf('ru') === 0;
+    banner.innerHTML = ru ?
+      '<p>Мы используем файлы cookie, чтобы анализировать посещаемость сайта (Google Analytics) и оценивать' +
+      ' рекламу в Facebook и Instagram (Meta Pixel). Нажимая <strong>«Принять»</strong>, вы соглашаетесь' +
+      ' на использование этих файлов cookie в соответствии с ' + pipeda + '.</p>' +
+      '<div class="lf-ck-btns">' +
+      '<button id="lf-ck-decline">Отклонить</button>' +
+      '<button id="lf-ck-accept">Принять</button>' +
+      '</div>' :
       '<p>We use cookies to analyse site traffic (Google Analytics) and measure our Facebook and' +
       ' Instagram ads (Meta Pixel), helping us improve your experience. By clicking <strong>Accept</strong>' +
       ' you consent to these cookies in' +
-      ' accordance with <a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/' +
-      'the-personal-information-protection-and-electronic-documents-act-pipeda/" target="_blank"' +
-      ' rel="noopener">PIPEDA</a>.</p>' +
+      ' accordance with ' + pipeda + '.</p>' +
       '<div class="lf-ck-btns">' +
       '<button id="lf-ck-decline">Decline</button>' +
       '<button id="lf-ck-accept">Accept</button>' +
@@ -395,7 +404,10 @@ document.querySelectorAll('form[data-ajax]').forEach(form => {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('[type=submit]');
-    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    // Optional per-form wording (used by the Russian pages); English defaults otherwise
+    const d = form.dataset;
+    const retry = d.retry || 'Try Again';
+    if (btn) { btn.disabled = true; btn.textContent = d.sending || 'Sending…'; }
     try {
       const res = await lfSubmit({
         method: 'POST',
@@ -408,12 +420,12 @@ document.querySelectorAll('form[data-ajax]').forEach(form => {
         const success = form.closest('.form-container, .form-wrap')?.querySelector('.form-success');
         if (success) success.style.display = 'block';
       } else {
-        if (btn) { btn.disabled = false; btn.textContent = 'Try Again'; }
-        alert('Something went wrong. Please email leo@leofalkovsky.com directly.');
+        if (btn) { btn.disabled = false; btn.textContent = retry; }
+        alert(d.error || 'Something went wrong. Please email leo@leofalkovsky.com directly.');
       }
     } catch {
-      if (btn) { btn.disabled = false; btn.textContent = 'Try Again'; }
-      alert('Connection error. Please email leo@leofalkovsky.com directly.');
+      if (btn) { btn.disabled = false; btn.textContent = retry; }
+      alert(d.connError || 'Connection error. Please email leo@leofalkovsky.com directly.');
     }
   });
 });

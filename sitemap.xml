@@ -640,4 +640,24 @@
     <priority>0.7</priority>
   </url>
 
+
+  <!-- Russian section -->
+  <url>
+    <loc>https://leofalkovsky.ca/ru/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leofalkovsky.ca/ru/blog/manulife-one-explained.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leofalkovsky.ca/ru/blog/offset-mortgage-power-of-the-paycheck.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
