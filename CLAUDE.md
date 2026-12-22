@@ -80,6 +80,8 @@ Leo is a Russian-speaking broker, and the site has a Russian section for Russian
 - All Russian pages use absolute paths (`/css/style.css`, `/js/main.js`, `/images/...`). The Russian nav and footer are simplified and translated.
 - Russian forms use `data-sending`, `data-retry`, `data-error` and `data-conn-error` attributes, which `js/main.js` reads for Russian wording, plus a hidden `language` field so leads show the language. The cookie banner in `main.js` switches to Russian when `<html lang="ru">`.
 - Every footer has a `.footer-lang` line ("English & Russian spoken · Говорю по-русски") linking to `/ru/`. New pages should copy it.
+- Russian pages use Leo's brand theme (navy #0a1f44, gold #c8a84b, cream #f4f1eb, Lato + Playfair Display, matching his email template) via `ru/ru-brand.css`, loaded after `/css/style.css`. Their footers add a Google-review band and a Paycheque to Abundance community band.
+- `ru/kursy/<slug>.html`: branded Russian landing pages for Leo's six free My Strategy Hub mini-courses (Rental Cash Damming, Smith Manoeuvre, Reverse Mortgage, First-Time Buyer, HELOC RateLock, RESP vs Rental). Course links keep his partner code (`SQF_PARTNER=Leonid_Falkovsky`); Smith Manoeuvre uses leofalkovsky.smithman.ca.
 - Add new Russian URLs to `sitemap.xml` under the "Russian section" comment.
 - Leo reviews all Russian copy before it goes live. Keep the newcomers section's legal facts (federal foreign buyer ban, Ontario 25% NRST) dated and current.
 - IndexNow: the key file `800a6bd5d7aaeabe3ba335d416bbc3cf.txt` sits at the repo root (used by Yandex and Bing). After new pages go live, notify `https://yandex.com/indexnow?url=<url>&key=800a6bd5d7aaeabe3ba335d416bbc3cf`.
