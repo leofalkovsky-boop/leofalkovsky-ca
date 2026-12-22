@@ -69,6 +69,53 @@
     .ru-step p{font-size:.86rem;color:var(--text-mid);line-height:1.65;margin:0;}
     @media(max-width:1000px){.ru-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:560px){.ru-steps{grid-template-columns:minmax(0,1fr);}}
+    .pc-band{background:linear-gradient(160deg,#0d2340 0%,#1e3f6f 60%,#2a528d 100%);color:#fff;padding:88px 0 80px;position:relative;}
+    .pc-head{max-width:820px;margin:0 auto 44px;text-align:center;}
+    .pc-label{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd;margin-bottom:14px;}
+    .pc-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.1;color:#fff;margin:0 0 18px;}
+    .pc-lead{font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.88);margin:0;}
+    .pc-lead strong{color:#fff;}
+    .pc-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;}
+    .pc-chart{margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-lg);padding:22px 22px 16px;}
+    .pc-chart svg{display:block;width:100%;height:auto;}
+    .pc-chart figcaption{font-size:.78rem;color:rgba(255,255,255,.7);margin-top:8px;line-height:1.5;}
+    .pc-stats{display:flex;flex-direction:column;gap:14px;}
+    .pc-stat{background:#fff;border-radius:var(--radius-md);padding:18px 22px;box-shadow:0 10px 30px rgba(0,0,0,.18);}
+    .pc-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy-dark);line-height:1.1;}
+    .pc-txt{font-size:.86rem;color:var(--text-mid);line-height:1.6;margin-top:4px;}
+    .pc-foot{font-size:.76rem;color:rgba(255,255,255,.72);line-height:1.55;margin:2px 0 0;}
+    .pc-foot a{color:#93c5fd;text-decoration:underline;}
+    .pc-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px;}
+    .pc-ben{border-top:3px solid #60a5fa;padding-top:16px;}
+    .pc-ben h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;margin:0 0 8px;}
+    .pc-ben p{font-size:.88rem;line-height:1.65;color:rgba(255,255,255,.82);margin:0;}
+    .pc-honest{max-width:860px;margin:44px auto 0;background:rgba(255,255,255,.08);border-left:4px solid #60a5fa;border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:18px 24px;}
+    .pc-honest p{font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.85);margin:0;}
+    .pc-honest strong{color:#fff;}
+    .pc-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px;}
+    @media(max-width:960px){.pc-grid{grid-template-columns:minmax(0,1fr);}.pc-benefits{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:560px){.pc-band{padding:64px 0 56px;}.pc-benefits{grid-template-columns:minmax(0,1fr);}.pc-num{font-size:1.7rem;}}
+    .pc-hook{display:inline-block;background:rgba(147,197,253,.16);border:1px solid rgba(147,197,253,.4);border-radius:var(--radius-md);padding:12px 18px;font-size:1rem;line-height:1.6;color:#fff;font-weight:500;margin:0 0 18px;}
+    .pc-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:980px;margin:0 auto 44px;}
+    .pc-col{border-radius:var(--radius-md);padding:24px 26px;}
+    .pc-col h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin:0 0 12px;}
+    .pc-col ul{list-style:none;padding:0;margin:0;}
+    .pc-col li{position:relative;padding-left:26px;margin-bottom:9px;font-size:.9rem;line-height:1.6;}
+    .pc-rate{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);}
+    .pc-rate h3{color:rgba(255,255,255,.85);}
+    .pc-rate li{color:rgba(255,255,255,.72);}
+    .pc-rate li::before{content:'–';position:absolute;left:4px;color:rgba(255,255,255,.5);}
+    .pc-strat{background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.2);}
+    .pc-strat h3{color:var(--navy-dark);}
+    .pc-strat li{color:var(--text-mid);}
+    .pc-strat li::before{content:'✓';position:absolute;left:2px;color:var(--gold-dark);font-weight:700;}
+    @media(max-width:720px){.pc-vs{grid-template-columns:minmax(0,1fr);}}
+    .pc-key{display:none;list-style:none;padding:0;margin:12px 0 4px;}
+    .pc-key li{display:flex;align-items:center;gap:10px;font-size:.84rem;color:#fff;margin-bottom:6px;}
+    .pc-key i{flex:none;width:26px;height:0;border-top:3px dashed #fff;}
+    .pc-key i.k2{border-top:4px solid #93c5fd;}
+    .pc-key i.k3{height:12px;border:0;background:rgba(96,165,250,.45);border-radius:2px;}
+    @media(max-width:560px){.pc-chart svg text{display:none;}.pc-key{display:block;}.pc-chart{padding:16px 14px 12px;}}
     section[id]{scroll-margin-top:80px;}
     @media(max-width:860px){.ru-two,.contact-grid{grid-template-columns:1fr;gap:32px;}}
 
@@ -92,6 +139,7 @@ fbq('track','PageView');
   <div class="container nav-inner">
     <ul class="nav-links">
       <li><a href="/ru/">Главная</a></li>
+      <li><a href="/ru/#sila-zarplaty">Сила зарплаты</a></li>
       <li><a href="/ru/#vse-v-odnih-rukah">Дом и ипотека</a></li>
       <li><a href="/ru/#uslugi">Услуги</a></li>
       <li><a href="/ru/#novym-zhitelyam">Переезд в Онтарио</a></li>
@@ -106,6 +154,7 @@ fbq('track','PageView');
 <div class="nav-drawer" id="navDrawer">
   <button class="drawer-close" id="drawerClose" aria-label="Закрыть меню">×</button>
   <a href="/ru/">Главная</a>
+  <a href="/ru/#sila-zarplaty">Сила зарплаты</a>
   <a href="/ru/#vse-v-odnih-rukah">Дом и ипотека</a>
   <a href="/ru/#uslugi">Услуги</a>
   <a href="/ru/#novym-zhitelyam">Переезд в Онтарио</a>
@@ -130,7 +179,87 @@ fbq('track','PageView');
   </div>
 </section>
 
-<section style="background:var(--cream-light);">
+<section id="sila-zarplaty" class="pc-band">
+  <div class="container">
+    <div class="pc-head">
+      <span class="pc-label">Сила зарплаты · офсетная ипотека</span>
+      <h2 class="pc-title">Ставка — не самое главное в ипотеке</h2>
+      <p class="pc-hook">Звоните узнать ставку? Отлично — я найду вам конкурентную ставку. Но сначала давайте посмотрим, что на самом деле поможет выплатить ипотеку быстрее.</p>
+      <p class="pc-lead">Все сравнивают проценты. Но сколько вы в итоге заплатите и когда станете свободны от долга, решает не только ставка, а то, <strong>как устроена ваша ипотека</strong>. В офсетной ипотеке ваша зарплата с первого же дня уменьшает сумму, на которую начисляются проценты. Каждый непотраченный доллар работает против долга — каждый день.</p>
+    </div>
+
+    <div class="pc-vs">
+      <div class="pc-col pc-rate">
+        <h3>Если думать только о ставке</h3>
+        <ul>
+          <li>Ищете самый низкий процент в таблице</li>
+          <li>Зарплата и сбережения лежат на счёте почти под ноль</li>
+          <li>Проценты начисляются на весь долг каждый день</li>
+          <li>Ипотека выплачивается по графику банка — 25 лет и больше</li>
+        </ul>
+      </div>
+      <div class="pc-col pc-strat">
+        <h3>Если думать о стратегии</h3>
+        <ul>
+          <li>Смотрите на общую сумму процентов и срок до свободы от долга</li>
+          <li>Каждый доллар зарплаты сразу уменьшает долг</li>
+          <li>Проценты начисляются на меньшую сумму каждый день</li>
+          <li>Вы управляете погашением сами и можете стать свободными от ипотеки на годы раньше</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pc-grid">
+      <figure class="pc-chart">
+        <svg viewBox="0 0 600 260" role="img" aria-label="Схема: сумма, на которую начисляются проценты, в течение месяца — обычная ипотека и офсетная ипотека">
+          <defs>
+            <linearGradient id="pcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa" stop-opacity=".55"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".12"/></linearGradient>
+          </defs>
+          <line x1="40" y1="220" x2="580" y2="220" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+          <path d="M40 60 L60 60 L60 170 L300 112 L300 190 L580 128 L580 60 Z" fill="url(#pcFill)"/>
+          <line x1="40" y1="60" x2="580" y2="60" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 7"/>
+          <path d="M40 60 L60 60 L60 170 L300 112 L300 190 L580 128" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="60" cy="170" r="6" fill="#93c5fd"/><circle cx="300" cy="190" r="6" fill="#93c5fd"/>
+          <text x="66" y="196" fill="#fff" font-size="13" font-family="Inter,sans-serif" font-weight="600">Зарплата</text>
+          <text x="306" y="216" fill="#fff" font-size="13" font-family="Inter,sans-serif" font-weight="600">Зарплата</text>
+          <text x="44" y="48" fill="#fff" font-size="13" font-family="Inter,sans-serif">Обычная ипотека: проценты на весь долг</text>
+          <text x="578" y="206" text-anchor="end" fill="#dbeafe" font-size="13" font-family="Inter,sans-serif">Офсетная ипотека</text>
+          <text x="150" y="102" fill="#ffffff" font-size="14" font-family="Inter,sans-serif" font-weight="700">← на эту разницу проценты не начисляются →</text>
+          <text x="40" y="244" fill="rgba(255,255,255,.7)" font-size="12" font-family="Inter,sans-serif">1-е число</text>
+          <text x="282" y="244" fill="rgba(255,255,255,.7)" font-size="12" font-family="Inter,sans-serif">15-е</text>
+          <text x="520" y="244" fill="rgba(255,255,255,.7)" font-size="12" font-family="Inter,sans-serif">конец месяца</text>
+        </svg>
+        <ul class="pc-key"><li><i class="k1"></i>Обычная ипотека: проценты на весь долг</li><li><i class="k2"></i>Офсетная: долг падает с каждой зарплатой</li><li><i class="k3"></i>На эту разницу проценты не начисляются</li></ul>
+        <figcaption>Схема для наглядности: зарплата сразу снижает долг, траты в течение месяца постепенно возвращают его вверх. Масштаб условный.</figcaption>
+      </figure>
+
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-num">≈ $11 800</div><div class="pc-txt">меньше процентов — при <em>той же</em> сумме, направленной на погашение. Разница только в том, где лежат деньги.</div></div>
+        <div class="pc-stat"><div class="pc-num">≈ $15 500</div><div class="pc-txt">меньше процентов, если повседневные траты идут по кредитной карте, которая полностью гасится в конце месяца.</div></div>
+        <div class="pc-stat"><div class="pc-num">≈ 5 месяцев</div><div class="pc-txt">раньше без долга — без увеличения платежей и без изменения образа жизни.</div></div>
+        <p class="pc-foot">Иллюстрация, не предложение и не прогноз: ипотека $400 000 под 5,00% в обоих вариантах, чистый доход семьи $9 000 и расходы $6 000 в месяц, упрощённый расчёт ежедневных процентов. <a href="/ru/blog/offset-mortgage-power-of-the-paycheck.html">Все допущения и расчёт →</a></p>
+      </div>
+    </div>
+
+    <div class="pc-benefits">
+      <div class="pc-ben"><h3>Каждый доллар работает каждый день</h3><p>Деньги не простаивают на текущем счёте под ноль процентов — они уменьшают ипотечный долг с момента поступления.</p></div>
+      <div class="pc-ben"><h3>Деньги остаются доступны</h3><p>Один счёт для зарплаты, расходов и ипотеки. Ваш капитал в доме доступен, когда он нужен.</p></div>
+      <div class="pc-ben"><h3>Гасите долг когда угодно</h3><p>По основному счёту нет ограничений на досрочное погашение: любой излишек сразу идёт в дело.</p></div>
+      <div class="pc-ben"><h3>Основа для стратегии</h3><p>Офсетная ипотека — естественная база для Smith Manoeuvre и Rental Cash Damming, когда вы будете готовы.</p></div>
+    </div>
+
+    <div class="pc-honest">
+      <p><strong>Честно о минусах.</strong> Нужна дисциплина: доступный кредит не должен превращаться в расходы. Ставка по основному счёту плавающая и обычно выше лучших фиксированных ставок — и в моём же примере разница в ставке около 0,25% съедала выгоду. Поэтому я считаю каждый случай отдельно и прямо скажу, если вам выгоднее обычная ипотека.</p>
+    </div>
+
+    <div class="pc-cta">
+      <a href="#kontakty" class="btn btn-primary btn-lg">Узнать ставку и мою стратегию</a>
+      <a href="/ru/blog/offset-mortgage-power-of-the-paycheck.html" class="btn btn-outline btn-lg">Как работает сила зарплаты</a>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--white);">
   <div class="container">
     <div style="text-align:center;margin-bottom:40px;"><span class="section-label">Почему со мной удобно</span><h2 class="section-title">Ипотека — это сложно. На родном языке — проще.</h2><div class="gold-rule center"></div></div>
     <div class="ru-grid"><div class="ru-card"><h3>Всё понятно с первого раза</h3><p>Стресс-тест, IRD, амортизация, страховка CMHC — объясняю простыми словами на родном языке, чтобы вы принимали решения уверенно, а не наугад.</p></div><div class="ru-card"><h3>Работаю на вас, а не на банк</h3><p>Я независимый брокер: сравниваю предложения разных кредиторов и подбираю то, что подходит именно вам. Вознаграждение мне платит кредитор.</p></div><div class="ru-card"><h3>Брокер и агент в одном лице</h3><p>Лицензированный ипотечный брокер с мая 2000 года (CMP, Smith Manoeuvre Certified Professional) и лицензированный агент по недвижимости. Дом и ипотека — одна стратегия.</p></div><div class="ru-card"><h3>Стратегия, а не только ставка</h3><p>Помогаю выплатить ипотеку на годы раньше и использовать капитал в доме с умом: Manulife One, Smith Manoeuvre, Cash Damming.</p></div></div>
