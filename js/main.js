@@ -1368,7 +1368,14 @@ document.querySelectorAll('.optin-form').forEach(form => {
   const ICON_CALC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><rect x="8" y="6" width="8" height="4" rx="1"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="19" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>';
   const ICON_PHONE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>';
 
-  const pages = [
+  const isRu = (document.documentElement.lang || '').toLowerCase().indexOf('ru') === 0;
+  const pages = isRu ? [
+    { href: '/ru/',               label: 'Главная',    icon: ICON_HOME    },
+    { href: '/ru/blog/manulife-one-explained.html', label: 'Manulife', icon: ICON_DOLLAR },
+    { href: '/ru/#vse-v-odnih-rukah', label: 'Дом',    icon: ICON_REFRESH },
+    { href: '/calculators.html',  label: 'Расчёты',    icon: ICON_CALC    },
+    { href: '/ru/#kontakty',      label: 'Связаться',  icon: ICON_PHONE   },
+  ] : [
     { href: '/',                  label: 'Home',       icon: ICON_HOME    },
     { href: '/blog/manulife-one-explained.html', label: 'Manulife',   icon: ICON_DOLLAR  },
     { href: '/refinance.html',    label: 'Refinance',  icon: ICON_REFRESH },
@@ -1377,6 +1384,8 @@ document.querySelectorAll('.optin-form').forEach(form => {
   ];
 
   function isActive(href) {
+    if (href === '/ru/') return path === '/ru/' || path === '/ru/index.html';
+    if (href.indexOf('#') !== -1) return false;
     if (href === '/') return path === '/' || path === '';
     return path.startsWith(href.replace('.html', ''));
   }
