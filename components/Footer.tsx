@@ -45,7 +45,7 @@ export default function Footer({ basePath = '' }: { basePath?: string }) {
         <div className="footer-fsra">
           <strong style={{ color: 'rgba(255,255,255,.8)' }}>Licensing:</strong> Leo Falkovsky is a licensed
           Mortgage Broker in Ontario, regulated by FSRA. License #M09000003. Brokerage: 8Twelve Mortgage
-          FSRA #13230. Licensed Real Estate Salesperson with 8Twelve Mortgage.
+          FSRA #13072. Licensed Real Estate Salesperson with 8Twelve Mortgage.
         </div>
         <div className="footer-divider" />
         <div className="footer-bottom">
