@@ -211,8 +211,20 @@ window.lfSubmit = async function (opts) {
     var pipeda = '<a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/' +
       'the-personal-information-protection-and-electronic-documents-act-pipeda/" target="_blank"' +
       ' rel="noopener">PIPEDA</a>';
-    var ru = (document.documentElement.lang || '').toLowerCase().indexOf('ru') === 0;
-    banner.innerHTML = ru ?
+    var lng = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
+    var ru = lng === 'ru';
+    var CK = {
+      uk: ['Ми використовуємо файли cookie, щоб аналізувати відвідуваність сайту (Google Analytics) і оцінювати рекламу у Facebook та Instagram (Meta Pixel). Натискаючи <strong>«Прийняти»</strong>, ви погоджуєтеся на використання цих файлів cookie відповідно до ', 'Відхилити', 'Прийняти'],
+      pl: ['Używamy plików cookie, aby analizować ruch na stronie (Google Analytics) i mierzyć skuteczność reklam na Facebooku i Instagramie (Meta Pixel). Klikając <strong>„Akceptuję”</strong>, zgadzasz się na używanie tych plików cookie zgodnie z ', 'Odrzuć', 'Akceptuję'],
+      he: ['אנו משתמשים בקובצי Cookie כדי לנתח את התנועה באתר (Google Analytics) ולמדוד את הפרסומות שלנו בפייסבוק ובאינסטגרם (Meta Pixel). בלחיצה על <strong>"אישור"</strong> אתם מסכימים לשימוש בקובצי Cookie אלה בהתאם ל-', 'דחייה', 'אישור']
+    };
+    banner.innerHTML = CK[lng] ?
+      '<p>' + CK[lng][0] + pipeda + '.</p>' +
+      '<div class="lf-ck-btns">' +
+      '<button id="lf-ck-decline">' + CK[lng][1] + '</button>' +
+      '<button id="lf-ck-accept">' + CK[lng][2] + '</button>' +
+      '</div>' :
+      ru ?
       '<p>Мы используем файлы cookie, чтобы анализировать посещаемость сайта (Google Analytics) и оценивать' +
       ' рекламу в Facebook и Instagram (Meta Pixel). Нажимая <strong>«Принять»</strong>, вы соглашаетесь' +
       ' на использование этих файлов cookie в соответствии с ' + pipeda + '.</p>' +
@@ -1368,8 +1380,20 @@ document.querySelectorAll('.optin-form').forEach(form => {
   const ICON_CALC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><rect x="8" y="6" width="8" height="4" rx="1"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="19" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>';
   const ICON_PHONE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>';
 
-  const isRu = (document.documentElement.lang || '').toLowerCase().indexOf('ru') === 0;
-  const pages = isRu ? [
+  const lng = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
+  const isRu = lng === 'ru';
+  const INTL = {
+    uk: ['Головна', 'Зарплата', 'Дім', 'Розрахунки', 'Зв’язок'],
+    pl: ['Start', 'Pensja', 'Dom', 'Kalkulatory', 'Kontakt'],
+    he: ['ראשי', 'המשכורת', 'בית', 'מחשבונים', 'צור קשר']
+  };
+  const pages = INTL[lng] ? [
+    { href: '/' + lng + '/',                     label: INTL[lng][0], icon: ICON_HOME    },
+    { href: '/' + lng + '/#sila',                label: INTL[lng][1], icon: ICON_DOLLAR  },
+    { href: '/' + lng + '/#one-stop',            label: INTL[lng][2], icon: ICON_REFRESH },
+    { href: '/calculators.html',                 label: INTL[lng][3], icon: ICON_CALC    },
+    { href: '/' + lng + '/#contact',             label: INTL[lng][4], icon: ICON_PHONE   },
+  ] : isRu ? [
     { href: '/ru/',               label: 'Главная',    icon: ICON_HOME    },
     { href: '/ru/blog/manulife-one-explained.html', label: 'Manulife', icon: ICON_DOLLAR },
     { href: '/ru/#vse-v-odnih-rukah', label: 'Дом',    icon: ICON_REFRESH },
@@ -1384,7 +1408,7 @@ document.querySelectorAll('.optin-form').forEach(form => {
   ];
 
   function isActive(href) {
-    if (href === '/ru/') return path === '/ru/' || path === '/ru/index.html';
+    if (/^\/(ru|uk|pl|he)\/$/.test(href)) return path === href || path === href + 'index.html';
     if (href.indexOf('#') !== -1) return false;
     if (href === '/') return path === '/' || path === '';
     return path.startsWith(href.replace('.html', ''));

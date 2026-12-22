@@ -85,3 +85,12 @@ Leo is a Russian-speaking broker, and the site has a Russian section for Russian
 - Add new Russian URLs to `sitemap.xml` under the "Russian section" comment.
 - Leo reviews all Russian copy before it goes live. Keep the newcomers section's legal facts (federal foreign buyer ban, Ontario 25% NRST) dated and current.
 - IndexNow: the key file `800a6bd5d7aaeabe3ba335d416bbc3cf.txt` sits at the repo root (used by Yandex and Bing). After new pages go live, notify `https://yandex.com/indexnow?url=<url>&key=800a6bd5d7aaeabe3ba335d416bbc3cf`.
+
+## Ukrainian, Polish and Hebrew sections (`uk/`, `pl/`, `he/`)
+
+Leo also speaks Ukrainian, Polish and Hebrew. Each has a home page (`uk/index.html`, `pl/index.html`, `he/index.html`) with the same structure and brand theme as `/ru/` (it reuses `ru/ru-brand.css` and the `/ru/` page styles). `he/` is right-to-left (`<html dir="rtl">`, with RTL overrides inline); wrap phone numbers in `dir="ltr"`.
+- All five home pages (`/`, `/ru/`, `/uk/`, `/pl/`, `/he/`) carry the full set of `hreflang` alternates. Keep them in sync if a language is added.
+- These pages link to English articles for now. If a post is translated, add it under `<lang>/blog/<slug>.html` and pair it with `hreflang` like the Russian posts.
+- `js/main.js` picks cookie-banner and bottom-nav wording by `<html lang>` (ru, uk, pl, he). Forms use the same `data-*` wording attributes and a hidden `language` field.
+- The `.footer-lang` line on English pages reads "English, Russian, Ukrainian, Polish & Hebrew spoken" with links to each section.
+- Leo reviews all copy in each language before it goes live.
