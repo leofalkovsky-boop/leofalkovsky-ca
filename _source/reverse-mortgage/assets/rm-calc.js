@@ -20,7 +20,7 @@
     var s = '';
     for (var g = 0; g <= 4; g++) {
       var v = top * g / 4;
-      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e3e8ee"/>';
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e3ddd0"/>';
       s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" font-size="12" text-anchor="end" fill="#5b6776">' + (v >= 1e6 ? '$' + (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : '$' + Math.round(v / 1000) + 'K') + '</text>';
     }
     [0, 5, 10, 15, 20].forEach(function (yr) {

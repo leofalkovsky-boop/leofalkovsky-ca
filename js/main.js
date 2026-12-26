@@ -185,24 +185,24 @@ window.lfSubmit = async function (opts) {
     var style = document.createElement('style');
     style.textContent =
       '#lf-cookie{position:fixed;bottom:0;left:0;right:0;z-index:99999;' +
-      'background:#0a1428;border-top:2px solid rgba(67,116,187,.35);' +
+      'background:#0a1f44;border-top:2px solid rgba(200,168,75,.35);' +
       'padding:16px 28px;display:flex;align-items:center;justify-content:space-between;' +
       'gap:20px;flex-wrap:wrap;box-shadow:0 -4px 28px rgba(0,0,0,.4);' +
       'animation:lf-up .4s cubic-bezier(.22,1,.36,1) both;}' +
       '@keyframes lf-up{from{transform:translateY(110%);}to{transform:translateY(0);}}' +
       '#lf-cookie p{margin:0;font-size:.82rem;color:rgba(255,255,255,.82);' +
-      'line-height:1.55;max-width:700px;font-family:Inter,sans-serif;}' +
-      '#lf-cookie p a{color:#6d9adc;text-decoration:underline;}' +
+      'line-height:1.55;max-width:700px;font-family:Lato,Inter,sans-serif;}' +
+      '#lf-cookie p a{color:#c8a84b;text-decoration:underline;}' +
       '#lf-cookie p a:hover{color:#fff;}' +
       '.lf-ck-btns{display:flex;gap:10px;flex-shrink:0;}' +
-      '#lf-ck-accept{background:#4374bb;color:#fff;border:none;border-radius:6px;' +
+      '#lf-ck-accept{background:#c8a84b;color:#0a1f44;border:none;border-radius:6px;' +
       'padding:9px 20px;font-size:.82rem;font-weight:600;cursor:pointer;' +
-      'font-family:Inter,sans-serif;transition:background .2s;white-space:nowrap;}' +
-      '#lf-ck-accept:hover{background:#2a528d;}' +
+      'font-family:Lato,Inter,sans-serif;transition:background .2s;white-space:nowrap;}' +
+      '#lf-ck-accept:hover{background:#b9983b;}' +
       '#lf-ck-decline{background:transparent;color:rgba(255,255,255,.5);' +
       'border:1px solid rgba(255,255,255,.2);border-radius:6px;' +
       'padding:9px 16px;font-size:.82rem;cursor:pointer;white-space:nowrap;' +
-      'font-family:Inter,sans-serif;transition:color .2s,border-color .2s;}' +
+      'font-family:Lato,Inter,sans-serif;transition:color .2s,border-color .2s;}' +
       '#lf-ck-decline:hover{color:rgba(255,255,255,.9);border-color:rgba(255,255,255,.5);}';
     document.head.appendChild(style);
 

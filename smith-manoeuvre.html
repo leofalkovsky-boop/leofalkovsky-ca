@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=22" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=23" />
   <style>
     #hero {
       position: relative; overflow: hidden;
@@ -33,7 +33,7 @@
     }
     #hero::before {
       content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(to right, rgba(5,12,35,.72) 0%, rgba(5,12,35,.42) 35%, rgba(5,12,35,.12) 55%, transparent 68%);
+      background: linear-gradient(to right, rgba(10,31,68,.72) 0%, rgba(10,31,68,.42) 35%, rgba(10,31,68,.12) 55%, transparent 68%);
     }
     .hero-leo {
       position: absolute; right: 0; top: 72px; height: calc(100% - 72px);
@@ -44,7 +44,7 @@
     .hero-text-col { position: relative; z-index: 3; padding: 100px 48px 80px max(40px,5vw); max-width: 640px; }
     @media(max-width:768px){
       .hero-leo { display:none !important; }
-      #hero::before { background:rgba(5,12,35,.55) !important; }
+      #hero::before { background:rgba(10,31,68,.55) !important; }
       .hero-text-col { padding:88px 20px 56px 20px; max-width:100%; }
     }
     .sm-step { display:flex; gap:20px; padding:24px 0; border-bottom:1px solid var(--cream-dark); }
@@ -360,6 +360,6 @@ fbq('track','ViewContent',{content_name:'Manulife One'});
   </div>
 </footer>
 <button id="scrollTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg></button>
-<script src="js/main.js?v=20261214b"></script>
+<script src="js/main.js?brand=1&v=20261214b"></script>
 </body>
 </html>

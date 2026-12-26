@@ -27,8 +27,8 @@
 
   <link rel="dns-prefetch" href="https://leofalkovsky.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=22" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=23" />
   <style>
     /* Hero — house photo background + Leo portrait (matches homepage) */
     #hero {
@@ -47,7 +47,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(to right, rgba(5,12,35,.60) 0%, rgba(5,12,35,.32) 30%, rgba(5,12,35,.1) 52%, transparent 64%);
+      background: linear-gradient(to right, rgba(10,31,68,.60) 0%, rgba(10,31,68,.32) 30%, rgba(10,31,68,.1) 52%, transparent 64%);
     }
     .hero-leo {
       position: absolute;
@@ -70,7 +70,7 @@
     }
     @media(max-width:768px){
       .hero-leo { display:none !important; }
-      #hero::before { background:rgba(5,12,35,.5) !important; }
+      #hero::before { background:rgba(10,31,68,.5) !important; }
       .hero-text-col { padding:88px 20px 56px 20px; max-width:100%; }
     }
     /* Rest of page */
@@ -302,7 +302,7 @@ fbq('track','ViewContent',{content_name:'Webinar: reverse-mortgage-webinar'});
             <div class="reg-meta-row">🥪 <span>Light refreshments provided by hosts Leo &amp; Mike — sandwiches &amp; muffins</span></div>
             <div class="reg-meta-row">🎁 <span>Surprise free giveaways for attendees</span></div>
           </div>
-          <div style="background:rgba(68,187,164,.1);border:1px solid rgba(68,187,164,.25);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;">
+          <div style="background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.25);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;">
             <div style="font-size:.78rem;font-weight:700;color:var(--gold-dark);margin-bottom:4px;">FREE BONUS FOR ATTENDEES</div>
             <div style="font-size:.82rem;color:var(--text-mid);">Reverse Mortgage Cost Calculator + Side-by-Side Comparison Worksheet</div>
           </div>
@@ -369,7 +369,7 @@ fbq('track','ViewContent',{content_name:'Webinar: reverse-mortgage-webinar'});
   </div>
 </footer>
 <button id="scrollTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg></button>
-<script src="../js/main.js?v=20261214b"></script>
+<script src="../js/main.js?brand=1&v=20261214b"></script>
 <script>
 document.getElementById('regForm').addEventListener('submit', async function(e) {
   e.preventDefault();

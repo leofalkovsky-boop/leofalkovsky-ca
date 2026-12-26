@@ -78,11 +78,11 @@ def build(src, out):
     site_nav = (chrome / "nav.html").read_text()
     site_footer = (chrome / "footer.html").read_text()
     hero_css = f"""<style>
-  .rm-photo{{position:relative;overflow:hidden;background:#1a2a3a;color:#fff}}
+  .rm-photo{{position:relative;overflow:hidden;background:#0a1f44;color:#fff}}
   .rm-photo::before{{content:'';position:absolute;inset:-7%;z-index:0;
-    background:linear-gradient(rgba(5,12,26,.20),rgba(5,12,26,.20)),
-      linear-gradient(160deg,rgba(8,18,40,.38) 0%,rgba(8,18,40,.14) 45%,rgba(8,18,40,.42) 100%),
-      linear-gradient(90deg,rgba(30,63,111,.25) 0%,rgba(255,255,255,0) 60%,rgba(30,60,110,.14) 100%),
+    background:linear-gradient(rgba(10,31,68,.20),rgba(10,31,68,.20)),
+      linear-gradient(160deg,rgba(10,31,68,.38) 0%,rgba(10,31,68,.14) 45%,rgba(10,31,68,.42) 100%),
+      linear-gradient(90deg,rgba(10,31,68,.25) 0%,rgba(255,255,255,0) 60%,rgba(10,31,68,.14) 100%),
       url('{C["hero_image"]}') {C["hero_pos"]}/cover no-repeat;
     animation:rmKenBurns 28s ease-in-out infinite alternate;filter:saturate(1.05) brightness(1.2)}}
   .rm-photo>.rm-wrap{{position:relative;z-index:1}}
