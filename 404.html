@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- Website lead emails link pages that live on the real estate site; send those there. -->
+  <script>
+    if (/^\/(home-worth|daily-listings|street-match|search|listing|buying|selling|neighbourhoods)(\/|$)/.test(location.pathname)) {
+      location.replace('https://leofalkovskyrealestate.ca' + location.pathname + location.search);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page Not Found | Leo Falkovsky · Mortgage Broker Barrie</title>
   <meta name="robots" content="noindex" />
