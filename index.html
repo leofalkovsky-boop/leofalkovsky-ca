@@ -52,7 +52,7 @@
     /* ── Hero ── */
     #hero {
       min-height: 100vh;
-      background: linear-gradient(to right, #121417 0 56%, #e1e7ea 56% 100%);
+      background: #121417;
       display: flex;
       align-items: center;
       padding: 0;
@@ -62,14 +62,14 @@
 
 
     /* Left-side gradient for text readability */
-    /* House photo behind the words, under an onyx fade so the text stays readable */
+    /* House photo across the whole hero, darker behind the words so they stay readable */
     #hero::before {
       content: '';
       position: absolute;
-      left: 0; top: 0; bottom: 0; width: 56%;
+      inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(to right, rgba(18,20,23,.86) 0%, rgba(18,20,23,.74) 55%, rgba(18,20,23,.42) 100%), url('/images/41-redmond.jpg') center / cover no-repeat;
+      background: linear-gradient(to right, rgba(18,20,23,.88) 0%, rgba(18,20,23,.74) 38%, rgba(18,20,23,.3) 62%, rgba(18,20,23,.08) 100%), url('/images/house-hero.webp') center / cover no-repeat;
     }
     #hero::after { display: none !important; }
 
@@ -93,7 +93,6 @@
       object-position: center top;
       z-index: 2;
       display: block;
-      mix-blend-mode: multiply; /* the photo's white backdrop takes the panel's colour */
     }
     .hero-title { text-shadow: none; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.15; }
     .hero-sub    { text-shadow: 0 1px 10px rgba(0,0,0,.4); }
@@ -146,10 +145,10 @@
       .hero-sub { display: none !important; }
       .hero-stats { gap: 16px !important; flex-wrap: wrap; }
     }
-    /* Phones: photo panel on top, words full width under it */
+    /* Phones: Leo and the house on top, words full width under them */
     @media(max-width:640px){
-      #hero { flex-direction: column; background: linear-gradient(to bottom, #e1e7ea 0 322px, #121417 322px 100%); min-height: 0 !important; padding-top: 72px; }
-      #hero::before { width: 100%; inset: 322px 0 0 0 !important; background: linear-gradient(rgba(18,20,23,.8), rgba(18,20,23,.8)), url('/images/41-redmond.jpg') center / cover no-repeat; }
+      #hero { flex-direction: column; background: #121417; min-height: 0 !important; padding-top: 72px; }
+      #hero::before { inset: 72px 0 0 0 !important; background: linear-gradient(to bottom, rgba(18,20,23,.05) 0, rgba(18,20,23,.15) 190px, rgba(18,20,23,.86) 262px, rgba(18,20,23,.86) 100%), url('/images/house-hero.webp') center top / auto 420px no-repeat; }
       .hero-leo { position: static !important; order: -1; width: 100%; height: 250px !important; object-position: center 7%; }
       .hero-text-col { width: 100%; max-width: none; padding: 26px 20px 34px !important; }
       .hero-title { font-size: clamp(1.5rem, 7vw, 2.3rem) !important; }
@@ -268,8 +267,8 @@ fbq('track','PageView');
       </div>
     </div>
   </div>
-  <!-- Leo's portrait on the pale panel -->
-  <img class="hero-leo" src="/images/Main.jpg" alt="Leo Falkovsky, Mortgage Broker" />
+  <!-- Leo's portrait (cut out) in front of the house -->
+  <img class="hero-leo" src="/images/leo-cutout.webp" width="1200" height="1500" alt="Leo Falkovsky, Mortgage Broker" />
 </section>
 <style>
 #heroHeadline { transition: opacity .5s ease, transform .5s ease; }
