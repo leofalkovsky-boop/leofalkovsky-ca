@@ -52,7 +52,7 @@
     /* ── Hero ── */
     #hero {
       min-height: 100vh;
-      background: #0a1f44;
+      background: linear-gradient(to right, #121417 0 56%, #e1e7ea 56% 100%);
       display: flex;
       align-items: center;
       padding: 0;
@@ -60,22 +60,6 @@
       overflow: hidden;
     }
 
-    /* Carousel slides */
-    .hero-slide {
-      position: absolute;
-      inset: -6%;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      animation: heroCarousel 21s ease-in-out infinite;
-      filter: brightness(1.08) saturate(1.12) contrast(1.04);
-    }
-    .hero-slide-1 { background-image: url('/images/41-redmond.jpg'); opacity: 1; animation: kenBurnsHome 32s ease-in-out infinite alternate; }
-    @keyframes kenBurnsHome {
-      0%   { transform: scale(1.04) translate(0%, 0%); }
-      50%  { transform: scale(1.08) translate(-0.8%, -0.5%); }
-      100% { transform: scale(1.05) translate(0.6%, 0.3%); }
-    }
 
     /* Left-side gradient for text readability */
     #hero::before {
@@ -84,7 +68,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(to right, rgba(10,31,68,0.88) 0%, rgba(10,31,68,0.55) 30%, rgba(10,31,68,0.18) 52%, transparent 64%);
+      background: none;
     }
     #hero::after { display: none !important; }
 
@@ -94,7 +78,8 @@
       padding: 120px 48px 80px max(40px, 5vw);
       position: relative;
       z-index: 3;
-      max-width: 620px;
+      width: 56%;
+      max-width: 760px;
     }
 
     .hero-leo {
@@ -102,15 +87,14 @@
       right: 0;
       top: 72px;
       height: calc(100% - 72px);
-      width: 50%;
+      width: 44%;
       object-fit: cover;
       object-position: center top;
       z-index: 2;
       display: block;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 20%, black 40%, black 85%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 20%, black 40%, black 85%, transparent 100%);
+      mix-blend-mode: multiply; /* the photo's white backdrop takes the panel's colour */
     }
-    .hero-title { text-shadow: 0 2px 20px rgba(0,0,0,.55); }
+    .hero-title { text-shadow: none; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.15; }
     .hero-sub    { text-shadow: 0 1px 10px rgba(0,0,0,.4); }
     @keyframes slideUp   { from { opacity:0; transform:translateY(36px); } to { opacity:1; transform:translateY(0); } }
     @keyframes slideRight{ from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:translateX(0); } }
@@ -154,37 +138,24 @@
         min-height: 88vh !important;
         align-items: flex-start !important;
       }
-      .hero-slide { display: none !important; }
       #hero::before {
         background: none !important;
         animation: none !important;
         inset: 0 !important;
       }
-      /* Mirror desktop: Leo covers right portion with fade-in mask */
-      .hero-leo {
-        position: absolute !important;
-        top: 72px !important;
-        bottom: 0 !important;
-        right: 0 !important;
-        left: 28% !important;
-        width: auto !important;
-        height: auto !important;
-        object-fit: cover !important;
-        object-position: center top !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 22%, black 45%, black 100%) !important;
-        mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 22%, black 45%, black 100%) !important;
-        opacity: 0.5 !important;
-      }
-      .hero-text-col {
-        padding: 88px 16px 20px 20px !important;
-        max-width: 58% !important;
-        align-items: flex-start !important;
-      }
-      .hero-title { font-size: clamp(1.5rem, 6.8vw, 2.5rem) !important; line-height: 1.2 !important; margin-bottom: 10px; }
+      /* Tablets: same split as desktop */
+      .hero-leo { top: 72px !important; height: calc(100% - 72px) !important; }
+      .hero-text-col { padding: 104px 28px 40px 28px !important; }
+      .hero-title { font-size: clamp(1.5rem, 4vw, 2.2rem) !important; line-height: 1.2 !important; margin-bottom: 10px; }
       .hero-sub { display: none !important; }
       .hero-stats { gap: 16px !important; flex-wrap: wrap; }
+    }
+    /* Phones: photo panel on top, words full width under it */
+    @media(max-width:640px){
+      #hero { flex-direction: column; background: linear-gradient(to bottom, #e1e7ea 0 322px, #121417 322px 100%); min-height: 0 !important; padding-top: 72px; }
+      .hero-leo { position: static !important; order: -1; width: 100%; height: 250px !important; object-position: center 7%; }
+      .hero-text-col { width: 100%; max-width: none; padding: 26px 20px 34px !important; }
+      .hero-title { font-size: clamp(1.5rem, 7vw, 2.3rem) !important; }
     }
 
     /* ── Specialties ── */
@@ -201,7 +172,7 @@
     }
     .spec-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
     .spec-card:hover::before { transform: scaleX(1); }
-    .spec-icon { width: 56px; height: 56px; background: rgba(200,168,75,.1); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .spec-icon { width: 56px; height: 56px; background: rgba(185,205,216,.1); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
     .spec-icon svg { width: 28px; height: 28px; fill: var(--gold); }
     .spec-tag { font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: block; }
     .spec-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--navy-dark); margin-bottom: 12px; }
@@ -282,8 +253,6 @@ fbq('track','PageView');
 
 <!-- ── HERO ─────────────────────────────────────────────────────── -->
 <section class="hero" id="hero">
-  <!-- Background photo -->
-  <div class="hero-slide hero-slide-1"></div>
   <!-- Text -->
   <div class="hero-text-col">
     <div>
@@ -302,7 +271,7 @@ fbq('track','PageView');
       </div>
     </div>
   </div>
-  <!-- Leo's portrait floats over the office background -->
+  <!-- Leo's portrait on the pale panel -->
   <img class="hero-leo" src="/images/Main.jpg" alt="Leo Falkovsky, Mortgage Broker" />
 </section>
 <style>
@@ -824,7 +793,7 @@ fbq('track','PageView');
         </div>
       </a>
       <a href="blog/mortgage-acceleration.html" class="blog-card" style="background:var(--white);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--cream-dark);transition:var(--transition);display:block;">
-        <div style="height:180px;background:linear-gradient(135deg,#1d3a6e 0%,var(--navy) 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
+        <div style="height:180px;background:linear-gradient(135deg,#3a424b 0%,var(--navy) 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
           <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);text-align:center;line-height:1.3;">5 Ways to Pay Off Your Mortgage Years Faster</p>
         </div>
         <div style="padding:24px;">

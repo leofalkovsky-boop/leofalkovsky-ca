@@ -185,20 +185,20 @@ window.lfSubmit = async function (opts) {
     var style = document.createElement('style');
     style.textContent =
       '#lf-cookie{position:fixed;bottom:0;left:0;right:0;z-index:99999;' +
-      'background:#0a1f44;border-top:2px solid rgba(200,168,75,.35);' +
+      'background:#121417;border-top:2px solid rgba(185,205,216,.35);' +
       'padding:16px 28px;display:flex;align-items:center;justify-content:space-between;' +
       'gap:20px;flex-wrap:wrap;box-shadow:0 -4px 28px rgba(0,0,0,.4);' +
       'animation:lf-up .4s cubic-bezier(.22,1,.36,1) both;}' +
       '@keyframes lf-up{from{transform:translateY(110%);}to{transform:translateY(0);}}' +
       '#lf-cookie p{margin:0;font-size:.82rem;color:rgba(255,255,255,.82);' +
       'line-height:1.55;max-width:700px;font-family:Lato,Inter,sans-serif;}' +
-      '#lf-cookie p a{color:#c8a84b;text-decoration:underline;}' +
+      '#lf-cookie p a{color:#b9cdd8;text-decoration:underline;}' +
       '#lf-cookie p a:hover{color:#fff;}' +
       '.lf-ck-btns{display:flex;gap:10px;flex-shrink:0;}' +
-      '#lf-ck-accept{background:#c8a84b;color:#0a1f44;border:none;border-radius:6px;' +
+      '#lf-ck-accept{background:#b9cdd8;color:#121417;border:none;border-radius:6px;' +
       'padding:9px 20px;font-size:.82rem;font-weight:600;cursor:pointer;' +
       'font-family:Lato,Inter,sans-serif;transition:background .2s;white-space:nowrap;}' +
-      '#lf-ck-accept:hover{background:#b9983b;}' +
+      '#lf-ck-accept:hover{background:#9fb8c5;}' +
       '#lf-ck-decline{background:transparent;color:rgba(255,255,255,.5);' +
       'border:1px solid rgba(255,255,255,.2);border-radius:6px;' +
       'padding:9px 16px;font-size:.82rem;cursor:pointer;white-space:nowrap;' +
@@ -317,7 +317,7 @@ if (scrollTopBtn) {
     const duration = 1800;
     const start = performance.now();
     function step(now) {
-      const pct = Math.min((now - start) / duration, 1);
+      const pct = Math.max(0, Math.min((now - start) / duration, 1));
       const ease = 1 - Math.pow(1 - pct, 3);
       const val = Math.round(ease * target);
       const display = val >= 1000 ? (val / 1000).toFixed(0) + 'K' : val;

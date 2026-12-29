@@ -108,7 +108,7 @@ if (scrollTopBtn) {
     const duration = 1800;
     const start = performance.now();
     function step(now) {
-      const pct = Math.min((now - start) / duration, 1);
+      const pct = Math.max(0, Math.min((now - start) / duration, 1));
       const ease = 1 - Math.pow(1 - pct, 3);
       const val = Math.round(ease * target);
       const display = val >= 1000 ? (val / 1000).toFixed(0) + 'K' : val;

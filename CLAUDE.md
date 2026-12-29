@@ -80,7 +80,7 @@ Leo is a Russian-speaking broker, and the site has a Russian section for Russian
 - All Russian pages use absolute paths (`/css/style.css`, `/js/main.js`, `/images/...`). The Russian nav and footer are simplified and translated.
 - Russian forms use `data-sending`, `data-retry`, `data-error` and `data-conn-error` attributes, which `js/main.js` reads for Russian wording, plus a hidden `language` field so leads show the language. The cookie banner in `main.js` switches to Russian when `<html lang="ru">`.
 - Every footer has a `.footer-lang` line ("English & Russian spoken · Говорю по-русски") linking to `/ru/`. New pages should copy it.
-- Russian pages use Leo's brand theme (navy #0a1f44, gold #c8a84b, cream #f4f1eb, Lato + Playfair Display, matching his email template) via `ru/ru-brand.css`, loaded after `/css/style.css`. Their footers add a Google-review band and a Paycheque to Abundance community band.
+- Russian pages use Leo's brand theme (onyx #121417, ice blue #b9cdd8, slate #45606f, cool grey #f0f3f4, Lato + Playfair Display, matching his email template) via `ru/ru-brand.css`, loaded after `/css/style.css`. Their footers add a Google-review band and a Paycheque to Abundance community band.
 - `ru/kursy/<slug>.html`: branded Russian landing pages for Leo's six free My Strategy Hub mini-courses (Rental Cash Damming, Smith Manoeuvre, Reverse Mortgage, First-Time Buyer, HELOC RateLock, RESP vs Rental). Course links keep his partner code (`SQF_PARTNER=Leonid_Falkovsky`); Smith Manoeuvre uses leofalkovsky.smithman.ca.
 - Add new Russian URLs to `sitemap.xml` under the "Russian section" comment.
 - Leo reviews all Russian copy before it goes live. Keep the newcomers section's legal facts (federal foreign buyer ban, Ontario 25% NRST) dated and current.
@@ -94,3 +94,7 @@ Leo also speaks Ukrainian, Polish and Hebrew. Each has a home page (`uk/index.ht
 - `js/main.js` picks cookie-banner and bottom-nav wording by `<html lang>` (ru, uk, pl, he). Forms use the same `data-*` wording attributes and a hidden `language` field.
 - The `.footer-lang` line on English pages reads "English, Russian, Ukrainian, Polish & Hebrew spoken" with links to each section.
 - Leo reviews all copy in each language before it goes live.
+
+## Brand colours (Leo, 2026-12-29: onyx and ice blue, replaces navy and gold)
+
+Onyx #121417 (headings, dark bands), charcoal #3a424b (second band), ice blue #b9cdd8 (buttons with onyx text, rules, accents on dark), slate #45606f (links and small labels on white; ice blue is too pale to read there), pale ice #dbe6ec, cool greys #f0f3f4 / #e1e7ea / #d0d8dc. The CSS variables in `css/style.css` keep their old names (`--navy`, `--gold`, `--cream`). Recoloured illustrations are in `images/onyx/`; the originals stay in `images/brand/` and `images/email/` because emails already sent link to them.

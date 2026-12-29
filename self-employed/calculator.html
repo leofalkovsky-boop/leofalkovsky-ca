@@ -37,13 +37,14 @@ fbq('track','PageView');
 <!-- End Meta Pixel -->
 
 <style>
-  .rm-photo{position:relative;overflow:hidden;background:#0a1f44;color:#fff}
+  .rm-photo{position:relative;overflow:hidden;background:#121417;color:#fff}
   .rm-photo::before{content:'';position:absolute;inset:-7%;z-index:0;
-    background:linear-gradient(rgba(10,31,68,.20),rgba(10,31,68,.20)),
-      linear-gradient(160deg,rgba(10,31,68,.38) 0%,rgba(10,31,68,.14) 45%,rgba(10,31,68,.42) 100%),
-      linear-gradient(90deg,rgba(10,31,68,.25) 0%,rgba(255,255,255,0) 60%,rgba(10,31,68,.14) 100%),
+    background:linear-gradient(rgba(18,20,23,.20),rgba(18,20,23,.20)),
+      linear-gradient(160deg,rgba(18,20,23,.38) 0%,rgba(18,20,23,.14) 45%,rgba(18,20,23,.42) 100%),
+      linear-gradient(90deg,rgba(18,20,23,.25) 0%,rgba(255,255,255,0) 60%,rgba(18,20,23,.14) 100%),
       url('https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=1920&auto=format&fit=crop&q=85') center 30%/cover no-repeat;
     animation:rmKenBurns 28s ease-in-out infinite alternate;filter:saturate(1.05) brightness(1.2)}
+  .rm-photo::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(to right,rgba(18,20,23,.88) 0%,rgba(18,20,23,.72) 50%,rgba(18,20,23,.2) 90%)}
   .rm-photo>.rm-wrap{position:relative;z-index:1}
   @keyframes rmKenBurns{0%{transform:scale(1.07) translate(1%,0)}50%{transform:scale(1.12) translate(-1%,-1%)}100%{transform:scale(1.06) translate(0,1%)}}
   @media (prefers-reduced-motion:reduce){.rm-photo::before{animation:none}}
@@ -118,7 +119,7 @@ fbq('track','PageView');
       <input id="s-y2" type="text" value="78,000" inputmode="numeric">
       <small>Lenders use the two-year average, or the recent year if it's lower.</small></div>
     <div class="rm-field"><label for="s-adj">Adjustment</label>
-      <select id="s-adj" style="width:100%;font:17px var(--rm-font);padding:10px 12px;border:1px solid #e3ddd0;border-radius:8px;background:#fff;color:var(--rm-ink)">
+      <select id="s-adj" style="width:100%;font:17px var(--rm-font);padding:10px 12px;border:1px solid #d0d8dc;border-radius:8px;background:#fff;color:var(--rm-ink)">
         <option value="gross">15% gross-up (sole proprietor or partner)</option>
         <option value="add">Add-backs (home office, vehicle, CCA)</option>
         <option value="none">None (incorporated, salary and dividends only)</option>

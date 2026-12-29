@@ -48,7 +48,7 @@ export default function HomePage() {
         #hero {
           min-height:100vh;
           background:
-            linear-gradient(105deg,rgba(20,81,126,.88) 0%,rgba(19,86,123,.72) 50%,rgba(0,26,63,.55) 100%),
+            linear-gradient(105deg,rgba(20,81,126,.88) 0%,rgba(69,96,111,.72) 50%,rgba(18,20,23,.55) 100%),
             url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1900&q=85') center/cover no-repeat;
           padding:100px 0 60px;
         }

@@ -34,13 +34,13 @@
   <style>
     .podcast-hero{background:#000;padding:100px 0 64px;position:relative;overflow:hidden;}
     .podcast-hero::before{content:'';position:absolute;inset:-6%;z-index:0;
-      background:linear-gradient(105deg,rgba(10,31,68,0.15) 0%,rgba(10,31,68,0.08) 100%),
+      background:linear-gradient(105deg,rgba(18,20,23,0.15) 0%,rgba(18,20,23,0.08) 100%),
         url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1600&q=80') center/cover no-repeat;
       animation:kenBurns 22s ease-in-out infinite alternate;filter:brightness(1.1);}
     .podcast-hero .container{position:relative;z-index:2;}
     .podcast-hero-inner{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;}
     @media(max-width:768px){.podcast-hero-inner{grid-template-columns:1fr;}}
-    .podcast-badge{display:inline-block;background:rgba(200,168,75,.2);color:var(--navy-mid);border:1px solid rgba(200,168,75,.4);border-radius:20px;padding:5px 16px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;}
+    .podcast-badge{display:inline-block;background:rgba(185,205,216,.2);color:var(--navy-mid);border:1px solid rgba(185,205,216,.4);border-radius:20px;padding:5px 16px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;}
     .podcast-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);color:var(--white);line-height:1.15;margin-bottom:18px;}
     .podcast-title span{color:var(--white);}
     .podcast-desc{font-size:1.05rem;color:rgba(255,255,255,.78);line-height:1.75;margin-bottom:32px;max-width:560px;}
@@ -57,7 +57,7 @@
     .episode-card{background:var(--white);border:1px solid var(--cream-dark);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);transition:var(--transition);}
     .episode-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
     /* locked thumbnail state */
-    .episode-locked{position:relative;width:100%;padding-top:56.25%;cursor:pointer;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy-mid) 60%,rgba(212,175,55,.15) 100%);}
+    .episode-locked{position:relative;width:100%;padding-top:56.25%;cursor:pointer;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy-mid) 60%,rgba(185,205,216,.15) 100%);}
     .episode-lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
     .episode-lock-icon{font-size:2.2rem;line-height:1;}
     .episode-unlock-btn{background:var(--gold);color:var(--navy-dark);border:none;border-radius:10px;padding:13px 28px;font-weight:700;font-size:.95rem;cursor:pointer;transition:var(--transition);}
@@ -237,7 +237,7 @@ fbq('track','PageView');
       <article class="episode-card">
         <div class="episode-locked" onclick="openGate()" style="background:none;">
           <img src="https://img.youtube.com/vi/8akdpkZjTPA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/8akdpkZjTPA/hqdefault.jpg'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" alt="The Tax Bill Your Family Doesn't Know Is Coming">
-          <div class="episode-lock-overlay" style="background:rgba(10,31,68,.5);">
+          <div class="episode-lock-overlay" style="background:rgba(18,20,23,.5);">
             <div class="episode-lock-icon">🎙️</div>
             <button class="episode-unlock-btn">Watch This Episode →</button>
           </div>
@@ -288,7 +288,7 @@ fbq('track','PageView');
       <article class="episode-card">
         <div class="episode-locked" onclick="openGate()" style="background:none;">
           <img src="https://img.youtube.com/vi/p4as0IVDYaw/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/p4as0IVDYaw/hqdefault.jpg'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" alt="The Hidden Power of Home Equity Sharing — Your Secret Financial Weapon">
-          <div class="episode-lock-overlay" style="background:rgba(10,31,68,.5);">
+          <div class="episode-lock-overlay" style="background:rgba(18,20,23,.5);">
             <div class="episode-lock-icon">🎙️</div>
             <button class="episode-unlock-btn">Watch This Episode →</button>
           </div>
