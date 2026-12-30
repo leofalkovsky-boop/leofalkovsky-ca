@@ -185,7 +185,7 @@ window.lfSubmit = async function (opts) {
     var style = document.createElement('style');
     style.textContent =
       '#lf-cookie{position:fixed;bottom:0;left:0;right:0;z-index:99999;' +
-      'background:#121417;border-top:2px solid rgba(185,205,216,.35);' +
+      'background:#0c2336;border-top:2px solid rgba(185,205,216,.35);' +
       'padding:16px 28px;display:flex;align-items:center;justify-content:space-between;' +
       'gap:20px;flex-wrap:wrap;box-shadow:0 -4px 28px rgba(0,0,0,.4);' +
       'animation:lf-up .4s cubic-bezier(.22,1,.36,1) both;}' +
@@ -195,7 +195,7 @@ window.lfSubmit = async function (opts) {
       '#lf-cookie p a{color:#b9cdd8;text-decoration:underline;}' +
       '#lf-cookie p a:hover{color:#fff;}' +
       '.lf-ck-btns{display:flex;gap:10px;flex-shrink:0;}' +
-      '#lf-ck-accept{background:#b9cdd8;color:#121417;border:none;border-radius:6px;' +
+      '#lf-ck-accept{background:#b9cdd8;color:#17191c;border:none;border-radius:6px;' +
       'padding:9px 20px;font-size:.82rem;font-weight:600;cursor:pointer;' +
       'font-family:Lato,Inter,sans-serif;transition:background .2s;white-space:nowrap;}' +
       '#lf-ck-accept:hover{background:#9fb8c5;}' +

@@ -100,12 +100,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 56, alignItems: 'start' }}>
             <article>
               <style>{`
-                .post-content h2{font-family:'Playfair Display',serif;color:var(--navy-dark);margin:2em 0 .6em;font-size:1.55rem;}
-                .post-content h3{font-family:'Playfair Display',serif;color:var(--navy-dark);margin:1.5em 0 .5em;font-size:1.2rem;}
+                .post-content h2{font-family:'Playfair Display',serif;color:#17191c;margin:2em 0 .6em;font-size:1.55rem;}
+                .post-content h3{font-family:'Playfair Display',serif;color:#17191c;margin:1.5em 0 .5em;font-size:1.2rem;}
                 .post-content p{margin-bottom:1.2em;font-size:1.02rem;line-height:1.8;color:var(--text-mid);}
                 .post-content ul,.post-content ol{margin:0 0 1.2em 1.4em;font-size:1rem;line-height:1.75;color:var(--text-mid);}
                 .post-content li{margin-bottom:.4em;}
-                .post-content strong{color:var(--navy-dark);font-weight:600;}
+                .post-content strong{color:#17191c;font-weight:600;}
                 .post-content a{color:var(--navy-mid);text-decoration:underline;}
                 .post-content blockquote{border-left:4px solid var(--gold);padding:12px 20px;background:var(--cream);margin:1.5em 0;border-radius:0 8px 8px 0;}
               `}</style>

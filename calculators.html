@@ -30,17 +30,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=23" />
   <style>
-    #hero { background: #121417 !important; }
+    #hero { background: #0c2336 !important; }
     #hero::before { content:''; position:absolute; inset:-6%; z-index:0;
       background:
-        linear-gradient(135deg,rgba(18,20,23,0.78) 0%,rgba(18,20,23,0.55) 55%,rgba(18,20,23,0.32) 100%),
+        linear-gradient(135deg,rgba(12,35,54,0.78) 0%,rgba(12,35,54,0.55) 55%,rgba(12,35,54,0.32) 100%),
         url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80') center/cover no-repeat;
       animation: kenBurnsB 22s ease-in-out infinite alternate;filter:brightness(1.1); }
     /* TABS */
     .calc-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
     .calc-tab {
       padding:10px 20px; border-radius:100px; font-size:.84rem; font-weight:600;
-      background:var(--white); border:2px solid var(--cream-dark); color:var(--navy);
+      background:var(--white); border:2px solid var(--cream-dark); color:#17191c;
       cursor:pointer; transition:var(--transition);
     }
     .calc-tab:hover { border-color:var(--gold); }
@@ -49,10 +49,10 @@
     /* CALC LAYOUT */
     .calc-wrap { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; background:var(--white); border-radius:var(--radius-lg); padding:40px; box-shadow:var(--shadow-md); border:1px solid var(--cream-dark); }
     .calc-inputs {}
-    .calc-title { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--navy-dark); margin-bottom:6px; }
+    .calc-title { font-family:'Playfair Display',serif; font-size:1.4rem; color:#17191c; margin-bottom:6px; }
     .calc-desc { font-size:.85rem; color:var(--text-mid); margin-bottom:24px; line-height:1.6; }
     .ci-group { margin-bottom:16px; }
-    .ci-label { display:flex; justify-content:space-between; align-items:center; font-size:.78rem; font-weight:600; color:var(--navy); margin-bottom:5px; }
+    .ci-label { display:flex; justify-content:space-between; align-items:center; font-size:.78rem; font-weight:600; color:#17191c; margin-bottom:5px; }
     .ci-hint { font-size:.72rem; color:var(--text-light); font-weight:400; }
     .calc-results { background:var(--navy-dark); border-radius:var(--radius-md); padding:28px; }
     .cr-title { font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
@@ -68,21 +68,21 @@
     .calc-cta p { font-size:.82rem; color:rgba(255,255,255,.72); margin-bottom:12px; line-height:1.5; }
     .debt-debt-section { background:var(--cream); border-radius:var(--radius-md); padding:16px; margin-bottom:16px; }
     .debt-debt-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .debt-label { font-size:.73rem; font-weight:600; color:var(--navy); margin-bottom:4px; }
+    .debt-label { font-size:.73rem; font-weight:600; color:#17191c; margin-bottom:4px; }
     /* AMORTIZATION TABLE */
     .amort-table-wrap { margin-top:28px; background:var(--white); border-radius:var(--radius-lg); padding:28px; box-shadow:var(--shadow-md); border:1px solid var(--cream-dark); }
     .amort-table-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:8px; }
-    .amort-table-title { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--navy-dark); margin:0; }
+    .amort-table-title { font-family:'Playfair Display',serif; font-size:1.1rem; color:#17191c; margin:0; }
     .amort-table-note { font-size:.72rem; color:var(--text-light); }
     .amort-table-container { overflow-x:auto; }
     .amort-table { width:100%; border-collapse:collapse; font-size:.82rem; min-width:460px; }
-    .amort-table th { text-align:left; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--navy); border-bottom:2px solid var(--cream-dark); padding:10px 12px; }
+    .amort-table th { text-align:left; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#17191c; border-bottom:2px solid var(--cream-dark); padding:10px 12px; }
     .amort-table th:not(:first-child) { text-align:right; }
     .amort-table td { padding:9px 12px; border-bottom:1px solid var(--cream-dark); color:var(--text-mid); }
-    .amort-table td:first-child { font-weight:600; color:var(--navy-dark); }
+    .amort-table td:first-child { font-weight:600; color:#17191c; }
     .amort-table td:not(:first-child) { text-align:right; }
     .amort-table tr:hover td { background:var(--cream-light); }
-    .amort-term-row td { background:rgba(18,20,23,.05); border-top:2px solid var(--navy); }
+    .amort-term-row td { background:rgba(12,35,54,.05); border-top:2px solid var(--navy); }
     .amort-term-marker td { background:var(--navy); color:var(--gold); font-size:.74rem; font-weight:700; text-align:center; padding:7px 12px; letter-spacing:.06em; }
     @media(max-width:768px){.calc-wrap{grid-template-columns:1fr;}.calc-tabs{gap:6px;}.calc-tab{font-size:.78rem;padding:8px 14px;}.amort-table-wrap{padding:16px;}}
   </style>
@@ -302,7 +302,7 @@ fbq('track','PageView');
             <p style="font-size:.83rem;color:var(--text-mid);line-height:1.7;">Fill in your details and click Calculate to see your maximum qualifying amount.</p>
           </div>
           <div style="background:var(--cream);border-radius:var(--radius-md);padding:16px;margin-top:16px;border-left:3px solid var(--gold);">
-            <p style="font-size:.8rem;color:var(--navy-dark);line-height:1.6;margin:0;">💡 <strong>Qualify for more?</strong> Alternative lenders may offer higher qualifying amounts based on your full financial picture.* <a href="contact.html" style="color:var(--navy);font-weight:600;">Contact Leo for details →</a></p>
+            <p style="font-size:.8rem;color:#17191c;line-height:1.6;margin:0;">💡 <strong>Qualify for more?</strong> Alternative lenders may offer higher qualifying amounts based on your full financial picture.* <a href="contact.html" style="color:#17191c;font-weight:600;">Contact Leo for details →</a></p>
             <p style="font-size:.68rem;color:var(--text-light);margin-top:8px;margin-bottom:0;line-height:1.5;">*Results are estimates only and do not constitute a commitment to lend. Rates and qualifying criteria vary by lender. Leo Falkovsky, FSRA Licensed Mortgage Broker #M09000003 · 8Twelve Mortgage FSRA #13072.</p>
           </div>
         </div>

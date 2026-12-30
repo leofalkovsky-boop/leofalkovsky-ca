@@ -29,25 +29,25 @@
   <style>
     .lang-switch{font-size:.8rem;font-weight:600;letter-spacing:.04em;}
 
-    #hero { background:#121417 !important; }
+    #hero { background:#0c2336 !important; }
     /* Photo on the right half, text on the left, so the headline never covers Leo's face */
     #hero::before { content:''; position:absolute; top:0; bottom:0; right:0; left:auto; width:48%; z-index:0;
-      background: linear-gradient(90deg,#121417 0%,rgba(18,20,23,.55) 18%,rgba(18,20,23,0) 42%),
+      background: linear-gradient(90deg,#0c2336 0%,rgba(12,35,54,.55) 18%,rgba(12,35,54,0) 42%),
         url('/images/leo-desk-ru.jpg') 50% 28%/cover no-repeat; }
     #hero .hero-content { max-width:560px; }
     #hero .hero-title { font-size:clamp(2rem,4vw,3.2rem); }
     @media(max-width:860px){
       #hero { flex-direction:column; align-items:stretch; padding-top:0 !important; }
       #hero::before { position:relative; display:block; width:100%; height:340px; flex:none;
-        background: linear-gradient(0deg,#121417 0%,rgba(18,20,23,0) 35%),
+        background: linear-gradient(0deg,#0c2336 0%,rgba(12,35,54,0) 35%),
           url('/images/leo-desk-ru.jpg') 52% 22%/cover no-repeat; margin-top:64px; }
       #hero .hero-content { max-width:none; }
     }
     .ru-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
     .ru-card{background:var(--white);border:1px solid var(--cream-dark);border-radius:var(--radius-md);padding:26px;box-shadow:var(--shadow-sm);}
-    .ru-card h3{font-family:'Playfair Display',serif;font-size:1.12rem;color:var(--navy-dark);margin:0 0 8px;}
+    .ru-card h3{font-family:'Playfair Display',serif;font-size:1.12rem;color:#17191c;margin:0 0 8px;}
     .ru-card p{font-size:.9rem;color:var(--text-mid);line-height:1.7;margin:0;}
-    .ru-card a.more{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:600;color:var(--navy);}
+    .ru-card a.more{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:600;color:#17191c;}
     .ru-note{background:var(--cream);border-left:4px solid var(--gold);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:22px 26px;margin-top:28px;}
     .ru-note p{font-size:.9rem;color:var(--text-mid);line-height:1.75;margin:0 0 10px;}
     .ru-note p:last-child{margin-bottom:0;}
@@ -60,16 +60,16 @@
     .cd-ico { width:44px; height:44px; background:var(--navy); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .cd-ico svg { width:20px; height:20px; fill:var(--gold); }
     .cd-lbl { font-size:.74rem; color:var(--text-light); margin-bottom:2px; }
-    .cd-val { font-weight:600; color:var(--navy-dark); font-size:.95rem; }
-    .cd-val a { color:var(--navy); }
+    .cd-val { font-weight:600; color:#17191c; font-size:.95rem; }
+    .cd-val a { color:#17191c; }
     .ru-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;}
     .ru-step{background:var(--cream-light);border:1px solid var(--cream-dark);border-radius:var(--radius-md);padding:22px 20px;}
     .ru-num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--white);font-family:'Playfair Display',serif;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
-    .ru-step h3{font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--navy-dark);margin:0 0 8px;}
+    .ru-step h3{font-family:'Playfair Display',serif;font-size:1.02rem;color:#17191c;margin:0 0 8px;}
     .ru-step p{font-size:.86rem;color:var(--text-mid);line-height:1.65;margin:0;}
     @media(max-width:1000px){.ru-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:560px){.ru-steps{grid-template-columns:minmax(0,1fr);}}
-    .pc-band{background:linear-gradient(160deg,#121417 0%,#121417 60%,#3a424b 100%);color:#fff;padding:88px 0 80px;position:relative;}
+    .pc-band{background:linear-gradient(160deg,#0c2336 0%,#0c2336 60%,#1d4766 100%);color:#fff;padding:88px 0 80px;position:relative;}
     .pc-head{max-width:820px;margin:0 auto 44px;text-align:center;}
     .pc-label{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b9cdd8;margin-bottom:14px;}
     .pc-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.1;color:#fff;margin:0 0 18px;}
@@ -81,7 +81,7 @@
     .pc-chart figcaption{font-size:.78rem;color:rgba(255,255,255,.7);margin-top:8px;line-height:1.5;}
     .pc-stats{display:flex;flex-direction:column;gap:14px;}
     .pc-stat{background:#fff;border-radius:var(--radius-md);padding:18px 22px;box-shadow:0 10px 30px rgba(0,0,0,.18);}
-    .pc-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy-dark);line-height:1.1;}
+    .pc-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:#17191c;line-height:1.1;}
     .pc-txt{font-size:.86rem;color:var(--text-mid);line-height:1.6;margin-top:4px;}
     .pc-foot{font-size:.76rem;color:rgba(255,255,255,.72);line-height:1.55;margin:2px 0 0;}
     .pc-foot a{color:#b9cdd8;text-decoration:underline;}
@@ -106,7 +106,7 @@
     .pc-rate li{color:rgba(255,255,255,.72);}
     .pc-rate li::before{content:'–';position:absolute;left:4px;color:rgba(255,255,255,.5);}
     .pc-strat{background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.2);}
-    .pc-strat h3{color:var(--navy-dark);}
+    .pc-strat h3{color:#17191c;}
     .pc-strat li{color:var(--text-mid);}
     .pc-strat li::before{content:'✓';position:absolute;left:2px;color:var(--gold-dark);font-weight:700;}
     @media(max-width:720px){.pc-vs{grid-template-columns:minmax(0,1fr);}}
@@ -311,7 +311,7 @@ fbq('track','PageView');
 </section>
 
 <section class="ru-review">
-  <img src="/images/onyx/stars.png" alt="П'ять зірок" />
+  <img src="/images/deep-blue/stars.png" alt="П'ять зірок" />
   <h2>Вже працювали зі мною?</h2>
   <p>Буду вдячний за відгук у Google — будь-якою мовою. Він допомагає іншим родинам знайти чесну пораду.</p>
   <a href="https://g.page/r/CXMj7DgBEAjaEAI/review" target="_blank" rel="noopener" class="btn">Залишити відгук у Google</a>

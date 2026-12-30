@@ -52,7 +52,7 @@
     /* ── Hero ── */
     #hero {
       min-height: 100vh;
-      background: #121417;
+      background: #0c2336;
       display: flex;
       align-items: center;
       padding: 0;
@@ -69,7 +69,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(to right, rgba(18,20,23,.88) 0%, rgba(18,20,23,.74) 38%, rgba(18,20,23,.3) 62%, rgba(18,20,23,.08) 100%), url('/images/house-hero.webp') center / cover no-repeat;
+      background: linear-gradient(to right, rgba(12,35,54,.88) 0%, rgba(12,35,54,.74) 38%, rgba(12,35,54,.3) 62%, rgba(12,35,54,.08) 100%), url('/images/house-hero.webp') center / cover no-repeat;
     }
     #hero::after { display: none !important; }
 
@@ -126,7 +126,7 @@
       position:absolute; background:var(--white); border-radius:12px;
       padding:10px 16px; box-shadow:0 8px 24px rgba(0,0,0,.18);
       display:flex; align-items:center; gap:10px; font-size:.8rem; font-weight:600;
-      color:var(--navy-dark); white-space:nowrap;
+      color:#17191c; white-space:nowrap;
     }
     .hero-badge-float.top-right { top:-20px; right:-20px; animation:floatY 4.5s .8s ease-in-out infinite; }
     .hero-badge-float.bot-left  { bottom:-16px; left:-16px; animation:floatY 5.5s 1.2s ease-in-out infinite; }
@@ -147,8 +147,8 @@
     }
     /* Phones: Leo and the house on top, words full width under them */
     @media(max-width:640px){
-      #hero { flex-direction: column; background: #121417; min-height: 0 !important; padding-top: 72px; }
-      #hero::before { inset: 72px 0 0 0 !important; background: linear-gradient(to bottom, rgba(18,20,23,.05) 0, rgba(18,20,23,.15) 190px, rgba(18,20,23,.86) 262px, rgba(18,20,23,.86) 100%), url('/images/house-hero.webp') center top / auto 420px no-repeat; }
+      #hero { flex-direction: column; background: #0c2336; min-height: 0 !important; padding-top: 72px; }
+      #hero::before { inset: 72px 0 0 0 !important; background: linear-gradient(to bottom, rgba(12,35,54,.05) 0, rgba(12,35,54,.15) 190px, rgba(12,35,54,.86) 262px, rgba(12,35,54,.86) 100%), url('/images/house-hero.webp') center top / auto 420px no-repeat; }
       .hero-leo { position: static !important; order: -1; width: 100%; height: 250px !important; object-position: center 7%; }
       .hero-text-col { width: 100%; max-width: none; padding: 26px 20px 34px !important; }
       .hero-title { font-size: clamp(1.5rem, 7vw, 2.3rem) !important; }
@@ -171,7 +171,7 @@
     .spec-icon { width: 56px; height: 56px; background: rgba(185,205,216,.1); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
     .spec-icon svg { width: 28px; height: 28px; fill: var(--gold); }
     .spec-tag { font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: block; }
-    .spec-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--navy-dark); margin-bottom: 12px; }
+    .spec-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: #17191c; margin-bottom: 12px; }
     .spec-desc { font-size: .88rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; }
     .spec-link { font-size: .84rem; font-weight: 600; color: var(--gold-dark); display: inline-flex; align-items: center; gap: 5px; transition: var(--transition); }
     .spec-link:hover { gap: 8px; color: var(--gold); }
@@ -471,22 +471,22 @@ fbq('track','PageView');
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin-bottom:44px;">
       <a href="barrie.html" style="background:var(--white);border-radius:var(--radius-md);padding:32px 26px;text-decoration:none;display:block;transition:transform .25s,box-shadow .25s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,.25)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
         <div style="width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:16px;"></div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--navy-dark);font-weight:700;margin-bottom:8px;">Barrie</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.55rem;color:#17191c;font-weight:700;margin-bottom:8px;">Barrie</div>
         <div style="font-size:.82rem;color:var(--text-mid);line-height:1.65;">Barrie, Allandale, Midhurst &amp; all surrounding communities</div>
       </a>
       <a href="innisfil.html" style="background:var(--white);border-radius:var(--radius-md);padding:32px 26px;text-decoration:none;display:block;transition:transform .25s,box-shadow .25s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,.25)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
         <div style="width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:16px;"></div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--navy-dark);font-weight:700;margin-bottom:8px;">Innisfil</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.55rem;color:#17191c;font-weight:700;margin-bottom:8px;">Innisfil</div>
         <div style="font-size:.82rem;color:var(--text-mid);line-height:1.65;">Innisfil, Alcona, Friday Harbour &amp; surrounding areas</div>
       </a>
       <a href="springwater.html" style="background:var(--white);border-radius:var(--radius-md);padding:32px 26px;text-decoration:none;display:block;transition:transform .25s,box-shadow .25s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,.25)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
         <div style="width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:16px;"></div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--navy-dark);font-weight:700;margin-bottom:8px;">Springwater</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.55rem;color:#17191c;font-weight:700;margin-bottom:8px;">Springwater</div>
         <div style="font-size:.82rem;color:var(--text-mid);line-height:1.65;">Midhurst, Elmvale, Minesing &amp; Springwater Township</div>
       </a>
       <a href="oro-medonte.html" style="background:var(--white);border-radius:var(--radius-md);padding:32px 26px;text-decoration:none;display:block;transition:transform .25s,box-shadow .25s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,.25)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
         <div style="width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:16px;"></div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--navy-dark);font-weight:700;margin-bottom:8px;">Oro-Medonte</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.55rem;color:#17191c;font-weight:700;margin-bottom:8px;">Oro-Medonte</div>
         <div style="font-size:.82rem;color:var(--text-mid);line-height:1.65;">Horseshoe Valley, Shanty Bay, Warminster</div>
       </a>
     </div>
@@ -608,7 +608,7 @@ fbq('track','PageView');
   <style>
     .lticker-wrap { text-align:center; margin-bottom:40px; padding:0 24px; }
     .lticker-eyebrow { font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
-    .lticker-title { font-family:'Playfair Display',serif; font-size:clamp(1.3rem,3vw,1.9rem); color:var(--navy-dark); margin-bottom:14px; }
+    .lticker-title { font-family:'Playfair Display',serif; font-size:clamp(1.3rem,3vw,1.9rem); color:#17191c; margin-bottom:14px; }
     .lticker-rule { width:48px; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:2px; margin:0 auto; }
     .lticker-mask {
       -webkit-mask-image: linear-gradient(90deg,transparent 0%,#000 11%,#000 89%,transparent 100%);
@@ -623,7 +623,7 @@ fbq('track','PageView');
     .lticker-rev .lticker-inner { animation:lticker-rev 42s linear infinite; }
     @keyframes lticker-fwd { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
     @keyframes lticker-rev { 0%{transform:translateX(-50%);} 100%{transform:translateX(0);} }
-    .ln { display:inline-flex; align-items:center; padding:12px 28px; font-family:'Playfair Display',serif; font-size:1rem; color:var(--navy-dark); letter-spacing:.04em; white-space:nowrap; transition:color .25s; cursor:default; font-weight:500; }
+    .ln { display:inline-flex; align-items:center; padding:12px 28px; font-family:'Playfair Display',serif; font-size:1rem; color:#17191c; letter-spacing:.04em; white-space:nowrap; transition:color .25s; cursor:default; font-weight:500; }
     .ln:hover { color:var(--gold); }
     .lnsep { display:inline-block; color:var(--gold); opacity:.5; font-size:.6rem; padding:0 2px; user-select:none; vertical-align:middle; }
   </style>
@@ -737,12 +737,12 @@ fbq('track','PageView');
         <div style="display:flex;flex-direction:column;gap:20px;">
           <div style="background:var(--cream);border-radius:var(--radius-md);padding:28px;border:1px solid var(--cream-dark);">
             <div style="font-size:1.8rem;margin-bottom:10px;">🏠</div>
-            <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy-dark);margin-bottom:8px;font-weight:700;">First Mortgage Security</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1rem;color:#17191c;margin-bottom:8px;font-weight:700;">First Mortgage Security</div>
             <p style="font-size:.87rem;color:var(--text-mid);line-height:1.6;">Your investment is registered as a first or second charge on the property. If the borrower defaults, you have legal claim to the asset — the same security a bank holds.</p>
           </div>
           <div style="background:var(--cream);border-radius:var(--radius-md);padding:28px;border:1px solid var(--cream-dark);">
             <div style="font-size:1.8rem;margin-bottom:10px;">📈</div>
-            <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy-dark);margin-bottom:8px;font-weight:700;">Consistent Passive Income</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1rem;color:#17191c;margin-bottom:8px;font-weight:700;">Consistent Passive Income</div>
             <p style="font-size:.87rem;color:var(--text-mid);line-height:1.6;">Receive monthly interest payments directly. Unlike dividends or market returns, private mortgage income is contractually agreed upon before the deal closes.</p>
           </div>
           <div style="background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy-mid) 100%);border-radius:var(--radius-md);padding:28px;">
@@ -780,7 +780,7 @@ fbq('track','PageView');
       </a>
       <a href="blog/refinancing-guide.html" class="blog-card" style="background:var(--white);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--cream-dark);transition:var(--transition);display:block;">
         <div style="height:180px;background:linear-gradient(135deg,var(--gold-dark) 0%,var(--gold) 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
-          <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy-dark);text-align:center;line-height:1.3;">Should You Refinance Your Mortgage in 2026?</p>
+          <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#17191c;text-align:center;line-height:1.3;">Should You Refinance Your Mortgage in 2026?</p>
         </div>
         <div style="padding:24px;">
           <span style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);">Refinance</span>
@@ -789,7 +789,7 @@ fbq('track','PageView');
         </div>
       </a>
       <a href="blog/mortgage-acceleration.html" class="blog-card" style="background:var(--white);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--cream-dark);transition:var(--transition);display:block;">
-        <div style="height:180px;background:linear-gradient(135deg,#3a424b 0%,var(--navy) 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
+        <div style="height:180px;background:linear-gradient(135deg,#1d4766 0%,var(--navy) 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
           <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);text-align:center;line-height:1.3;">5 Ways to Pay Off Your Mortgage Years Faster</p>
         </div>
         <div style="padding:24px;">

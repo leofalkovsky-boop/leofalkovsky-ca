@@ -48,7 +48,7 @@ export default function HomePage() {
         #hero {
           min-height:100vh;
           background:
-            linear-gradient(105deg,rgba(20,81,126,.88) 0%,rgba(69,96,111,.72) 50%,rgba(18,20,23,.55) 100%),
+            linear-gradient(105deg,rgba(20,81,126,.88) 0%,rgba(69,96,111,.72) 50%,rgba(12,35,54,.55) 100%),
             url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1900&q=85') center/cover no-repeat;
           padding:100px 0 60px;
         }
@@ -67,7 +67,7 @@ export default function HomePage() {
         .hero-card-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);line-height:1;}
         .hero-card-desc{font-size:.78rem;color:rgba(255,255,255,.65);margin-top:3px;}
         .hero-card-cta{display:block;margin-top:24px;text-align:center;}
-        .hero-badge-float{position:absolute;background:var(--white);border-radius:12px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--navy-dark);white-space:nowrap;}
+        .hero-badge-float{position:absolute;background:var(--white);border-radius:12px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:#17191c;white-space:nowrap;}
         .hero-badge-float.top-right{top:-20px;right:-20px;animation:floatY 4.5s .8s ease-in-out infinite;}
         .hero-badge-float.bot-left{bottom:-16px;left:-16px;animation:floatY 5.5s 1.2s ease-in-out infinite;}
         .hbf-icon{width:32px;height:32px;border-radius:8px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;}
@@ -81,7 +81,7 @@ export default function HomePage() {
         .spec-icon{width:56px;height:56px;background:rgba(46,191,165,.1);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
         .spec-icon svg{width:28px;height:28px;fill:var(--gold);}
         .spec-tag{font-size:.67rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block;}
-        .spec-title{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--navy-dark);margin-bottom:12px;}
+        .spec-title{font-family:'Playfair Display',serif;font-size:1.25rem;color:#17191c;margin-bottom:12px;}
         .spec-desc{font-size:.88rem;color:var(--text-mid);line-height:1.7;margin-bottom:16px;}
         .spec-link{font-size:.84rem;font-weight:600;color:var(--gold-dark);display:inline-flex;align-items:center;gap:5px;transition:var(--transition);}
         .spec-link:hover{gap:8px;color:var(--gold);}
@@ -96,12 +96,12 @@ export default function HomePage() {
         .vb-label{font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-light);}
         .num-list{display:flex;flex-direction:column;gap:20px;}
         .num-row{display:flex;gap:16px;align-items:flex-start;}
-        .num-circle{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy-dark);font-family:'Playfair Display',serif;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;}
+        .num-circle{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#17191c;font-family:'Playfair Display',serif;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;}
         .num-text{display:flex;flex-direction:column;gap:3px;padding-top:6px;}
         .num-text strong{font-size:.93rem;color:var(--white);font-weight:600;}
         .num-text span{font-size:.83rem;color:rgba(255,255,255,.6);line-height:1.55;}
         .lenders-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
-        .lender-chip{background:var(--white);border:1px solid var(--cream-dark);border-radius:100px;padding:8px 18px;font-size:.83rem;font-weight:500;color:var(--navy);box-shadow:var(--shadow-sm);}
+        .lender-chip{background:var(--white);border:1px solid var(--cream-dark);border-radius:100px;padding:8px 18px;font-size:.83rem;font-weight:500;color:#17191c;box-shadow:var(--shadow-sm);}
       `}</style>
 
       <Nav />

@@ -78,14 +78,14 @@ def build(src, out):
     site_nav = (chrome / "nav.html").read_text()
     site_footer = (chrome / "footer.html").read_text()
     hero_css = f"""<style>
-  .rm-photo{{position:relative;overflow:hidden;background:#121417;color:#fff}}
+  .rm-photo{{position:relative;overflow:hidden;background:#0c2336;color:#fff}}
   .rm-photo::before{{content:'';position:absolute;inset:-7%;z-index:0;
-    background:linear-gradient(rgba(18,20,23,.20),rgba(18,20,23,.20)),
-      linear-gradient(160deg,rgba(18,20,23,.38) 0%,rgba(18,20,23,.14) 45%,rgba(18,20,23,.42) 100%),
-      linear-gradient(90deg,rgba(18,20,23,.25) 0%,rgba(255,255,255,0) 60%,rgba(18,20,23,.14) 100%),
+    background:linear-gradient(rgba(12,35,54,.20),rgba(12,35,54,.20)),
+      linear-gradient(160deg,rgba(12,35,54,.38) 0%,rgba(12,35,54,.14) 45%,rgba(12,35,54,.42) 100%),
+      linear-gradient(90deg,rgba(12,35,54,.25) 0%,rgba(255,255,255,0) 60%,rgba(12,35,54,.14) 100%),
       url('{C["hero_image"]}') {C["hero_pos"]}/cover no-repeat;
     animation:rmKenBurns 28s ease-in-out infinite alternate;filter:saturate(1.05) brightness(1.2)}}
-  .rm-photo::after{{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(to right,rgba(18,20,23,.88) 0%,rgba(18,20,23,.72) 50%,rgba(18,20,23,.2) 90%)}}
+  .rm-photo::after{{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(to right,rgba(12,35,54,.88) 0%,rgba(12,35,54,.72) 50%,rgba(12,35,54,.2) 90%)}}
   .rm-photo>.rm-wrap{{position:relative;z-index:1}}
   @keyframes rmKenBurns{{0%{{transform:scale(1.07) translate(1%,0)}}50%{{transform:scale(1.12) translate(-1%,-1%)}}100%{{transform:scale(1.06) translate(0,1%)}}}}
   @media (prefers-reduced-motion:reduce){{.rm-photo::before{{animation:none}}}}

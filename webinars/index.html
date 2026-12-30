@@ -29,15 +29,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css?v=23" />
   <style>
-    #hero { background: linear-gradient(135deg,rgba(18,20,23,.82) 0%,rgba(58,66,75,.72) 100%); }
+    #hero { background: linear-gradient(135deg,rgba(12,35,54,.82) 0%,rgba(29,71,102,.72) 100%); }
     .webinar-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:28px; }
     .webinar-card { background:var(--white); border-radius:var(--radius-md); overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,.07); border:1px solid var(--cream-dark); transition:var(--transition); display:flex; flex-direction:column; }
     .webinar-card:hover { transform:translateY(-4px); box-shadow:0 8px 32px rgba(0,0,0,.12); }
     .wc-header { padding:28px 28px 20px; border-bottom:3px solid var(--gold); }
     .wc-badge { display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:20px; margin-bottom:12px; }
     .badge-upcoming { background:rgba(185,205,216,.15); color:var(--gold-dark); border:1px solid rgba(185,205,216,.3); }
-    .badge-replay { background:rgba(69,96,111,.08); color:var(--navy); border:1px solid rgba(69,96,111,.2); }
-    .wc-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--navy-dark); line-height:1.35; margin-bottom:10px; }
+    .badge-replay { background:rgba(69,96,111,.08); color:#17191c; border:1px solid rgba(69,96,111,.2); }
+    .wc-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:#17191c; line-height:1.35; margin-bottom:10px; }
     .wc-meta { font-size:.8rem; color:var(--text-light); display:flex; gap:14px; flex-wrap:wrap; }
     .wc-meta span { display:flex; align-items:center; gap:4px; }
     .wc-body { padding:20px 28px; flex:1; }
@@ -52,7 +52,7 @@
     .wc-count-lbl { font-size:.6rem; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:.05em; margin-top:3px; display:block; }
     .replay-gate { background:var(--cream-light); border:2px dashed var(--cream-dark); border-radius:var(--radius-md); padding:40px; text-align:center; }
     .replay-gate-icon { font-size:2.5rem; margin-bottom:12px; }
-    .replay-gate h3 { font-family:'Playfair Display',serif; color:var(--navy-dark); margin-bottom:8px; }
+    .replay-gate h3 { font-family:'Playfair Display',serif; color:#17191c; margin-bottom:8px; }
     .replay-gate p { font-size:.9rem; color:var(--text-mid); margin-bottom:24px; max-width:420px; margin-left:auto; margin-right:auto; }
     .replay-form { display:flex; gap:10px; max-width:420px; margin:0 auto; }
     .replay-form input { flex:1; padding:12px 16px; border:2px solid var(--cream-dark); border-radius:var(--radius-sm); font-size:.9rem; }
@@ -60,7 +60,7 @@
     .replay-success { display:none; }
     .host-mini { display:flex; align-items:center; gap:16px; background:var(--cream); border-radius:var(--radius-sm); padding:16px 20px; margin-top:0; }
     .host-mini-av { width:52px; height:52px; background:var(--navy); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-weight:700; color:var(--gold); font-size:1rem; flex-shrink:0; }
-    .host-mini-name { font-weight:600; color:var(--navy-dark); font-size:.9rem; }
+    .host-mini-name { font-weight:600; color:#17191c; font-size:.9rem; }
     .host-mini-cred { font-size:.78rem; color:var(--text-light); }
     @media(max-width:640px){ .replay-form { flex-direction:column; } .wc-countdown { gap:6px; } }
   </style>
@@ -331,11 +331,11 @@ fbq('track','PageView');
         <p style="font-size:.95rem;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">These webinars grew out of the same conversations Leo has with clients every week. The goal isn't to sell — it's to educate so you can make better financial decisions, whether you work with Leo or not.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
           <div style="background:var(--cream);border-radius:var(--radius-sm);padding:16px;text-align:center;">
-            <div style="font-size:1.5rem;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif;">500+</div>
+            <div style="font-size:1.5rem;font-weight:700;color:#17191c;font-family:'Playfair Display',serif;">500+</div>
             <div style="font-size:.78rem;color:var(--text-light);">Clients Helped</div>
           </div>
           <div style="background:var(--cream);border-radius:var(--radius-sm);padding:16px;text-align:center;">
-            <div style="font-size:1.5rem;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif;">15 yrs</div>
+            <div style="font-size:1.5rem;font-weight:700;color:#17191c;font-family:'Playfair Display',serif;">15 yrs</div>
             <div style="font-size:.78rem;color:var(--text-light);">In Ontario Real Estate</div>
           </div>
         </div>
@@ -366,27 +366,27 @@ fbq('track','PageView');
     <div class="replay-success" id="replaySuccess">
       <div style="text-align:center;padding:48px 24px;">
         <div style="font-size:3rem;margin-bottom:16px;">🎬</div>
-        <h3 style="font-family:'Playfair Display',serif;color:var(--navy-dark);margin-bottom:12px;">You're In!</h3>
+        <h3 style="font-family:'Playfair Display',serif;color:#17191c;margin-bottom:12px;">You're In!</h3>
         <p style="color:var(--text-mid);margin-bottom:32px;">Check your email for the replay links. All 4 recordings are yours to keep.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:800px;margin:0 auto;">
           <div style="background:var(--white);border-radius:var(--radius-sm);padding:20px;border:1px solid var(--cream-dark);text-align:left;">
             <span class="wc-badge badge-replay" style="margin-bottom:10px;">Replay</span>
-            <div style="font-weight:600;color:var(--navy-dark);font-size:.9rem;line-height:1.4;margin-bottom:8px;">Manulife One Deep Dive</div>
+            <div style="font-weight:600;color:#17191c;font-size:.9rem;line-height:1.4;margin-bottom:8px;">Manulife One Deep Dive</div>
             <div style="font-size:.78rem;color:var(--text-light);">March 2026 · 58 min</div>
           </div>
           <div style="background:var(--white);border-radius:var(--radius-sm);padding:20px;border:1px solid var(--cream-dark);text-align:left;">
             <span class="wc-badge badge-replay" style="margin-bottom:10px;">Replay</span>
-            <div style="font-weight:600;color:var(--navy-dark);font-size:.9rem;line-height:1.4;margin-bottom:8px;">Smith Manoeuvre Masterclass</div>
+            <div style="font-weight:600;color:#17191c;font-size:.9rem;line-height:1.4;margin-bottom:8px;">Smith Manoeuvre Masterclass</div>
             <div style="font-size:.78rem;color:var(--text-light);">February 2026 · 62 min</div>
           </div>
           <div style="background:var(--white);border-radius:var(--radius-sm);padding:20px;border:1px solid var(--cream-dark);text-align:left;">
             <span class="wc-badge badge-replay" style="margin-bottom:10px;">Replay</span>
-            <div style="font-weight:600;color:var(--navy-dark);font-size:.9rem;line-height:1.4;margin-bottom:8px;">Mortgage Acceleration Strategies</div>
+            <div style="font-weight:600;color:#17191c;font-size:.9rem;line-height:1.4;margin-bottom:8px;">Mortgage Acceleration Strategies</div>
             <div style="font-size:.78rem;color:var(--text-light);">January 2026 · 55 min</div>
           </div>
           <div style="background:var(--white);border-radius:var(--radius-sm);padding:20px;border:1px solid var(--cream-dark);text-align:left;">
             <span class="wc-badge badge-replay" style="margin-bottom:10px;">Replay</span>
-            <div style="font-weight:600;color:var(--navy-dark);font-size:.9rem;line-height:1.4;margin-bottom:8px;">2026 Barrie Market Forecast</div>
+            <div style="font-weight:600;color:#17191c;font-size:.9rem;line-height:1.4;margin-bottom:8px;">2026 Barrie Market Forecast</div>
             <div style="font-size:.78rem;color:var(--text-light);">December 2025 · 48 min</div>
           </div>
         </div>
